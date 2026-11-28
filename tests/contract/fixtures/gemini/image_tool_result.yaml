@@ -1,0 +1,138 @@
+version: 1
+provider: gemini
+scenario: image_tool_result
+source: authored-from-docs
+notes: 'Multimodal function response: image as functionResponse.parts inlineData (https://aistudio.google.com/docs/function-calling.md?generate-content=true
+  ''Multimodal function responses'', Gemini 3 series). Turn-2 IMAGE tokens 1120 (media-resolution guide,
+  Gemini 3 default).'
+interactions:
+- request:
+    body:
+      contents:
+      - parts:
+        - text: Fetch the swatch named 'harbour' with the tool and tell me its color.
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant. Use tools when they help.
+        role: user
+      tools:
+      - functionDeclarations:
+        - description: Return a photo of the named paint swatch.
+          name: get_swatch
+          parameters_json_schema:
+            type: object
+            properties:
+              name:
+                type: string
+                description: Swatch name
+            required:
+            - name
+      generationConfig:
+        maxOutputTokens: 512
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    body:
+      candidates:
+      - content:
+          parts:
+          - functionCall:
+              name: get_swatch
+              args:
+                name: harbour
+              id: d3f17a06
+            thoughtSignature: Cl8Bf53IdrCci6gbbfP0I/8jTcTyFlCIKA/NSY13JxCalkT/7LmNSExDS6agQpiDBX0+iZEiNLQU/vwxnAntVCUEeKYK7z1PXut+vPKzpdfN7pDDx/ZxKaLVCiQMWkYSpcKU
+          role: model
+        finishReason: STOP
+        index: 0
+      usageMetadata:
+        promptTokenCount: 55
+        candidatesTokenCount: 16
+        totalTokenCount: 71
+        promptTokensDetails:
+        - modality: TEXT
+          tokenCount: 55
+      modelVersion: gemini-3.5-flash-lite
+      responseId: 9yV8qoB020HIaATALTEukQ
+    status: 200
+    headers:
+      content-type: application/json; charset=UTF-8
+      x-gemini-service-tier: standard
+  authored: true
+- request:
+    body:
+      contents:
+      - parts:
+        - text: Fetch the swatch named 'harbour' with the tool and tell me its color.
+        role: user
+      - parts:
+        - functionCall:
+            id: d3f17a06
+            args:
+              name: harbour
+            name: get_swatch
+          thoughtSignature: Cl8Bf53IdrCci6gbbfP0I_8jTcTyFlCIKA_NSY13JxCalkT_7LmNSExDS6agQpiDBX0-iZEiNLQU_vwxnAntVCUEeKYK7z1PXut-vPKzpdfN7pDDx_ZxKaLVCiQMWkYSpcKU
+        role: model
+      - parts:
+        - functionResponse:
+            parts:
+            - inline_data:
+                mime_type: image/png
+                data: iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mP4z8BAEmIY1TCqYfhqAACQ-f8B8u7oVwAAAABJRU5ErkJggg==
+            id: d3f17a06
+            name: get_swatch
+            response:
+              output: 'Swatch ''harbour'':'
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant. Use tools when they help.
+        role: user
+      tools:
+      - functionDeclarations:
+        - description: Return a photo of the named paint swatch.
+          name: get_swatch
+          parameters_json_schema:
+            type: object
+            properties:
+              name:
+                type: string
+                description: Swatch name
+            required:
+            - name
+      generationConfig:
+        maxOutputTokens: 512
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    body:
+      candidates:
+      - content:
+          parts:
+          - text: The 'harbour' swatch is red.
+          role: model
+        finishReason: STOP
+        index: 0
+      usageMetadata:
+        promptTokenCount: 1449
+        candidatesTokenCount: 9
+        totalTokenCount: 1458
+        promptTokensDetails:
+        - modality: TEXT
+          tokenCount: 329
+        - modality: IMAGE
+          tokenCount: 1120
+      modelVersion: gemini-3.5-flash-lite
+      responseId: qPSFYCUERfUQL2luA9x7aA
+    status: 200
+    headers:
+      content-type: application/json; charset=UTF-8
+      x-gemini-service-tier: standard
+  authored: true

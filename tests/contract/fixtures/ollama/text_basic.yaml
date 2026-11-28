@@ -1,0 +1,54 @@
+version: 1
+provider: ollama
+scenario: text_basic
+source: recorded
+recorded_at: '2026-11-25'
+interactions:
+- request:
+    body:
+      model: qwen3:8b
+      messages:
+      - role: system
+        content: You are a concise assistant.
+      - role: user
+        content: 'Reply with exactly the word: pong'
+      max_tokens: 256
+    method: POST
+    url: http://127.0.0.1:11434/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      id: chatcmpl-484
+      object: chat.completion
+      created: 1795620117
+      model: qwen3:8b
+      system_fingerprint: fp_ollama
+      choices:
+      - index: 0
+        message:
+          role: assistant
+          content: pong
+          reasoning: "Okay, the user wants me to reply with exactly the word \"pong\". Let me make sure\
+            \ I understand the request correctly. They mentioned \"Reply with exactly the word: pong\"\
+            \ and then provided an example response. So my task is to respond with just \"pong\" without\
+            \ any additional text.\n\nI need to check if there are any hidden instructions or context.\
+            \ The user might be testing if I can follow simple commands or perhaps they're using this\
+            \ as a way to verify if I'm functioning properly. Since the example response is \"pong\",\
+            \ I should ensure that my reply is exactly that word. No punctuation, no extra spaces, just\
+            \ \"pong\".\n\nLet me confirm that there are no typos. The word is spelled correctly. Also,\
+            \ the user specified \"exactly the word\", so even if there's a capitalization issue, I should\
+            \ follow it. Wait, the example shows \"pong\" in lowercase. So I should use lowercase. \n\n\
+            No other words or explanations. Just the single word. Alright, I'll generate the response\
+            \ now.\n"
+        finish_reason: stop
+      usage:
+        prompt_tokens: 28
+        prompt_tokens_details:
+          cached_tokens: 3
+        completion_tokens: 216
+        total_tokens: 244
+    status: 200
+    headers:
+      content-type: application/json

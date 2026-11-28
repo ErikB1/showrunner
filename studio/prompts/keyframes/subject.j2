@@ -1,0 +1,11 @@
+---
+description: Keyframes stage. Name what a character is, in a few words, for an object detector that finds the character in a keyframe.
+variables: [name, look]
+---
+A character of a short video is described like this:
+
+{{ name }}: {{ look }}
+
+What is this character, as an object detector would name it? Answer with a short noun phrase of one to three words that names the kind of thing it is (its species, or person and gender or age, or object), with at most one colour or size word. Do not use the name. Examples: "red fox", "woman", "old man", "boy", "robot", "green frog", "silver necklace", "dragon".
+
+Return a JSON object: {"subject": "..."}

@@ -1,0 +1,122 @@
+version: 1
+provider: gemini
+scenario: stream_tools
+source: authored-from-docs
+notes: Whole functionCall part in one SSE chunk with its signature (https://aistudio.google.com/docs/function-calling.md?generate-content=true,
+  https://aistudio.google.com/docs/thought-signatures.md?generate-content=true).
+interactions:
+- request:
+    body:
+      contents:
+      - parts:
+        - text: What's the weather in Paris? Use the tool.
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant. Use tools when they help.
+        role: user
+      tools:
+      - functionDeclarations:
+        - description: Get the current weather for a city.
+          name: get_weather
+          parameters_json_schema:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+      generationConfig:
+        maxOutputTokens: 1024
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    body:
+      candidates:
+      - content:
+          parts:
+          - functionCall:
+              name: get_weather
+              args:
+                city: Paris
+              id: 2d9b6e05
+            thoughtSignature: Cl8BKoj8THQx4tGkkSjlHFuGH9eUNT8K4oA8nkRQ+yWtdbQUNlpW6laxf92qGg0uHieKntRX0oLp30Zf9voXZ014wMjwsRLNLA5ayzryoMlKtQkejOy0GFJwjyPRBOmRUvH9
+          role: model
+        finishReason: STOP
+        index: 0
+      usageMetadata:
+        promptTokenCount: 52
+        candidatesTokenCount: 15
+        totalTokenCount: 67
+        promptTokensDetails:
+        - modality: TEXT
+          tokenCount: 52
+      modelVersion: gemini-3.5-flash-lite
+      responseId: mD0pO-l2ZLWyqqAXzy9baw
+    status: 200
+    headers:
+      content-type: application/json; charset=UTF-8
+      x-gemini-service-tier: standard
+  authored: true
+- request:
+    body:
+      contents:
+      - parts:
+        - text: What's the weather in Paris? Use the tool.
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant. Use tools when they help.
+        role: user
+      tools:
+      - functionDeclarations:
+        - description: Get the current weather for a city.
+          name: get_weather
+          parameters_json_schema:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+      generationConfig:
+        maxOutputTokens: 1024
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    status: 200
+    headers:
+      content-type: text/event-stream
+      x-gemini-service-tier: standard
+    sse:
+    - data:
+        candidates:
+        - content:
+            parts:
+            - functionCall:
+                name: get_weather
+                args:
+                  city: Paris
+                id: 8e4a1f6c
+              thoughtSignature: Cl8BoWQ2sO+sr536gOIQVmM6oyPOZYsfptmk+1svhtZrbgkGooArlsfyuDVp2hcwm+VC8Mcer7U0RnAxOnJ3YJrZkfdlalG2j4OWgZFtUYIFDLdgxObXT6BkxZlvYDsoRlA3
+            role: model
+          index: 0
+          finishReason: STOP
+        usageMetadata:
+          promptTokenCount: 52
+          candidatesTokenCount: 15
+          totalTokenCount: 67
+          promptTokensDetails:
+          - modality: TEXT
+            tokenCount: 52
+        modelVersion: gemini-3.5-flash-lite
+        responseId: 1RQV2CXQFY8DfXZkIwIPIA
+  authored: true

@@ -1,0 +1,171 @@
+{
+  "suite": "stage",
+  "tier": "cheap",
+  "rule": "tolerance = ceil(2.0 * sqrt(2 * n * p * (1 - p))) cases, p = (k + 1) / (n + 2) (evals/gate.py); a change by more than the tolerance is a regression or an improvement",
+  "z": 2.0,
+  "recorded": {
+    "model": "ollama/qwen3:8b (effort none)",
+    "dataset": "interview-briefs@v2",
+    "subset": "stage-cheap@v1 (interview 21, script 11, storyboard 4 cases; evals/datasets/stage-subset.yaml)",
+    "prompts": [
+      "interview/default@bd41bdc115344c60",
+      "interview/extract@e46d2edf7242665a",
+      "interview/fields@02f789da8f6545f9",
+      "interview/question@11c1ec605123ebb4",
+      "plot/outline@5bf166a53226dba3",
+      "script/critic@478bcd704a56a3b5",
+      "script/rubric@71716d8039d7e6da",
+      "script/write@e8aa077f745d32f1",
+      "storyboard/bible@3cae7f5d3373190e",
+      "storyboard/shots@009d993a63320de0"
+    ],
+    "cassettes": [
+      "evals/cassettes/stage-cheap/interview.json (recorded 2026-11-27)",
+      "evals/cassettes/stage-cheap/script.json (recorded 2026-11-27)",
+      "evals/cassettes/stage-cheap/storyboard.json (recorded 2026-11-28)"
+    ]
+  },
+  "metrics": {
+    "interview.valid_brief": {
+      "label": "valid brief reached",
+      "numerator": 21,
+      "denominator": 21,
+      "higher_is_better": true,
+      "fixed_denominator": true,
+      "tolerance": 3
+    },
+    "interview.fields_matched": {
+      "label": "brief fields matching the ground truth (cases x 8 fields)",
+      "numerator": 157,
+      "denominator": 168,
+      "higher_is_better": true,
+      "fixed_denominator": true,
+      "tolerance": 10
+    },
+    "interview.all_fields": {
+      "label": "cases with all 8 fields matching",
+      "numerator": 10,
+      "denominator": 21,
+      "higher_is_better": true,
+      "fixed_denominator": true,
+      "tolerance": 7
+    },
+    "interview.questions_over_ideal": {
+      "label": "questions beyond the ideal count (sum over cases), of the ideal count",
+      "numerator": 5,
+      "denominator": 102,
+      "higher_is_better": false,
+      "fixed_denominator": true,
+      "tolerance": 7
+    },
+    "interview.unnecessary_questions": {
+      "label": "unnecessary questions (field already given), of the questions asked",
+      "numerator": 6,
+      "denominator": 103,
+      "higher_is_better": false,
+      "fixed_denominator": false,
+      "tolerance": 8
+    },
+    "script.offered": {
+      "label": "a script was offered for approval",
+      "numerator": 11,
+      "denominator": 11,
+      "higher_is_better": true,
+      "fixed_denominator": true,
+      "tolerance": 3
+    },
+    "script.round1_code_checks": {
+      "label": "first-draft code checks passed (before any feedback), of cases x code criteria",
+      "numerator": 35,
+      "denominator": 44,
+      "higher_is_better": true,
+      "fixed_denominator": true,
+      "tolerance": 8
+    },
+    "script.code_rejected_rounds": {
+      "label": "writer/critic rounds rejected by a code check, of all rounds",
+      "numerator": 10,
+      "denominator": 23,
+      "higher_is_better": false,
+      "fixed_denominator": false,
+      "tolerance": 7
+    },
+    "script.duration_fit": {
+      "label": "offered script passes 'duration_fit' (code check), of the cases",
+      "numerator": 11,
+      "denominator": 11,
+      "higher_is_better": true,
+      "fixed_denominator": true,
+      "tolerance": 3
+    },
+    "script.citations": {
+      "label": "offered script passes 'citations' (code check), of the cases",
+      "numerator": 11,
+      "denominator": 11,
+      "higher_is_better": true,
+      "fixed_denominator": true,
+      "tolerance": 3
+    },
+    "script.must_have_avoid": {
+      "label": "offered script passes 'must_have_avoid' (code check), of the cases",
+      "numerator": 10,
+      "denominator": 11,
+      "higher_is_better": true,
+      "fixed_denominator": true,
+      "tolerance": 4
+    },
+    "script.lengths": {
+      "label": "offered script passes 'lengths' (code check), of the cases",
+      "numerator": 11,
+      "denominator": 11,
+      "higher_is_better": true,
+      "fixed_denominator": true,
+      "tolerance": 3
+    },
+    "faithfulness.scenes_cited": {
+      "label": "scenes with at least one citation, of the offered scripts' scenes",
+      "numerator": 44,
+      "denominator": 44,
+      "higher_is_better": true,
+      "fixed_denominator": false,
+      "tolerance": 3
+    },
+    "storyboard.offered": {
+      "label": "a storyboard was offered for approval",
+      "numerator": 4,
+      "denominator": 4,
+      "higher_is_better": true,
+      "fixed_denominator": true,
+      "tolerance": 3
+    },
+    "storyboard.scenes_clean_first": {
+      "label": "scenes without a continuity problem in round 1, of the scripts' scenes",
+      "numerator": 8,
+      "denominator": 12,
+      "higher_is_better": true,
+      "fixed_denominator": true,
+      "tolerance": 5
+    },
+    "storyboard.scenes_clean_final": {
+      "label": "scenes without a continuity problem in the offered storyboard, of the scripts' scenes",
+      "numerator": 9,
+      "denominator": 12,
+      "higher_is_better": true,
+      "fixed_denominator": true,
+      "tolerance": 5
+    },
+    "storyboard.duration_fit": {
+      "label": "shot total within \u00b110% of the script, of the cases",
+      "numerator": 4,
+      "denominator": 4,
+      "higher_is_better": true,
+      "fixed_denominator": true,
+      "tolerance": 3
+    }
+  },
+  "not_gated": {
+    "script.round1_code_pass": "first draft passed every code check (before any feedback), of the cases: 4/11, tolerance 5: even the worst possible value would be within the tolerance, so the gate could never fail it at this size",
+    "storyboard.continuity_first": "continuity passed in round 1 (before validator feedback), of the cases: 1/4, tolerance 3: even the worst possible value would be within the tolerance, so the gate could never fail it at this size",
+    "storyboard.continuity_final": "continuity passed on the offered storyboard (after feedback), of the cases: 2/4, tolerance 3: even the worst possible value would be within the tolerance, so the gate could never fail it at this size"
+  }
+}

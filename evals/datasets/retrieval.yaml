@@ -1,0 +1,300 @@
+# Retrieval eval: labelled queries over the bundled corpus (studio/rag/corpus/).
+#
+# Each query's evidence is one or more spans that answer it, given as a source id and an
+# exact quote from that document's text; the eval resolves each quote to character
+# offsets (it must occur exactly once) and counts a retrieved passage as a hit when its
+# source matches and its character range overlaps a span. When a query has several
+# spans, each is a part of the full answer (recall@k is the share of them found).
+#
+# A span covers the whole passage that answers the query (a sentence group, a
+# paragraph, or a run of paragraphs: `quote` ... `through`), not one key sentence: a
+# paragraph longer than the chunk size is split across chunks, and every part of it
+# that answers must count.
+#
+# Labels were written by reading the corpus, before looking at what the retriever
+# returns. Version 2 is one revision of version 1, made after the first live run: the
+# four queries the full pipeline missed were re-read against the text; two labels (q18,
+# q27) were one sentence of a longer answering passage. Eight queries in the long
+# documents were then relabelled from the text so that a span covers the whole answering
+# passage (q18, q19, q21, q22, q27, q28, q30, q32); q20, q23 and q29 keep their
+# one-sentence labels (each sentence is the answer, within one chunk-sized paragraph).
+# q25 was reworded to ask for both of its sources. Version 1's original labels are not
+# in the repository: its numbers are kept under `revisions` (measured on them, before the
+# change) and shown in the report.
+# difficulty "hard": the query is a paraphrase sharing few words with its evidence.
+#
+# `corpus` holds the sha256 of every corpus document's text (evals.datasets.corpus_hashes):
+# if a document changes, or one is added or removed, the eval refuses to run. Re-check
+# the labels against the new text, then update the hashes and bump `version`.
+
+dataset: retrieval-queries
+version: 2
+
+corpus:
+  aristotle-poetics: c31dfa806e79bb20078693a47204de81724551a617a0b47c73afef1a17ce95ea
+  lindsay-art-of-the-moving-picture: a42cc579ce3bdcfc7c7baa12b4f6aad0df2957388cdb8695f23b79a09ec9960f
+  munsterberg-the-photoplay: 4365bd28fa0cec334e5e8dbeb4da36624b45b90a494b8a874d3d8f29ad6f19ca
+  esenwein-leeds-writing-the-photoplay: ad09ccd809b33663b3e3ec4538da50fdcc3d5644a9da02a4fe23cf360e8e49e7
+  freeburg-pictorial-beauty-on-the-screen: 5f97768cc5f33bc81f74b2db0336aa0d4e5cdbc729a8b7c2f610fd94295c1888
+  notes-shots-and-camera: fbe916bf2a23e84a2629739a3275d99d8d402b517e6e8a5ad862f475b64a1b1a
+  notes-genre-looks: 9858a1d8535b5ced96606a3b51a38981e4153fc2d03a8d103096293c9bfa0d31
+  notes-short-form-structure: ddc40afa6f0c9e610a7888ca65bb8b913f2b51ff9225ea814ce49170a8d83940
+
+revisions:
+  - note: >-
+      After the first live run, the four queries the full pipeline missed were re-read
+      against the text: two labels (q18, q27) were one sentence of a longer passage that
+      answers the query. Eight queries in the long documents were then relabelled, from the
+      text, so a span covers the whole answering passage (q18, q19, q21, q22, q27, q28, q30,
+      q32; 38 spans became 36; q20, q23 and q29 keep one-sentence labels), and q25 was
+      reworded to ask for both of its sources. The wider spans are more lenient (q30's is
+      3,738 characters). This is version 2; version 1's labels are not in the repository.
+    before: >-
+      version 1, the original one-quote labels (32 queries, 38 spans), measured 2026-11-26 01:42 UTC
+      with the same models, index and retriever settings
+    metrics:
+      full: {recall@1: 0.750, recall@3: 0.828, recall@5: 0.859, mrr@5: 0.820}
+      fused: {recall@1: 0.656, recall@3: 0.875, recall@5: 0.875, mrr@5: 0.786}
+      dense: {recall@1: 0.625, recall@3: 0.828, recall@5: 0.875, mrr@5: 0.753}
+      lexical: {recall@1: 0.562, recall@3: 0.734, recall@5: 0.828, mrr@5: 0.683}
+
+queries:
+  - id: q01-low-angle
+    query: What does a low camera angle do to how a subject looks?
+    difficulty: easy
+    evidence:
+      - source: notes-shots-and-camera
+        quote: A low angle, looking up, makes a subject look powerful or threatening
+
+  - id: q02-180-degree-rule
+    query: Explain the 180-degree rule.
+    difficulty: easy
+    evidence:
+      - source: notes-shots-and-camera
+        quote: "Keep the 180-degree rule: draw an imaginary line between two characters"
+
+  - id: q03-seamless-cut
+    query: How can a cut between two shots feel seamless?
+    difficulty: hard
+    evidence:
+      - source: notes-shots-and-camera
+        quote: "Match on action: cut in the middle of a movement"
+
+  - id: q04-handheld
+    query: When does handheld camera work suit a scene?
+    difficulty: easy
+    evidence:
+      - source: notes-shots-and-camera
+        quote: Handheld camera feels immediate and documentary-like, and suits chaos, panic and intimacy.
+
+  - id: q05-establishing-shots
+    query: How many establishing wide shots does a short video need?
+    difficulty: easy
+    evidence:
+      - source: notes-shots-and-camera
+        quote: In a short video one establishing wide shot is usually enough
+
+  - id: q06-push-in
+    query: The camera slowly moves closer as the character realises something. What is that move called and what does it do?
+    difficulty: hard
+    evidence:
+      - source: notes-shots-and-camera
+        quote: Moving toward a subject (a push-in) draws the audience into a thought or a realisation
+
+  - id: q07-dutch-angle
+    query: What does a Dutch angle signal?
+    difficulty: easy
+    evidence:
+      - source: notes-shots-and-camera
+        quote: A canted (Dutch) angle tilts the horizon and signals unease or a mind off balance
+
+  - id: q08-noir-lighting
+    query: How should I light a film noir scene?
+    difficulty: easy
+    evidence:
+      - source: notes-genre-looks
+        quote: Its look is low-key, hard light with strong contrast; venetian-blind shadows striping a face
+      - source: notes-genre-looks
+        quote: Low-key lighting leaves most of the frame in shadow and lights only parts of faces and objects. It is the look of film noir, crime and horror.
+
+  - id: q09-hidden-monster
+    query: How do I keep the monster in a scary video from being fully seen?
+    difficulty: hard
+    evidence:
+      - source: notes-genre-looks
+        quote: "Keep the threat partly hidden: darkness at the edge of the frame"
+
+  - id: q10-comedy-reaction
+    query: In comedy, should I cut on the gag or on the reaction?
+    difficulty: easy
+    evidence:
+      - source: notes-genre-looks
+        quote: hold a beat before the punchline and cut on the reaction rather than on the gag itself
+
+  - id: q11-cutting-pace
+    query: How should cutting pace differ between action films and romance?
+    difficulty: easy
+    evidence:
+      - source: notes-genre-looks
+        quote: Action and thrillers cut fast and shorten shots as tension rises. Drama and romance cut slower.
+
+  - id: q12-hook
+    query: What should happen in the first three seconds of a short video?
+    difficulty: easy
+    evidence:
+      - source: notes-short-form-structure
+        quote: a hook in the first three seconds
+      - source: notes-short-form-structure
+        quote: The hook is the first image and the first line. It should pose a question the viewer wants answered
+
+  - id: q13-narration-words
+    query: How many words of narration fit in a sixty-second video?
+    difficulty: easy
+    evidence:
+      - source: notes-short-form-structure
+        quote: a sixty-second short holds about one hundred and fifty words of narration at most
+
+  - id: q14-consistent-character
+    query: How do I make a recurring character look the same in every generated image?
+    difficulty: easy
+    evidence:
+      - source: notes-short-form-structure
+        quote: Describe each recurring character once, precisely
+
+  - id: q15-chekhov
+    query: If a gun is shown at the start, should it matter by the end?
+    difficulty: hard
+    evidence:
+      - source: notes-short-form-structure
+        quote: "Plant and pay off: if an object matters at the end, show it early."
+
+  - id: q16-close-up-attention
+    query: According to Münsterberg, which mental act does the close-up make visible?
+    difficulty: easy
+    evidence:
+      - source: munsterberg-the-photoplay
+        quote: The close-up has objectified in our world of perception our mental act of attention
+
+  - id: q17-cut-back
+    query: What is a cut-back and which mental function does it mirror?
+    difficulty: easy
+    evidence:
+      - source: munsterberg-the-photoplay
+        quote: 'any going back to an earlier scene is called a "cut-back."'
+
+  - id: q18-several-places
+    query: How can a film show what is happening in several places at the same moment?
+    difficulty: hard
+    evidence:
+      - source: munsterberg-the-photoplay
+        quote: it is interested in happenings at the same time in other places
+        through: as if three tones blended into one chord.
+
+  - id: q19-character-memory
+    query: How does a film show a character's own memory of the past?
+    difficulty: easy
+    evidence:
+      - source: munsterberg-the-photoplay
+        quote: If a person in the scene remembers the past
+        through: nothing is left of the vision of the past.
+
+  - id: q20-cut-away
+    query: Why is it better to cut away just before a violent climax instead of showing it?
+    difficulty: hard
+    evidence:
+      - source: munsterberg-the-photoplay
+        quote: for mere artistic reasons it would be wiser to leave the climax to the suggestion to which the whole scene has led
+
+  - id: q21-most-important-part
+    query: What is the most important part of a tragedy according to Aristotle?
+    difficulty: easy
+    evidence:
+      - source: aristotle-poetics
+        quote: But most important of all is the structure of the incidents.
+        through: "Character holds the second place."
+
+  - id: q22-reversal
+    query: What is a reversal of the situation?
+    difficulty: easy
+    evidence:
+      - source: aristotle-poetics
+        quote: Reversal of the Situation is a change by which the action veers round to its opposite
+        through: Danaus is killed and Lynceus saved.
+
+  - id: q23-tragic-hero
+    query: What kind of hero makes an audience feel pity and fear when things go wrong for them?
+    difficulty: hard
+    evidence:
+      - source: aristotle-poetics
+        quote: whose misfortune is brought about not by vice or depravity, but by some error or frailty
+
+  - id: q24-episodic-plots
+    query: Why do episodic plots, where scenes just follow one another, fail?
+    difficulty: hard
+    evidence:
+      - source: aristotle-poetics
+        quote: I call a plot 'epeisodic' in which the episodes or acts succeed one another without probable or necessary sequence.
+
+  - id: q25-beginning-middle-end
+    query: What do Aristotle and the notes on short videos say about a story having a beginning, a middle and an end?
+    difficulty: easy
+    evidence:
+      - source: aristotle-poetics
+        quote: A whole is that which has a beginning, a middle, and an end.
+      - source: notes-short-form-structure
+        quote: A video of thirty to ninety seconds still needs a beginning, a middle and an end
+
+  - id: q26-intimate-film
+    query: Which kind of film suits small cosy interiors and gentle everyday moods?
+    difficulty: hard
+    evidence:
+      - source: lindsay-art-of-the-moving-picture
+        quote: the Intimate Film has its photographic basis in the fact that any photoplay interior has a very small ground plan
+      - source: lindsay-art-of-the-moving-picture
+        quote: The Intimate Motion Picture is the world's new medium for studying, not the great passions
+
+  - id: q27-note-book
+    query: How should a writer capture ideas for plots?
+    difficulty: easy
+    evidence:
+      - source: esenwein-leeds-writing-the-photoplay
+        quote: the most valuable asset he can possess is the note-book habit
+        through: reduce by one-half the labor of unearthing plots for his stories.
+
+  - id: q28-newspaper-plot
+    query: Can I base a script on a story from the newspaper?
+    difficulty: easy
+    evidence:
+      - source: esenwein-leeds-writing-the-photoplay
+        quote: if you take an idea from a newspaper item there are three courses open to you
+        through: you may legitimately claim to have produced an original story.
+
+  - id: q29-new-twist
+    query: How can I make an old, familiar story feel original?
+    difficulty: easy
+    evidence:
+      - source: esenwein-leeds-writing-the-photoplay
+        quote: 'story is an old story if you give it a new "twist"'
+
+  - id: q30-spent-thrills
+    query: Why can earlier spectacular moments ruin the big climax of a film?
+    difficulty: hard
+    evidence:
+      - source: freeburg-pictorial-beauty-on-the-screen
+        quote: Now let us count the thrills
+        through: we would only yawn at his exploits.
+
+  - id: q31-types-of-motion
+    query: What are the four types of pictorial motion?
+    difficulty: easy
+    evidence:
+      - source: freeburg-pictorial-beauty-on-the-screen
+        quote: We have defined four different types of pictorial motion, namely, the moving spot, the moving line, the moving pattern, and the moving texture.
+
+  - id: q32-screenwriter-composes
+    query: Is the screenwriter partly responsible for how the shots will look?
+    difficulty: hard
+    evidence:
+      - source: freeburg-pictorial-beauty-on-the-screen
+        quote: If we apply this reasoning to the movies
+        through: the designer of beginnings in the cinema composition.

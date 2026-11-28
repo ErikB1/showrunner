@@ -1,0 +1,34 @@
+---
+description: Script stage, critic. Judge a draft script against the rubric's model-judged criteria.
+variables: [brief, outline, passages, reviewed, client_notes, criteria, draft]
+---
+You review a draft script for a short video. Be strict: pass a criterion only if the draft meets it as it stands.
+
+Creative brief (JSON): {{ brief }}
+
+Plot outline (JSON): {{ outline }}
+
+{{ passages }}
+{% if reviewed %}
+
+The client reviewed this earlier version:
+<reviewed>
+{{ reviewed }}
+</reviewed>
+
+and asked for these changes (the last note is the newest):
+{% for note in client_notes %}
+- {{ note }}
+{% endfor %}
+For brief_fit, check each change against the earlier version: it must be made, and nothing the client did not ask to change may be changed.
+{% endif %}
+
+Draft script (JSON):
+<draft>
+{{ draft }}
+</draft>
+
+Judge the draft against each of these criteria:
+{{ criteria }}
+
+Return a JSON object: {"scores": [{"criterion": "<name>", "score": 1-5, "passed": true or false, "notes": "what is wrong or right"}, ...one per criterion], "revision_notes": ["a concrete change the writer should make", ...]}

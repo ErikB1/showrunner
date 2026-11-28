@@ -1,0 +1,48 @@
+version: 1
+provider: gemini
+scenario: sampling_params
+source: authored-from-docs
+notes: 'Response: https://aistudio.google.com/api-reference/generate-content. Only seed is sent: temperature/top_p/top_k
+  are deprecated and ignored from gemini-3.5-flash-lite on (https://aistudio.google.com/docs/whats-new-gemini-3.6.md).'
+interactions:
+- request:
+    body:
+      contents:
+      - parts:
+        - text: 'Reply with exactly the word: pong'
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant.
+        role: user
+      generationConfig:
+        maxOutputTokens: 256
+        seed: 7
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    body:
+      candidates:
+      - content:
+          parts:
+          - text: pong
+          role: model
+        finishReason: STOP
+        index: 0
+      usageMetadata:
+        promptTokenCount: 14
+        candidatesTokenCount: 1
+        totalTokenCount: 15
+        promptTokensDetails:
+        - modality: TEXT
+          tokenCount: 14
+      modelVersion: gemini-3.5-flash-lite
+      responseId: UmMOQTH5hi6jTI3tl0H64g
+    status: 200
+    headers:
+      content-type: application/json; charset=UTF-8
+      x-gemini-service-tier: standard
+  authored: true

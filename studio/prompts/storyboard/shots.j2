@@ -1,0 +1,50 @@
+---
+description: Storyboard stage, one scene's shot writer (a parallel worker). Break one script scene into shots.
+variables: [scene_number, scene_count, scene, scene_s, previous_scene, next_scene, style, characters, aspect_ratio, must_avoid, shot_count, max_shots, min_shot_s, max_shot_s, previous, problems, client_notes]
+---
+You storyboard scene {{ scene_number }} of {{ scene_count }} of a short video ({{ aspect_ratio }} frame).
+
+Visual style: {{ style }}
+
+Characters (the only ones who may appear, by these names):
+{% for c in characters %}
+- {{ c.name }}: {{ c.look }}
+{% else %}
+- (none: no characters appear)
+{% endfor %}
+
+Previous scene: {{ previous_scene or "(none: this is the first scene)" }}
+Next scene: {{ next_scene or "(none: this is the last scene)" }}
+
+Scene {{ scene_number }} (JSON): {{ scene }}
+
+Break this scene into shots, in order. Rules:
+- The shot durations add up to the scene's {{ scene_s }} seconds; each shot is {{ min_shot_s }} to {{ max_shot_s }} seconds, at most {{ max_shots }} shots. Suggested: {{ shot_count }} shot(s).
+- "narration": the scene's narration split across the shots, word for word and in order; together the shots say exactly the scene's narration, nothing more. A shot without narration has "".
+- "characters": the names of the characters on screen. A character named in the action or the image prompt is listed.
+- "framing": only the shot size, angle and camera move, in a few words (e.g. "wide shot, low angle" or "close-up, slow push-in"); what we see goes in "action" and "image_prompt".
+- Two shots in a row never have the same framing (that is a jump cut): change the shot size or angle.
+- "image_prompt": what an image model should draw for the shot's keyframe (subject, composition, setting, light), at most 400 characters. Name characters; do not describe their look (it is added from the bible).
+- Nothing from this list may appear: {{ must_avoid or "(nothing listed)" }}.
+{% if previous %}
+
+Your previous shots for this scene:
+<previous>
+{{ previous }}
+</previous>
+{% if problems %}
+A continuity check found these problems in them; fix every one and keep the rest:
+{% for p in problems %}
+- {{ p }}
+{% endfor %}
+{% endif %}
+{% endif %}
+{% if client_notes %}
+
+The client reviewed the storyboard and asked for these changes (the last note is the newest). Make those that concern this scene and keep everything else as it was:
+{% for note in client_notes %}
+- {{ note }}
+{% endfor %}
+{% endif %}
+
+Return a JSON object: {"shots": [{"duration_s": 4, "framing": "...", "characters": ["..."], "setting": "...", "action": "...", "image_prompt": "...", "narration": "..."}]}

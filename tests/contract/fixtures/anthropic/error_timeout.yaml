@@ -1,0 +1,27 @@
+version: 1
+provider: anthropic
+scenario: error_timeout
+source: authored-from-docs
+notes: 'Authored from docs (no API key; never recorded). Request captured from the adapter, checked against
+  the API reference. Response shape from: simulated read timeout (transport error)'
+interactions:
+- request:
+    body:
+      max_tokens: 256
+      messages:
+      - role: user
+        content:
+        - type: text
+          text: 'Reply with exactly the word: pong'
+      model: claude-haiku-5-5
+      system:
+      - type: text
+        text: You are a concise assistant.
+    method: POST
+    url: https://api.anthropic.com/v1/messages
+    headers:
+      accept: application/json
+      content-type: application/json
+      anthropic-version: '2026-10-21'
+  error: timeout
+  authored: true

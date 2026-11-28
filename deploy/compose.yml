@@ -1,0 +1,102 @@
+# The public demo on a small server: the app (recordings only unless an operator token
+# and a provider key are set), Postgres with pgvector (for live runs; no published port)
+# and Caddy in front (HTTPS with an automatic certificate for SHOWRUNNER_SITE).
+#
+#   cp deploy/.env.example deploy/.env      # then fill it in (see docs/DEPLOY.md)
+#   docker compose -f deploy/compose.yml --env-file deploy/.env up -d --build
+#
+# This file is separate from the development docker-compose.yml at the repository root
+# (which publishes the database on localhost:5433 for the tests).
+name: showrunner-demo
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: ${SHOWRUNNER_IMAGE:-showrunner-demo:local}
+    command:
+      - serve
+      - --public
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --files
+      - /data/runs
+      - --provider
+      - ${SHOWRUNNER_PROVIDER:-offline}
+    environment:
+      SHOWRUNNER_DATABASE_URL: postgresql://showrunner:${SHOWRUNNER_DB_PASSWORD:?set SHOWRUNNER_DB_PASSWORD in deploy/.env}@db:5432/showrunner
+      # empty: no live surface at all (recordings only); see docs/DEPLOY.md
+      SHOWRUNNER_OPERATOR_TOKEN: ${SHOWRUNNER_OPERATOR_TOKEN:-}
+      SHOWRUNNER_DAY_CAP_DOLLARS: ${SHOWRUNNER_DAY_CAP_DOLLARS:-1.00}
+      SHOWRUNNER_TOTAL_CAP_DOLLARS: ${SHOWRUNNER_TOTAL_CAP_DOLLARS:-5.00}
+      SHOWRUNNER_MAX_LIVE_RUNS: ${SHOWRUNNER_MAX_LIVE_RUNS:-1}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    volumes:
+      - runs:/data/runs
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    pids_limit: 256
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    # published on the server's own loopback only (checks over SSH); visitors come in
+    # through the proxy
+    ports:
+      - "127.0.0.1:${APP_PORT:-18081}:8080"
+
+  db:
+    image: pgvector/pgvector:0.8.7-pg16
+    environment:
+      POSTGRES_USER: showrunner
+      POSTGRES_PASSWORD: ${SHOWRUNNER_DB_PASSWORD:?set SHOWRUNNER_DB_PASSWORD in deploy/.env}
+      POSTGRES_DB: showrunner
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U showrunner -d showrunner"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+    shm_size: 128m
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+
+  proxy:
+    image: caddy:2.10.2-alpine
+    environment:
+      SHOWRUNNER_SITE: ${SHOWRUNNER_SITE:?set SHOWRUNNER_SITE (your domain) in deploy/.env}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+
+volumes:
+  runs:
+  pgdata:
+  caddy_data:
+  caddy_config:

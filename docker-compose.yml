@@ -1,0 +1,27 @@
+# Local services for Showrunner. Start the database with:  docker compose up -d db
+#
+# Postgres 16 with pgvector (LangGraph checkpoints, run leases, retrieval). It listens on
+# host port 5433 (not 5432) and only on localhost. Credentials come from the environment
+# (or a .env file next to this one, see .env.example); the defaults are for local use only.
+name: showrunner
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg16
+    environment:
+      POSTGRES_USER: ${SHOWRUNNER_DB_USER:-showrunner}
+      POSTGRES_PASSWORD: ${SHOWRUNNER_DB_PASSWORD:-showrunner}
+      POSTGRES_DB: ${SHOWRUNNER_DB_NAME:-showrunner}
+    ports:
+      - "127.0.0.1:${SHOWRUNNER_DB_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  pgdata:

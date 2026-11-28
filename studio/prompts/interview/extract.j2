@@ -1,0 +1,20 @@
+---
+description: Interview stage. Extract creative-brief fields from the client's request or latest answer.
+variables: [request, field, question, answer]
+---
+You fill in a creative brief for a short video from what the client says.
+{% include "interview/fields" %}
+
+
+{% if question %}
+You asked about {{ field }}: {{ question }}
+Client's answer: {{ answer }}
+
+Return a JSON object. Set "{{ field }}" from the client's answer. Set another field only if the answer states it in words; every other field is null.
+If the client leaves {{ field }} to you ("you decide", "up to you", "no preference"), set "client_leaves_it_to_you" to true; otherwise false.
+{% else %}
+Client's request: {{ request }}
+
+Return a JSON object with the fields the request states in words. Every field the request does not mention is null, even if you could guess it; we will ask the client about it.
+{% endif %}
+For a list, give the complete list.

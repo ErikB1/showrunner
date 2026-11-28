@@ -1,0 +1,41 @@
+# separate Claude Code account/config for this repo (claude-sr): login, sessions, memory
+/.claude-sr/
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# uv / virtualenv
+.venv/
+
+# tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+
+# coverage
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# secrets / local env
+.env
+.env.*
+!.env.example
+
+# IDEs / OS
+.idea/
+.vscode/
+.DS_Store
+/runs/
+
+# keyframe label set images (evals/labelset.py): too big for git; the manifest has their digests
+/data/keyframe-labelset/
+# pairwise comparison images (evals/pairwise.py): same rule
+/data/keyframe-pairwise/

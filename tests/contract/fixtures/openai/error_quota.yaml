@@ -1,0 +1,37 @@
+version: 1
+provider: openai
+scenario: error_quota
+source: authored-from-docs
+notes: 'Error envelope {error:{message,type,param,code}} as documented at https://developers.openai.com/api/docs/guides/agents/errors
+  (the only verbatim envelope found) and as parsed by the SDK (_client.py _make_status_error reads body[''error''];
+  _exceptions.APIError reads code/param/type). 429 billing error: codes credit_balance_exhausted / ...
+  and ''The broader error.type can still be insufficient_quota'' (https://developers.openai.com/api/docs/guides/error-codes).
+  No retry-after (not a temporary limit). Request instructions use the developer role (Chat Completions
+  reference, system message: ''With o1 models and newer, use developer messages for this purpose instead'').'
+interactions:
+- request:
+    body:
+      model: gpt-6-sol
+      messages:
+      - role: developer
+        content: You are a concise assistant.
+      - role: user
+        content: 'Reply with exactly the word: pong'
+      max_completion_tokens: 256
+    method: POST
+    url: https://api.openai.com/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      error:
+        message: You exceeded your current quota, please check your plan and billing details.
+        type: insufficient_quota
+        param: null
+        code: credit_balance_exhausted
+    status: 429
+    headers:
+      content-type: application/json
+      x-request-id: req_9a0b1c2d3e4f45a6b7c8d9e0f1a2b3c4
+  authored: true

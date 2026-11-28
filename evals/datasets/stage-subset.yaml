@@ -1,0 +1,41 @@
+# The fixed subset of the brief dataset that `showrunner eval --suite stage --tier cheap`
+# runs (evals/suite.py), sized so a live run on the local model (Ollama qwen3:8b) takes
+# about 15 minutes. Measured on 2026-11-28 with Ollama to ourselves: interview 200 s (21
+# cases), script 359 s (11 cases), storyboard about 220 s (4 cases), plus model loading;
+# the first full recording took 20 minutes with Ollama shared with another job.
+#
+# Chosen by a rule, not by results:
+#   interview:  every case of the dataset (the cheapest eval; 21 cases).
+#   script:     every second case by id, starting with the first (11 cases; durations
+#               15 to 60 s).
+#   storyboard: the script cases whose brief is at most 20 s (4 cases; the storyboard
+#               stage is the slowest per case and grows with the length).
+#
+# Changing a list, or a new version of the dataset, changes the requests: bump `version`,
+# re-record the cassettes (evals/cassettes/stage-cheap/) and update the baseline
+# (evals/baseline/stage-cheap.json). The loader checks the ids against the dataset.
+
+subset: stage-cheap
+version: 1
+dataset: interview-briefs@v2
+
+interview: all
+
+script:
+  - b01-vague-fox
+  - b03-vague-saving
+  - b05-vague-birthday
+  - b09-budget-app
+  - b11-running-shoe
+  - b15-robot-gardener
+  - b19-coffee-shop
+  - b21-charity-trees
+  - b23-horror-podcast
+  - b26-startup-recruiting
+  - b29-funny-printer
+
+storyboard:
+  - b09-budget-app
+  - b11-running-shoe
+  - b19-coffee-shop
+  - b23-horror-podcast

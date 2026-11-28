@@ -1,0 +1,64 @@
+version: 1
+provider: openai
+scenario: text_basic
+source: authored-from-docs
+notes: 'Authored from the Chat Completions reference (https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create;
+  completion object example: id, object, created, model, choices[].message{role, content, refusal, annotations},
+  logprobs, finish_reason, usage{prompt_tokens, completion_tokens, total_tokens, prompt_tokens_details{cached_tokens,
+  audio_tokens}, completion_tokens_details{reasoning_tokens, audio_tokens, accepted_prediction_tokens,
+  rejected_prediction_tokens}}, service_tier ''default'') and the openai 3.59 SDK types (types/chat/chat_completion.py,
+  types/completion_usage.py). gpt-6-sol has no dated snapshot (https://developers.openai.com/api/docs/models/gpt-6-sol),
+  so model echoes the id. Token counts are plausible values, not measurements. Requests without tools
+  leave reasoning_effort at the model default (medium), so reasoning_tokens > 0; requests with tools carry
+  reasoning_effort ''none'' (the only effort gpt-6-sol accepts with tools on Chat Completions), so reasoning_tokens
+  is 0. x-request-id per https://developers.openai.com/api/reference/overview. Request instructions use
+  the developer role (Chat Completions reference, system message: ''With o1 models and newer, use developer
+  messages for this purpose instead'').'
+interactions:
+- request:
+    body:
+      model: gpt-6-sol
+      messages:
+      - role: developer
+        content: You are a concise assistant.
+      - role: user
+        content: 'Reply with exactly the word: pong'
+      max_completion_tokens: 256
+    method: POST
+    url: https://api.openai.com/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      id: chatcmpl-Cq3aL0d1Xw8m2TbV5kN6pRyHsZ4uE
+      object: chat.completion
+      created: 1795622400
+      model: gpt-6-sol
+      choices:
+      - index: 0
+        message:
+          role: assistant
+          content: pong
+          refusal: null
+          annotations: []
+        logprobs: null
+        finish_reason: stop
+      usage:
+        prompt_tokens: 22
+        completion_tokens: 71
+        total_tokens: 93
+        prompt_tokens_details:
+          cached_tokens: 0
+          audio_tokens: 0
+        completion_tokens_details:
+          reasoning_tokens: 64
+          audio_tokens: 0
+          accepted_prediction_tokens: 0
+          rejected_prediction_tokens: 0
+      service_tier: default
+    status: 200
+    headers:
+      content-type: application/json
+      x-request-id: req_7f3c9a2b1e8d4c6fa0b5d2e1c3f4a5b6
+  authored: true

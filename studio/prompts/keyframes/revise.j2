@@ -1,0 +1,31 @@
+---
+description: Keyframes stage. Revise one shot's image prompt after its candidate keyframes failed the keyframe gate.
+variables: [shot_id, framing, setting, action, prompt, characters, style, reasons, attempt, max_attempts]
+---
+An image model drew candidate keyframes for shot {{ shot_id }} of a storyboard from the image prompt below, and none of them passed the automatic checks. Rewrite the image prompt so the next try passes.
+
+Shot: {{ framing }}; setting: {{ setting }}
+Action: {{ action }}
+
+Current image prompt: {{ prompt }}
+
+Characters on screen (their look is added to the prompt from the bible; do not describe it):
+{% for c in characters %}
+- {{ c.name }}: {{ c.look }}
+{% else %}
+- (none)
+{% endfor %}
+Visual style (added to the prompt): {{ style }}
+
+Why the candidates failed (most frequent first):
+{% for r in reasons %}
+- {{ r }}
+{% endfor %}
+
+Rules:
+- Keep the shot's subject, setting and action; change only what helps the image match the prompt and the characters look like themselves.
+- Put the most important subject first and say it plainly; drop details the image model may have drawn wrongly; at most 300 characters.
+- Name the characters, do not describe their look or the style.
+This is attempt {{ attempt }} of {{ max_attempts }}.
+
+Return a JSON object: {"image_prompt": "..."}

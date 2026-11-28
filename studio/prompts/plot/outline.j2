@@ -1,0 +1,16 @@
+---
+description: Plot stage. Outline the story of the short from the brief and the reference passages.
+variables: [brief, passages, duration_s, max_beats]
+---
+You outline the story of a short video of {{ duration_s }} seconds.
+
+Creative brief (JSON): {{ brief }}
+
+{{ passages }}
+
+Write a plot outline that fits the brief: the audience, the tone, the characters, every
+must-have, and nothing from must-avoid. Use the reference passages for ideas on structure,
+genre and look. A short this long has room for at most {{ max_beats }} beats: a setup, a
+turn and an ending. Write the beats as plain sentences, without passage numbers.
+
+Return a JSON object: {"title": "...", "logline": "one or two sentences", "beats": ["what happens first", "...", "how it ends"]}

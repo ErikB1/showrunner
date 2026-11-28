@@ -1,0 +1,133 @@
+version: 1
+provider: gemini
+scenario: tool_round_trip
+source: authored-from-docs
+notes: 'Function call with id (Gemini 3 always returns one) and its thought signature on the functionCall
+  part: https://aistudio.google.com/docs/function-calling.md?generate-content=true (''How function calling
+  works''), https://aistudio.google.com/docs/thought-signatures.md?generate-content=true (''Signatures
+  in function calling parts''). STOP with a function call is the documented finish reason.'
+interactions:
+- request:
+    body:
+      contents:
+      - parts:
+        - text: What's the weather in Paris? Use the tool.
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant. Use tools when they help.
+        role: user
+      tools:
+      - functionDeclarations:
+        - description: Get the current weather for a city.
+          name: get_weather
+          parameters_json_schema:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+      generationConfig:
+        maxOutputTokens: 1024
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    body:
+      candidates:
+      - content:
+          parts:
+          - functionCall:
+              name: get_weather
+              args:
+                city: Paris
+              id: 7f3a91c2
+            thoughtSignature: Cl8BQp2T3ptM1LpwrDK1cXNRwPpO4Xt0k3vgIjTgty9tnTlLCvx2i8A8MC3MOq3Kq8K3eW2QUx/zyGWAF48RQl9O3p6dpNVCI1LtzYfD4ADpW5LWuSdQsrikNdnMDIJpx/DV
+          role: model
+        finishReason: STOP
+        index: 0
+      usageMetadata:
+        promptTokenCount: 52
+        candidatesTokenCount: 15
+        totalTokenCount: 67
+        promptTokensDetails:
+        - modality: TEXT
+          tokenCount: 52
+      modelVersion: gemini-3.5-flash-lite
+      responseId: eablO5mbG4EaDYyfQO5nog
+    status: 200
+    headers:
+      content-type: application/json; charset=UTF-8
+      x-gemini-service-tier: standard
+  authored: true
+- request:
+    body:
+      contents:
+      - parts:
+        - text: What's the weather in Paris? Use the tool.
+        role: user
+      - parts:
+        - functionCall:
+            id: 7f3a91c2
+            args:
+              city: Paris
+            name: get_weather
+          thoughtSignature: Cl8BQp2T3ptM1LpwrDK1cXNRwPpO4Xt0k3vgIjTgty9tnTlLCvx2i8A8MC3MOq3Kq8K3eW2QUx_zyGWAF48RQl9O3p6dpNVCI1LtzYfD4ADpW5LWuSdQsrikNdnMDIJpx_DV
+        role: model
+      - parts:
+        - functionResponse:
+            id: 7f3a91c2
+            name: get_weather
+            response:
+              output: 18°C and sunny
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant. Use tools when they help.
+        role: user
+      tools:
+      - functionDeclarations:
+        - description: Get the current weather for a city.
+          name: get_weather
+          parameters_json_schema:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+      generationConfig:
+        maxOutputTokens: 1024
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    body:
+      candidates:
+      - content:
+          parts:
+          - text: It's 18°C and sunny in Paris right now.
+          role: model
+        finishReason: STOP
+        index: 0
+      usageMetadata:
+        promptTokenCount: 118
+        candidatesTokenCount: 13
+        totalTokenCount: 131
+        promptTokensDetails:
+        - modality: TEXT
+          tokenCount: 118
+      modelVersion: gemini-3.5-flash-lite
+      responseId: Z7W-PTeId4ZwOWzsZmihAg
+    status: 200
+    headers:
+      content-type: application/json; charset=UTF-8
+      x-gemini-service-tier: standard
+  authored: true

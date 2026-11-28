@@ -1,0 +1,23 @@
+# Caddy in front of the app. SHOWRUNNER_SITE is the public domain (e.g. demo.example.org):
+# Caddy then gets and renews a Let's Encrypt certificate by itself (ports 80 and 443 must
+# reach this server and the domain's DNS must point at it) and redirects HTTP to HTTPS.
+# For a local check without a domain set SHOWRUNNER_SITE=:80 (plain HTTP, no certificate).
+# No access log is configured (request headers, such as an operator token, are never
+# written anywhere by the proxy).
+{
+	admin off
+}
+
+{$SHOWRUNNER_SITE} {
+	request_body {
+		max_size 64KB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	reverse_proxy app:8080 {
+		# the event streams: send each event at once
+		flush_interval -1
+	}
+}

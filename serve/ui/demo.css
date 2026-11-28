@@ -1,0 +1,31 @@
+/* The replay page of the recorded demo runs (demo.html); colours come from style.css. */
+.badge.recording { background: var(--warn); letter-spacing: 0.04em; }
+.card > h3:first-child { margin-top: 0; }
+.notice { border-left: 4px solid var(--warn); }
+.notice p { margin: 0 0 6px; }
+.notice ul { margin: 4px 0 0; padding-left: 18px; }
+.mono { font-family: ui-monospace, monospace; }
+.request { font-size: 17px; margin: 8px 0; }
+select { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 4px 8px; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 8px 0;
+  font-size: 13px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.stages { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 12px 0 0; }
+.stages li { border: 1px solid var(--line); border-radius: 12px; padding: 1px 10px; font-size: 12px;
+  color: var(--muted); }
+.stages li.done { border-color: var(--ok); color: var(--ok); }
+.stages li.current { border-color: var(--accent); color: var(--card); background: var(--accent); }
+.qa li { margin: 6px 0; }
+.qa .answer { color: var(--ok); }
+.frame.pending-frame { opacity: 0.45; }
+.cands { margin: 4px 0 0; padding-left: 16px; }
+.cost { border-collapse: collapse; font-size: 13px; width: 100%; }
+.cost th, .cost td { border-bottom: 1px solid var(--line); padding: 3px 8px 3px 0; text-align: left; }
+.cost td.num, .cost th.num { text-align: right; }
+.events .t { color: var(--muted); margin-right: 6px; }
+@media (max-width: 520px) {
+  .facts { grid-template-columns: 1fr; }
+  .facts dt { margin-top: 4px; }
+}

@@ -1,0 +1,35 @@
+version: 1
+provider: gemini
+scenario: error_model_not_found
+source: authored-from-docs
+notes: 404 NOT_FOUND (https://aistudio.google.com/docs/api-errors.md?generate-content=true); message wording
+  not documented.
+interactions:
+- request:
+    body:
+      contents:
+      - parts:
+        - text: 'Reply with exactly the word: pong'
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant.
+        role: user
+      generationConfig:
+        maxOutputTokens: 256
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    body:
+      error:
+        code: 404
+        message: models/gemini-3.5-flash-lite is not found for API version v1, or is not supported for
+          generateContent. Call ListModels to see the list of available models and their supported methods.
+        status: NOT_FOUND
+    status: 404
+    headers:
+      content-type: application/json; charset=UTF-8
+  authored: true

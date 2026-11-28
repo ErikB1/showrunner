@@ -1,0 +1,142 @@
+version: 1
+provider: ollama
+scenario: tool_round_trip
+source: recorded
+recorded_at: '2026-11-25'
+interactions:
+- request:
+    body:
+      model: qwen3:8b
+      messages:
+      - role: system
+        content: You are a concise assistant. Use tools when they help.
+      - role: user
+        content: What's the weather in Paris? Use the tool.
+      tools:
+      - type: function
+        function:
+          name: get_weather
+          parameters:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+          description: Get the current weather for a city.
+      max_tokens: 1024
+    method: POST
+    url: http://127.0.0.1:11434/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      id: chatcmpl-856
+      object: chat.completion
+      created: 1795620121
+      model: qwen3:8b
+      system_fingerprint: fp_ollama
+      choices:
+      - index: 0
+        message:
+          role: assistant
+          content: ''
+          reasoning: 'Okay, the user is asking about the weather in Paris. I need to use the get_weather
+            function. Let me check the tools provided. The function requires a city parameter, and the
+            example given is Paris. So I should call get_weather with city set to Paris. I''ll make sure
+            to format the tool call correctly in JSON inside the XML tags.
+
+            '
+          tool_calls:
+          - id: call_ho4uscl4
+            index: 0
+            type: function
+            function:
+              name: get_weather
+              arguments: '{"city":"Paris"}'
+        finish_reason: tool_calls
+      usage:
+        prompt_tokens: 165
+        prompt_tokens_details:
+          cached_tokens: 164
+        completion_tokens: 95
+        total_tokens: 260
+    status: 200
+    headers:
+      content-type: application/json
+- request:
+    body:
+      model: qwen3:8b
+      messages:
+      - role: system
+        content: You are a concise assistant. Use tools when they help.
+      - role: user
+        content: What's the weather in Paris? Use the tool.
+      - role: assistant
+        content: null
+        tool_calls:
+        - id: call_ho4uscl4
+          type: function
+          function:
+            name: get_weather
+            arguments: '{"city":"Paris"}'
+        reasoning: 'Okay, the user is asking about the weather in Paris. I need to use the get_weather
+          function. Let me check the tools provided. The function requires a city parameter, and the example
+          given is Paris. So I should call get_weather with city set to Paris. I''ll make sure to format
+          the tool call correctly in JSON inside the XML tags.
+
+          '
+      - role: tool
+        tool_call_id: call_ho4uscl4
+        content: 18°C and sunny
+      tools:
+      - type: function
+        function:
+          name: get_weather
+          parameters:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+          description: Get the current weather for a city.
+      max_tokens: 1024
+    method: POST
+    url: http://127.0.0.1:11434/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      id: chatcmpl-301
+      object: chat.completion
+      created: 1795620124
+      model: qwen3:8b
+      system_fingerprint: fp_ollama
+      choices:
+      - index: 0
+        message:
+          role: assistant
+          content: The current weather in Paris is 18°C and sunny. It's a pleasant day! 🌞
+          reasoning: 'Okay, the user asked for the weather in Paris, and I used the get_weather function.
+            The response came back as 18°C and sunny. Now I need to present this information clearly.
+            Let me start by stating the current weather in Paris. I should mention the temperature and
+            the condition. Maybe add a friendly note about the weather being pleasant. Keep it concise
+            and straightforward. Make sure there are no errors in the details provided. Alright, that
+            should cover it.
+
+            '
+        finish_reason: stop
+      usage:
+        prompt_tokens: 276
+        prompt_tokens_details:
+          cached_tokens: 166
+        completion_tokens: 122
+        total_tokens: 398
+    status: 200
+    headers:
+      content-type: application/json

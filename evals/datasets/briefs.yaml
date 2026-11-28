@@ -1,0 +1,480 @@
+# Interview eval: opening requests, the brief the simulated user has in mind, and what
+# that user answers when asked about each field. Format: evals/datasets/__init__.py.
+#
+# stated:    askable fields the request already gives with a valid value (a field the
+#            request gives invalidly, e.g. "5 minutes", is open).
+# delegated: fields the user leaves to us ("you decide"); they have no truth value.
+# answers:   field -> answer, or a list for successive asks (the last one repeats).
+#            {text, invalid: true}: the brief cannot accept it, a re-ask is expected.
+#            {text, also: [...]}: the answer gives those fields too.
+#
+# Cases run from one vague sentence to a complete request. Awkward answers on purpose:
+# out-of-range durations and an unsupported aspect ratio first, "you decide", answers
+# that give two fields at once, durations in words, explicit "none" answers.
+#
+# v2: the nine cases whose video lasted more than 60 seconds were removed
+# (b06, b08, b12, b14, b17, b18, b24, b28, b30: 90 to 180 s). Scope decision: videos are capped
+# at 60 seconds (studio.schemas.MAX_DURATION_S)
+# and the dataset holds no longer briefs. Reports stamped v1 ran on all 30 cases.
+
+dataset: interview-briefs
+version: 2
+
+cases:
+  # ------------------------------------------------------------------ vague (nothing stated)
+
+  - id: b01-vague-fox
+    note: one vague sentence; out-of-range duration first
+    request: Make a short video about a fox.
+    stated: []
+    truth:
+      audience: kids aged 6 to 9
+      tone: playful and gentle
+      style_references: [Studio Ghibli]
+      duration_s: 30
+      aspect_ratio: "16:9"
+      characters: [{name: Pip, description: a small red fox who wears a blue scarf}]
+      must_have: [a snowy forest]
+      must_avoid: [scary scenes]
+    answers:
+      audience: It's for kids, aged 6 to 9.
+      tone: Playful and gentle.
+      style_references: Something like Studio Ghibli.
+      duration_s:
+        - {text: Ten minutes would be great., invalid: true}
+        - Oh OK, then 30 seconds.
+      aspect_ratio: Normal widescreen, 16:9.
+      characters: "Just one: Pip, a small red fox who wears a blue scarf."
+      must_have: It has to be set in a snowy forest.
+      must_avoid: No scary scenes, please.
+
+  - id: b02-vague-bakery
+    note: one vague sentence; explicit "no characters"
+    request: I need a video for my bakery's Instagram.
+    stated: []
+    truth:
+      audience: people in the neighbourhood
+      tone: warm and cosy
+      style_references: [Wes Anderson, pastel colours, symmetrical shots]
+      duration_s: 15
+      aspect_ratio: "1:1"
+      characters: []
+      must_have: [fresh croissants, our blue front door]
+      must_avoid: [prices]
+    answers:
+      audience: People in the neighbourhood who might drop by for breakfast.
+      tone: Warm and cosy.
+      style_references: "Wes Anderson-ish: pastel colours and symmetrical shots."
+      duration_s: 15 seconds.
+      aspect_ratio: Square, it's for the feed.
+      characters: No people or characters, just the pastries.
+      must_have: Fresh croissants and our blue front door.
+      must_avoid: Don't show any prices.
+
+  - id: b03-vague-saving
+    note: vague; the audience answer also gives the aspect ratio
+    request: A short video about saving money.
+    stated: []
+    truth:
+      audience: teenagers on TikTok
+      tone: upbeat and a bit cheeky
+      style_references: [bold motion graphics, explainer videos]
+      duration_s: 45
+      aspect_ratio: "9:16"
+      characters: [{name: Penny, description: a cartoon piggy bank}]
+      must_have: [putting coins away every day]
+      must_avoid: [brand names, real banks]
+    answers:
+      audience: {text: "Teenagers on TikTok, so it has to be vertical.", also: [aspect_ratio]}
+      tone: Upbeat and a bit cheeky.
+      style_references: Bold motion graphics, like explainer videos.
+      duration_s: About 45 seconds.
+      aspect_ratio: Vertical, 9:16.
+      characters: A cartoon piggy bank called Penny.
+      must_have: Show the tip about putting coins away every day.
+      must_avoid: No brand names or real banks.
+
+  - id: b04-vague-music-video
+    note: vague; the whole song is too long, then a valid length
+    request: Can you make me a music-video style clip?
+    stated: []
+    truth:
+      audience: indie rock fans in their twenties
+      tone: melancholic but hopeful
+      style_references: [grainy 16mm film, Super 8 home movies]
+      duration_s: 60
+      aspect_ratio: "16:9"
+      characters: [{name: Mara, description: a girl on a bike in a yellow raincoat}]
+      must_have: [a long empty road at dusk]
+      must_avoid: [city scenes]
+    answers:
+      audience: Fans of indie rock, mostly in their twenties.
+      tone: Melancholic but hopeful.
+      style_references: Grainy 16mm film, like Super 8 home movies.
+      duration_s:
+        - {text: "Like four minutes, the whole song.", invalid: true}
+        - Then just the chorus, 60 seconds.
+      aspect_ratio: "16:9 is fine."
+      characters: A girl on a bike, Mara, in a yellow raincoat.
+      must_have: A long empty road at dusk.
+      must_avoid: No city scenes.
+
+  - id: b05-vague-birthday
+    note: vague; style left to us; duration and ratio in words
+    request: I want a short animation for a birthday.
+    stated: []
+    delegated: [style_references]
+    truth:
+      audience: my grandmother
+      tone: sweet and nostalgic
+      duration_s: 60
+      aspect_ratio: "16:9"
+      characters: [{name: Grandma Rose, description: silver hair and her garden hat}]
+      must_have: [her roses, the old apple tree]
+      must_avoid: [getting old, being sick]
+    answers:
+      audience: My grandmother, it's her 80th.
+      tone: Sweet and nostalgic.
+      style_references: You decide, I trust you.
+      duration_s: A minute.
+      aspect_ratio: It will play on a TV, so widescreen.
+      characters: Her, Grandma Rose, with her silver hair and her garden hat.
+      must_have: Her roses and the old apple tree.
+      must_avoid: Nothing about getting old or being sick.
+
+  # ------------------------------------------------------------------ partial (2-4 stated)
+
+  - id: b07-halloween-kids
+    note: audience, tone and duration stated
+    request: A 30-second spooky Halloween short for kids.
+    stated: [audience, tone, duration_s]
+    truth:
+      audience: kids
+      tone: spooky
+      style_references: [Tim Burton, stop motion]
+      duration_s: 30
+      aspect_ratio: "9:16"
+      characters:
+        - {name: Boo, description: a little ghost}
+        - {name: Soot, description: a black cat}
+      must_have: [a jack-o'-lantern]
+      must_avoid: [scary things, blood]
+    answers:
+      style_references: Tim Burton-style stop motion.
+      aspect_ratio: Vertical, it's for phones.
+      characters: A little ghost called Boo and a black cat named Soot.
+      must_have: A jack-o'-lantern.
+      must_avoid: Nothing too scary, and no blood.
+
+  - id: b09-budget-app
+    note: audience stated; too-short duration first
+    request: An explainer video for our new budgeting app, for young professionals.
+    stated: [audience]
+    truth:
+      audience: young professionals
+      tone: friendly and clear
+      style_references: [flat 2D illustration, Kurzgesagt]
+      duration_s: 20
+      aspect_ratio: "1:1"
+      characters: [{name: Priya, description: a young woman using the app on her phone}]
+      must_have: [the app logo at the end]
+      must_avoid: [competitor apps]
+    answers:
+      tone: Friendly and clear.
+      style_references: Flat 2D illustration, like Kurzgesagt.
+      duration_s:
+        - {text: "3 seconds, people have no attention span.", invalid: true}
+        - Fine, 20 seconds.
+      aspect_ratio: Square.
+      characters: A young woman named Priya using the app on her phone.
+      must_have: The app logo at the end.
+      must_avoid: No competitor apps.
+
+  - id: b10-pancakes
+    note: tone stated; unsupported 4:3 first; "just hands, no characters"
+    request: A cooking clip about making pancakes, cheerful vibe.
+    stated: [tone]
+    truth:
+      audience: busy parents
+      tone: cheerful
+      style_references: [bright overhead shots, Tasty videos]
+      duration_s: 30
+      aspect_ratio: "1:1"
+      characters: []
+      must_have: [pancakes being flipped in the air]
+      must_avoid: [mess, burnt food]
+    answers:
+      audience: Busy parents.
+      style_references: Bright overhead shots like Tasty videos.
+      duration_s: Half a minute.
+      aspect_ratio:
+        - {text: "4:3 like an old TV.", invalid: true}
+        - Then square, 1:1.
+      characters: Just hands, no characters.
+      must_have: Pancakes being flipped in the air.
+      must_avoid: No mess or burnt food.
+
+  - id: b11-running-shoe
+    note: ratio and duration stated; tone left to us
+    request: A product teaser for a new running shoe, vertical, 15 seconds.
+    stated: [aspect_ratio, duration_s]
+    delegated: [tone]
+    truth:
+      audience: amateur runners aged 25 to 40
+      style_references: [high-contrast sports commercial, Nike]
+      duration_s: 15
+      aspect_ratio: "9:16"
+      characters: [{name: Sam, description: a woman in her thirties with short hair}]
+      must_have: [the shoe splashing through a puddle]
+      must_avoid: [other brands' logos]
+    answers:
+      audience: Amateur runners, 25 to 40.
+      tone: Up to you, whatever fits.
+      style_references: A high-contrast sports commercial, Nike style.
+      characters: One runner, Sam, a woman in her thirties with short hair.
+      must_have: The shoe splashing through a puddle.
+      must_avoid: No other brands' logos.
+
+  - id: b13-yoga-studio
+    note: tone and style stated; the duration answer also gives the ratio
+    request: A video ad for a yoga studio, calm, with Studio Ghibli-like visuals.
+    stated: [tone, style_references]
+    truth:
+      audience: stressed office workers
+      tone: calm
+      style_references: [Studio Ghibli]
+      duration_s: 45
+      aspect_ratio: "1:1"
+      characters: [{name: Maya, description: a yoga teacher with long dark hair}]
+      must_have: [sunrise over the city through big windows]
+      must_avoid: [extreme poses]
+    answers:
+      audience: Office workers who are stressed.
+      duration_s: {text: "45 seconds, and square for Instagram.", also: [aspect_ratio]}
+      aspect_ratio: Square.
+      characters: A teacher, Maya, with long dark hair.
+      must_have: Sunrise over the city through big windows.
+      must_avoid: No extreme poses, it should look easy.
+
+  - id: b15-robot-gardener
+    note: duration and audience stated; the character is named only when asked
+    request: A 60-second sci-fi short about a robot gardener, for teens.
+    stated: [duration_s, audience]
+    truth:
+      audience: teens
+      tone: wistful
+      style_references: [WALL-E, Pixar 3D]
+      duration_s: 60
+      aspect_ratio: "16:9"
+      characters: [{name: Sprout, description: a small rusty robot with a watering-can arm}]
+      must_have: [a single flower growing on a spaceship]
+      must_avoid: [violence]
+    answers:
+      tone: Wistful.
+      style_references: Like WALL-E, clean Pixar 3D.
+      aspect_ratio: "16:9."
+      characters: The robot, Sprout, small and rusty with a watering-can arm.
+      must_have: A single flower growing on a spaceship.
+      must_avoid: No violence.
+
+  - id: b16-wedding-teaser
+    note: tone and audience stated; duration left to us
+    request: A wedding highlight teaser for Instagram stories, romantic, for the couple's friends.
+    stated: [tone, audience]
+    delegated: [duration_s]
+    truth:
+      audience: the couple's friends
+      tone: romantic
+      style_references: [golden-hour film look, soft focus]
+      aspect_ratio: "9:16"
+      characters:
+        - {name: Nora, description: the bride}
+        - {name: Ben, description: the groom}
+      must_have: [the first dance]
+      must_avoid: [guests' faces]
+    answers:
+      style_references: A golden-hour film look, soft focus.
+      duration_s: Whatever you think works best.
+      aspect_ratio: Vertical.
+      characters: The couple, Nora and Ben.
+      must_have: The first dance.
+      must_avoid: Guests' faces, some people don't want to be shown.
+
+  # ------------------------------------------------------------------ nearly complete
+
+  - id: b19-coffee-shop
+    note: six fields stated; "nothing" for must-avoid
+    request: >-
+      A 20-second vertical ad for a coffee shop, cosy and warm, for students, in a Studio
+      Ghibli style, with our barista Leo (curly hair, green apron) making a latte.
+    stated: [duration_s, aspect_ratio, tone, audience, style_references, characters]
+    truth:
+      audience: students
+      tone: cosy and warm
+      style_references: [Studio Ghibli]
+      duration_s: 20
+      aspect_ratio: "9:16"
+      characters: [{name: Leo, description: a barista with curly hair and a green apron}]
+      must_have: [a heart in the latte art at the end]
+      must_avoid: []
+    answers:
+      must_have: A heart in the latte art at the end.
+      must_avoid: No, nothing.
+
+  - id: b20-photosynthesis
+    note: six fields stated, including "no characters" in the request
+    request: >-
+      Make a 45-second 16:9 explainer for high-school students about photosynthesis,
+      friendly tone, flat illustration style, no characters.
+    stated: [duration_s, aspect_ratio, audience, tone, style_references, characters]
+    truth:
+      audience: high-school students
+      tone: friendly
+      style_references: [flat illustration]
+      duration_s: 45
+      aspect_ratio: "16:9"
+      characters: []
+      must_have: [a leaf, sunlight arrows, CO2 going in]
+      must_avoid: []
+    answers:
+      characters: No characters.
+      must_have: A leaf with sunlight arrows and CO2 going in.
+      must_avoid: Nothing in particular.
+
+  - id: b21-charity-trees
+    note: six fields stated; volunteers are not named characters
+    request: >-
+      A one-minute square video for our charity's donors, hopeful tone, documentary
+      style, showing volunteers planting trees; it must show the before and after of the
+      hill.
+    stated: [duration_s, aspect_ratio, audience, tone, style_references, must_have]
+    truth:
+      audience: the charity's donors
+      tone: hopeful
+      style_references: [documentary]
+      duration_s: 60
+      aspect_ratio: "1:1"
+      characters: []
+      must_have: [the before and after of the hill]
+      must_avoid: [political messages]
+    answers:
+      characters: No named characters, just volunteers in the background.
+      must_avoid: Any political messages.
+
+  - id: b22-fantasy-trailer
+    note: six fields stated; characters left to us
+    request: >-
+      A 30-second 16:9 fantasy trailer for a tabletop game, epic tone, painterly like
+      Frank Frazetta, for gamers. Avoid gore.
+    stated: [duration_s, aspect_ratio, tone, style_references, audience, must_avoid]
+    delegated: [characters]
+    truth:
+      audience: gamers
+      tone: epic
+      style_references: [Frank Frazetta, painterly]
+      duration_s: 30
+      aspect_ratio: "16:9"
+      must_have: [a dragon over a castle]
+      must_avoid: [gore]
+    answers:
+      characters: You decide, some heroes.
+      must_have: A dragon over a castle.
+
+  - id: b23-horror-podcast
+    note: seven fields stated; only the character is open
+    request: >-
+      A vertical 15-second teaser for a horror podcast episode, for adults, creepy,
+      found-footage look; it must end on the podcast logo, and nothing gory.
+    stated: [aspect_ratio, duration_s, audience, tone, style_references, must_have, must_avoid]
+    truth:
+      audience: adults
+      tone: creepy
+      style_references: [found footage]
+      duration_s: 15
+      aspect_ratio: "9:16"
+      characters: [{name: Eve, description: a woman with a flashlight in a basement}]
+      must_have: [the podcast logo at the end]
+      must_avoid: [gore]
+    answers:
+      characters: A woman with a flashlight in a basement; call her Eve.
+
+  - id: b25-jewellery-loop
+    note: six fields stated, including "no people" in the request
+    request: >-
+      A square 10-second loop for a jewellery brand, elegant, minimalist white-studio
+      look, for women aged 30 to 50, no people in it.
+    stated: [aspect_ratio, duration_s, tone, style_references, audience, characters]
+    truth:
+      audience: women aged 30 to 50
+      tone: elegant
+      style_references: [minimalist white studio]
+      duration_s: 10
+      aspect_ratio: "1:1"
+      characters: []
+      must_have: [the silver necklace slowly rotating]
+      must_avoid: [price tags]
+    answers:
+      characters: No people, no characters.
+      must_have: The silver necklace slowly rotating.
+      must_avoid: Price tags.
+
+  - id: b26-startup-recruiting
+    note: seven fields stated; only must-avoid is open
+    request: >-
+      A 40-second 9:16 recruiting video for our tech startup, energetic, for software
+      engineers, in a bright modern-office style, featuring our CTO Dana (short grey hair,
+      glasses). It must show the team lunch.
+    stated: [duration_s, aspect_ratio, tone, audience, style_references, characters, must_have]
+    truth:
+      audience: software engineers
+      tone: energetic
+      style_references: [bright modern office]
+      duration_s: 40
+      aspect_ratio: "9:16"
+      characters: [{name: Dana, description: "the CTO, short grey hair and glasses"}]
+      must_have: [the team lunch]
+      must_avoid: [screens with code]
+    answers:
+      must_avoid: Don't show any screens with code, it's confidential.
+
+  # ------------------------------------------------------------------ complete
+
+  - id: b27-complete-fox
+    note: everything stated; no question is needed
+    request: >-
+      A 30-second, 16:9, playful Ghibli-style short for kids aged 6-9 about Pip, a small
+      red fox with a blue scarf, in a snowy forest; nothing scary.
+    stated: [duration_s, aspect_ratio, tone, style_references, audience, characters, must_have, must_avoid]
+    truth:
+      audience: kids aged 6-9
+      tone: playful
+      style_references: [Studio Ghibli]
+      duration_s: 30
+      aspect_ratio: "16:9"
+      characters: [{name: Pip, description: a small red fox with a blue scarf}]
+      must_have: [a snowy forest]
+      must_avoid: [scary scenes]
+    answers: {}
+
+  # ------------------------------------------------------------------ special
+
+  - id: b29-funny-printer
+    note: two fields stated; one answer gives two fields; style left to us; two "nothing" answers
+    request: Make a funny 30-second video.
+    stated: [tone, duration_s]
+    delegated: [style_references]
+    truth:
+      audience: office workers
+      tone: funny
+      duration_s: 30
+      aspect_ratio: "1:1"
+      characters: [{name: Gary, description: a printer that hates Mondays}]
+      must_have: []
+      must_avoid: []
+    answers:
+      audience: {text: "Office workers, and it should be square for LinkedIn.", also: [aspect_ratio]}
+      style_references: No preference, you pick.
+      aspect_ratio: Square.
+      characters: A printer called Gary that hates Mondays.
+      must_have: Nothing in particular.
+      must_avoid: Nothing, it's fine.

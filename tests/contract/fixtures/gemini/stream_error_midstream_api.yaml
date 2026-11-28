@@ -1,0 +1,52 @@
+version: 1
+provider: gemini
+scenario: stream_error_midstream_api
+source: authored-from-docs
+notes: 'In-stream 500 INTERNAL error object in the google.rpc format of https://aistudio.google.com/docs/api-errors.md?generate-content=true.
+  UNCERTAIN: the exact mid-stream shape is not documented; this is the shape the SDK detects (a chunk
+  whose JSON starts with an error key).'
+interactions:
+- request:
+    body:
+      contents:
+      - parts:
+        - text: 'Reply with exactly the word: pong'
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant.
+        role: user
+      generationConfig:
+        maxOutputTokens: 256
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    status: 200
+    headers:
+      content-type: text/event-stream
+      x-gemini-service-tier: standard
+    sse:
+    - data:
+        candidates:
+        - content:
+            parts:
+            - text: po
+            role: model
+          index: 0
+        usageMetadata:
+          promptTokenCount: 14
+          totalTokenCount: 14
+          promptTokensDetails:
+          - modality: TEXT
+            tokenCount: 14
+        modelVersion: gemini-3.5-flash-lite
+        responseId: szWUc-EyejOjbjdH-LhLsg
+    - data:
+        error:
+          code: 500
+          message: An internal error has occurred. Please retry or report in https://developers.generativeai.google/guide/troubleshooting
+          status: INTERNAL
+  authored: true

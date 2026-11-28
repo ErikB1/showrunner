@@ -1,0 +1,92 @@
+version: 1
+provider: gemini
+scenario: error_rate_limit
+source: authored-from-docs
+notes: '429 RESOURCE_EXHAUSTED (https://aistudio.google.com/docs/api-errors.md?generate-content=true);
+  the delay is in the body as google.rpc.RetryInfo.retryDelay, not a retry-after header. UNCERTAIN: the
+  QuotaFailure/RetryInfo details are not in the official docs (shape from community-reported bodies).'
+interactions:
+- request:
+    body:
+      contents:
+      - parts:
+        - text: 'Reply with exactly the word: pong'
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant.
+        role: user
+      generationConfig:
+        maxOutputTokens: 256
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    body:
+      error:
+        code: 429
+        message: You exceeded your current quota, please check your plan and billing details.
+        status: RESOURCE_EXHAUSTED
+        details:
+        - '@type': type.googleapis.com/google.rpc.QuotaFailure
+          violations:
+          - quotaMetric: generativelanguage.googleapis.com/generate_content_paid_tier_input_token_count
+            quotaId: GenerateContentPaidTierInputTokensPerModelPerMinute
+            quotaDimensions:
+              location: global
+              model: gemini-3.5-flash-lite
+            quotaValue: '4000000'
+        - '@type': type.googleapis.com/google.rpc.Help
+          links:
+          - description: Learn more about Gemini API quotas
+            url: https://ai.google.dev/gemini-api/docs/rate-limits
+        - '@type': type.googleapis.com/google.rpc.RetryInfo
+          retryDelay: 7s
+    status: 429
+    headers:
+      content-type: application/json; charset=UTF-8
+  authored: true
+- request:
+    body:
+      contents:
+      - parts:
+        - text: 'Reply with exactly the word: pong'
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant.
+        role: user
+      generationConfig:
+        maxOutputTokens: 256
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    body:
+      error:
+        code: 429
+        message: You exceeded your current quota, please check your plan and billing details.
+        status: RESOURCE_EXHAUSTED
+        details:
+        - '@type': type.googleapis.com/google.rpc.QuotaFailure
+          violations:
+          - quotaMetric: generativelanguage.googleapis.com/generate_content_paid_tier_input_token_count
+            quotaId: GenerateContentPaidTierInputTokensPerModelPerMinute
+            quotaDimensions:
+              location: global
+              model: gemini-3.5-flash-lite
+            quotaValue: '4000000'
+        - '@type': type.googleapis.com/google.rpc.Help
+          links:
+          - description: Learn more about Gemini API quotas
+            url: https://ai.google.dev/gemini-api/docs/rate-limits
+        - '@type': type.googleapis.com/google.rpc.RetryInfo
+          retryDelay: 7s
+    status: 429
+    headers:
+      content-type: application/json; charset=UTF-8
+  authored: true

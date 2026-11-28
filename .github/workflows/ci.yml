@@ -1,0 +1,145 @@
+name: CI
+
+# Layer 1 (contract + unit tests) and Layer 2 (the stage evals replayed from cassettes, then
+# the score gate) on every push and pull request; the stage evals live on a hosted cheap
+# model on tags. The tag-only eval-live job has never run (it needs the ANTHROPIC_API_KEY
+# secret).
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Tests are fully offline: ScriptedModel + replayed cassettes, no provider keys.
+      SHOWRUNNER_CASSETTES: replay
+    services:
+      # Postgres + pgvector (same image as docker-compose.yml) for tests/postgres/.
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg16
+        env:
+          POSTGRES_USER: showrunner
+          POSTGRES_PASSWORD: showrunner
+          POSTGRES_DB: showrunner
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U showrunner -d showrunner"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: true
+      - name: Install ffmpeg (clips and the finished video; tests/postgres need it)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Install (locked)
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check .
+      - name: Format
+        run: uv run ruff format --check .
+      - name: Type check
+        run: uv run pyright
+      - name: Tests
+        env:
+          # Enables tests/postgres/ (skipped when unset); everything else stays offline.
+          SHOWRUNNER_DATABASE_URL: postgresql://showrunner:showrunner@localhost:5433/showrunner
+        run: uv run pytest --cov --cov-report=term-missing:skip-covered
+
+  eval-gate:
+    # Layer 2 from cassettes: the stage suite replayed (no model, no key, no database, no
+    # download; $0), then compared with evals/baseline/stage-cheap.json. Fails when a metric
+    # regressed beyond its tolerance, or when a changed prompt was not re-recorded (the
+    # replay names the prompt and the command that re-records it).
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: true
+      - name: Install (locked)
+        run: uv sync --locked
+      - name: Stage evals, replayed from cassettes
+        run: uv run showrunner eval --suite stage --tier cheap --out "$RUNNER_TEMP/eval"
+      - name: Score gate against the baseline
+        run: uv run showrunner gate --results "$RUNNER_TEMP/eval/stage-cheap.json"
+      - name: Keep the results table
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage-cheap-results
+          path: ${{ runner.temp }}/eval/
+          if-no-files-found: ignore
+
+  eval-live:
+    # The same suite live on a hosted cheap model (Claude Haiku 5.5) on tags. Has never run:
+    # it needs the ANTHROPIC_API_KEY secret. Without the secret it
+    # stops with a warning. The script eval needs the real retriever: the `ml` extra
+    # (downloads the embedding and rerank models on the runner) and the Postgres index.
+    # The gate runs for information only: the baseline was recorded on ollama/qwen3:8b.
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      SHOWRUNNER_DATABASE_URL: postgresql://showrunner:showrunner@localhost:5433/showrunner
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg16
+        env:
+          POSTGRES_USER: showrunner
+          POSTGRES_PASSWORD: showrunner
+          POSTGRES_DB: showrunner
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U showrunner -d showrunner"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+    steps:
+      # `secrets` cannot be read in a job-level `if`: check the key in a step instead.
+      - name: Check for the API key secret
+        id: key
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::warning::No ANTHROPIC_API_KEY secret: the live cheap-tier eval is skipped."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v7
+        if: steps.key.outputs.present == 'true'
+      - uses: astral-sh/setup-uv@v10.4.0
+        if: steps.key.outputs.present == 'true'
+        with:
+          enable-cache: true
+      - name: Install (locked, with the retrieval models' extra)
+        if: steps.key.outputs.present == 'true'
+        run: uv sync --locked --extra ml
+      - name: Stage evals, live on the hosted cheap model
+        if: steps.key.outputs.present == 'true'
+        run: >-
+          uv run showrunner eval --suite stage --tier cheap --live --model anthropic
+          --out "$RUNNER_TEMP/eval-live" --reports "$RUNNER_TEMP/eval-live/reports"
+      - name: Compare with the baseline (information only; another model)
+        if: steps.key.outputs.present == 'true'
+        continue-on-error: true
+        run: uv run showrunner gate --results "$RUNNER_TEMP/eval-live/stage-cheap.json"
+      - name: Keep the results table and reports
+        if: always() && steps.key.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage-cheap-live-results
+          path: ${{ runner.temp }}/eval-live/
+          if-no-files-found: ignore

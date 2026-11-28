@@ -1,0 +1,35 @@
+version: 1
+provider: ollama
+scenario: error_server
+source: authored-from-docs
+notes: 'Ollama v0.40.11 source: openai/openai.go NewError (400 -> invalid_request_error, 404 -> not_found_error,
+  else api_error; body {error:{message,type,param:null,code:null}}) and middleware/openai.go ChatWriter.writeError
+  (non-200 statuses are written as that JSON body, also for stream=true requests); server/routes.go scheduleError
+  default -> HTTP 500 with err.Error(). The message text is illustrative (any runner failure); classification
+  uses only status + type.'
+interactions:
+- request:
+    body:
+      model: qwen3:8b
+      messages:
+      - role: system
+        content: You are a concise assistant.
+      - role: user
+        content: 'Reply with exactly the word: pong'
+      max_tokens: 256
+    method: POST
+    url: http://127.0.0.1:11434/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  authored: true
+  response:
+    status: 500
+    headers:
+      content-type: application/json
+    body:
+      error:
+        message: 'llama runner process has terminated: error loading model'
+        type: api_error
+        param: null
+        code: null

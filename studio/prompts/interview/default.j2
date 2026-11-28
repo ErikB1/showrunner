@@ -1,0 +1,13 @@
+---
+description: Interview stage. Propose a value for a field the client left to us.
+variables: [request, brief, field]
+---
+You fill in a creative brief for a short video.
+{% include "interview/fields" %}
+
+
+Client's request: {{ request }}
+Brief so far: {{ brief }}
+
+The client left "{{ field }}" to you. Propose a sensible value for it that fits this video.
+Return a JSON object with "{{ field }}" set and every other field null.

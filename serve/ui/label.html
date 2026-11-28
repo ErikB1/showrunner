@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keyframe labels</title>
+  <link rel="stylesheet" href="/ui/label.css">
+</head>
+<body>
+<header>
+  <h1>Keyframe labels</h1>
+  <span id="who" class="muted"></span>
+  <span id="test-banner" class="test" hidden>TEST LABELS (not the hand-label file)</span>
+  <div class="progress"><div id="bar"></div></div>
+  <span id="progress" class="muted"></span>
+</header>
+<p id="error" class="error" hidden></p>
+<main id="main">
+  <section class="frame">
+    <img id="image" alt="keyframe candidate">
+  </section>
+  <section class="side">
+    <div class="item-head"><span id="position" class="muted"></span> <span id="state" class="badge"></span></div>
+    <p class="prompt-label">The shot's image prompt</p>
+    <p id="prompt" class="prompt"></p>
+    <div id="refs"></div>
+    <ol id="questions"></ol>
+    <div class="nav">
+      <button id="prev" class="secondary" title="previous item (Left arrow)">&larr; back</button>
+      <button id="skip" class="secondary" title="next item without saving (Right arrow or S)">skip &rarr;</button>
+    </div>
+    <details class="help">
+      <summary>Keys</summary>
+      <p><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> answer the highlighted question (the
+        number is next to each answer); the last answer saves and opens the next unlabelled
+        item. <kbd>Backspace</kbd> goes back one question; click a question to change it.
+        <kbd>&larr;</kbd> previous item, <kbd>&rarr;</kbd> or <kbd>S</kbd> skip. Re-labelling
+        an item adds a new answer; the latest one counts.</p>
+      <p>"Acceptable" means: would you use this image as the keyframe of the shot (it
+        shows the prompt well enough and the characters look like themselves)?</p>
+    </details>
+  </section>
+</main>
+<section id="done" class="done" hidden>
+  <h2>All items labelled</h2>
+  <p>Every item of the set has an answer from you. Use <kbd>&larr;</kbd> / <kbd>&rarr;</kbd>
+    to review or change one. Then run <code>uv run python -m evals.run judges</code>.</p>
+</section>
+<script src="/ui/label.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+version: 1
+provider: gemini
+scenario: stream_structured
+source: authored-from-docs
+notes: Streamed chunks are valid partial JSON strings (https://aistudio.google.com/docs/structured-output.md?generate-content=true
+  'Streaming').
+interactions:
+- request:
+    body:
+      contents:
+      - parts:
+        - text: Paris is 18 degrees Celsius and sunny today. Extract the weather report.
+        role: user
+      systemInstruction:
+        parts:
+        - text: Extract the requested data.
+        role: user
+      generationConfig:
+        maxOutputTokens: 512
+        responseMimeType: application/json
+        responseJsonSchema:
+          properties:
+            city:
+              title: City
+              type: string
+            temp_c:
+              title: Temp C
+              type: integer
+            conditions:
+              title: Conditions
+              type: string
+          required:
+          - city
+          - temp_c
+          - conditions
+          title: WeatherReport
+          type: object
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    status: 200
+    headers:
+      content-type: text/event-stream
+      x-gemini-service-tier: standard
+    sse:
+    - data:
+        candidates:
+        - content:
+            parts:
+            - text: '{"city": "Paris", '
+            role: model
+          index: 0
+        usageMetadata:
+          promptTokenCount: 29
+          totalTokenCount: 29
+          promptTokensDetails:
+          - modality: TEXT
+            tokenCount: 29
+        modelVersion: gemini-3.5-flash-lite
+        responseId: i-GbuOjA0sLY3_jNKdBYHQ
+    - data:
+        candidates:
+        - content:
+            parts:
+            - text: '"temp_c": 18, "conditions": "sunny"}'
+            role: model
+          index: 0
+          finishReason: STOP
+        usageMetadata:
+          promptTokenCount: 29
+          candidatesTokenCount: 17
+          totalTokenCount: 46
+          promptTokensDetails:
+          - modality: TEXT
+            tokenCount: 29
+        modelVersion: gemini-3.5-flash-lite
+        responseId: i-GbuOjA0sLY3_jNKdBYHQ
+  authored: true

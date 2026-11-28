@@ -1,0 +1,120 @@
+# The bundled retrieval corpus: one entry per file in this directory.
+#
+# Only public-domain texts and original notes written for this project. For every
+# excerpt: what it is, where it came from, and why it is in the public domain.
+#
+# Preparation of the Project Gutenberg excerpts (done once, by hand, 2026-11-26): the
+# chapters listed under `excerpt` were cut from the plain-text file at `downloaded_from`;
+# the Project Gutenberg header, footer and licence text were removed (the PG licence
+# applies to its trademark and boilerplate, not to the public-domain work itself); hard
+# line wraps were joined into one line per paragraph; chapter and section titles became
+# Markdown headings; illustration captions, footnotes and footnote markers such as "[1]"
+# were removed (bracketed numbers would read like the citation markers [n] that
+# retrieved passages are given in prompts). The wording of the text was not changed.
+#
+# Fields: source_id (stable, used in citations and eval labels), file, title, author,
+# year (first publication of the edition used; for a translation whose Project Gutenberg
+# text does not name its edition, first publication of the translation), url (the work's
+# catalogue page), excerpt,
+# rights (the public-domain basis, or "original"), and for downloads, downloaded_from.
+
+documents:
+  - source_id: aristotle-poetics
+    file: aristotle-poetics.md
+    title: "Poetics"
+    author: "Aristotle (translated by S. H. Butcher)"
+    year: 1895
+    url: https://www.gutenberg.org/ebooks/1974
+    downloaded_from: https://gutenberg.pglaf.org/1/9/7/1974/1974.txt
+    excerpt: "Sections VI-XIV: tragedy, plot, unity of action, reversal and recognition, the tragic hero, fear and pity."
+    rights: >-
+      Butcher's translation was first published in 1895 (London and New York, Macmillan),
+      with later editions in 1898, 1902 and 1907; the Project Gutenberg text does not say
+      which edition it reproduces, so `year` is the translation's first publication, not a
+      claim about the edition. Every edition was published before 1929, so the text is in
+      the public domain in the United States whichever it is. Butcher died in 1910, so it
+      is also out of copyright in life+70 countries.
+
+  - source_id: lindsay-art-of-the-moving-picture
+    file: lindsay-art-of-the-moving-picture.md
+    title: "The Art of the Moving Picture"
+    author: "Vachel Lindsay"
+    year: 1922
+    url: https://www.gutenberg.org/ebooks/13029
+    downloaded_from: https://gutenberg.pglaf.org/1/3/0/2/13029/13029-0.txt
+    excerpt: "Chapters II-III: the photoplay of action, the intimate photoplay (an early genre taxonomy)."
+    rights: >-
+      Revised edition published in 1922 by Macmillan, New York (first edition 1915); works
+      published before 1929 are in the public domain in the United States. Lindsay died in
+      1931.
+
+  - source_id: munsterberg-the-photoplay
+    file: munsterberg-the-photoplay.md
+    title: "The Photoplay: A Psychological Study"
+    author: "Hugo Münsterberg"
+    year: 1916
+    url: https://www.gutenberg.org/ebooks/15383
+    downloaded_from: https://gutenberg.pglaf.org/1/5/3/8/15383/15383.txt
+    excerpt: "Chapters IV-V: attention (the close-up), memory and imagination (the cut-back, suggestion)."
+    rights: >-
+      Published in 1916 by D. Appleton and Company, New York; works published before 1929
+      are in the public domain in the United States. Münsterberg died in 1916.
+
+  - source_id: esenwein-leeds-writing-the-photoplay
+    file: esenwein-leeds-writing-the-photoplay.md
+    title: "Writing the Photoplay"
+    author: "J. Berg Esenwein and Arthur Leeds"
+    year: 1919
+    url: https://www.gutenberg.org/ebooks/17903
+    downloaded_from: https://gutenberg.pglaf.org/1/7/9/0/17903/17903.txt
+    excerpt: "Chapters XIV and XIX: how to gather ideas for plots, getting the new twist (originality, plagiarism)."
+    rights: >-
+      Revised edition published in 1919 by The Home Correspondence School, Springfield,
+      Mass. (copyright 1913, 1919); works published before 1929 are in the public domain in
+      the United States.
+
+  - source_id: freeburg-pictorial-beauty-on-the-screen
+    file: freeburg-pictorial-beauty-on-the-screen.md
+    title: "Pictorial Beauty on the Screen"
+    author: "Victor Oscar Freeburg"
+    year: 1923
+    url: https://www.gutenberg.org/ebooks/66049
+    downloaded_from: https://gutenberg.pglaf.org/6/6/0/4/66049/66049-0.txt
+    excerpt: "Chapters II and VI: the practical value of pictorial composition, motions in a picture."
+    rights: >-
+      Published in October 1923 by The Macmillan Company, New York (copyright 1923); works
+      published before 1929 are in the public domain in the United States (1923 works
+      entered it on 1 January 2019).
+
+  - source_id: notes-shots-and-camera
+    file: notes-shots-and-camera.md
+    title: "Notes on Shots and Camera Movement"
+    author: "Showrunner project"
+    year: 2026
+    url: null
+    excerpt: "Complete. Shot sizes, angles, camera movement, continuity rules."
+    rights: >-
+      Original notes written for this project from general knowledge of film grammar; no
+      third-party text. Covered by the repository's own licence.
+
+  - source_id: notes-genre-looks
+    file: notes-genre-looks.md
+    title: "Notes on Genre Looks: Light, Colour and Rhythm"
+    author: "Showrunner project"
+    year: 2026
+    url: null
+    excerpt: "Complete. Lighting vocabulary; the look of noir, horror, comedy, romance, science fiction and fantasy; cutting rhythm."
+    rights: >-
+      Original notes written for this project from general knowledge of film grammar; no
+      third-party text. Covered by the repository's own licence.
+
+  - source_id: notes-short-form-structure
+    file: notes-short-form-structure.md
+    title: "Notes on Structure for Short Videos"
+    author: "Showrunner project"
+    year: 2026
+    url: null
+    excerpt: "Complete. Hook, setup, development and payoff for 30-90 second videos; economy; script format; consistency across shots."
+    rights: >-
+      Original notes written for this project; no third-party text. Covered by the
+      repository's own licence.

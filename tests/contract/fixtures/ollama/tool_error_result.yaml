@@ -1,0 +1,144 @@
+version: 1
+provider: ollama
+scenario: tool_error_result
+source: recorded
+recorded_at: '2026-11-25'
+interactions:
+- request:
+    body:
+      model: qwen3:8b
+      messages:
+      - role: system
+        content: You are a concise assistant. Use tools when they help.
+      - role: user
+        content: What's the weather in Paris? Use the tool.
+      tools:
+      - type: function
+        function:
+          name: get_weather
+          parameters:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+          description: Get the current weather for a city.
+      max_tokens: 1024
+    method: POST
+    url: http://127.0.0.1:11434/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      id: chatcmpl-434
+      object: chat.completion
+      created: 1795620208
+      model: qwen3:8b
+      system_fingerprint: fp_ollama
+      choices:
+      - index: 0
+        message:
+          role: assistant
+          content: ''
+          reasoning: 'Okay, the user is asking for the weather in Paris and told to use the tool. Let
+            me check the available functions. There''s a get_weather function that takes a city parameter.
+            Since the user specified Paris, I need to call that function with city set to Paris. I''ll
+            make sure to format the tool call correctly in JSON inside the XML tags.
+
+            '
+          tool_calls:
+          - id: call_u30nv9vj
+            index: 0
+            type: function
+            function:
+              name: get_weather
+              arguments: '{"city":"Paris"}'
+        finish_reason: tool_calls
+      usage:
+        prompt_tokens: 165
+        prompt_tokens_details:
+          cached_tokens: 164
+        completion_tokens: 96
+        total_tokens: 261
+    status: 200
+    headers:
+      content-type: application/json
+- request:
+    body:
+      model: qwen3:8b
+      messages:
+      - role: system
+        content: You are a concise assistant. Use tools when they help.
+      - role: user
+        content: What's the weather in Paris? Use the tool.
+      - role: assistant
+        content: null
+        tool_calls:
+        - id: call_u30nv9vj
+          type: function
+          function:
+            name: get_weather
+            arguments: '{"city":"Paris"}'
+        reasoning: 'Okay, the user is asking for the weather in Paris and told to use the tool. Let me
+          check the available functions. There''s a get_weather function that takes a city parameter.
+          Since the user specified Paris, I need to call that function with city set to Paris. I''ll make
+          sure to format the tool call correctly in JSON inside the XML tags.
+
+          '
+      - role: tool
+        tool_call_id: call_u30nv9vj
+        content: 'ERROR: Weather service unavailable for this city (error 503).'
+      tools:
+      - type: function
+        function:
+          name: get_weather
+          parameters:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+          description: Get the current weather for a city.
+      max_tokens: 1024
+    method: POST
+    url: http://127.0.0.1:11434/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      id: chatcmpl-371
+      object: chat.completion
+      created: 1795620212
+      model: qwen3:8b
+      system_fingerprint: fp_ollama
+      choices:
+      - index: 0
+        message:
+          role: assistant
+          content: I'm unable to retrieve the weather for Paris at this moment. The weather service is
+            temporarily unavailable (error 503). Please try checking back later.
+          reasoning: 'Okay, the user asked for the weather in Paris, and I tried to use the get_weather
+            function. But the tool response says there''s an error: Weather service unavailable for this
+            city (error 503). Hmm, so the service isn''t working for Paris. I need to inform the user
+            that I can''t get the weather right now. Maybe the service is down or there''s a problem with
+            the request. I should apologize and let them know the issue. Let me check if there''s any
+            other info, but the error message doesn''t mention a specific reason. So, just tell them the
+            service is unavailable and suggest trying again later.
+
+            '
+        finish_reason: stop
+      usage:
+        prompt_tokens: 286
+        prompt_tokens_details:
+          cached_tokens: 166
+        completion_tokens: 168
+        total_tokens: 454
+    status: 200
+    headers:
+      content-type: application/json

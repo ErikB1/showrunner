@@ -1,0 +1,131 @@
+version: 1
+provider: gemini
+scenario: tool_error_result
+source: authored-from-docs
+notes: 'https://aistudio.google.com/docs/function-calling.md?generate-content=true; tool error sent as
+  functionResponse.response.error (SDK FunctionResponse.response: use ''error'' key for error details).'
+interactions:
+- request:
+    body:
+      contents:
+      - parts:
+        - text: What's the weather in Paris? Use the tool.
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant. Use tools when they help.
+        role: user
+      tools:
+      - functionDeclarations:
+        - description: Get the current weather for a city.
+          name: get_weather
+          parameters_json_schema:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+      generationConfig:
+        maxOutputTokens: 1024
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    body:
+      candidates:
+      - content:
+          parts:
+          - functionCall:
+              name: get_weather
+              args:
+                city: Paris
+              id: c41d07ae
+            thoughtSignature: Cl8BHu1NI+Ph/uYzK6zeMlEh89LMn3LU4Xv99RvfsrpG+xdvlr2FLC5QrCufDeXlSS+Bm1QdIO3dQh8EwJSOo2PtsusM2HugMn4AWDzp0nSUslYz3ZK5UlSIrrqMsFeb/dyA
+          role: model
+        finishReason: STOP
+        index: 0
+      usageMetadata:
+        promptTokenCount: 52
+        candidatesTokenCount: 15
+        totalTokenCount: 67
+        promptTokensDetails:
+        - modality: TEXT
+          tokenCount: 52
+      modelVersion: gemini-3.5-flash-lite
+      responseId: KOHqOIENdElsPw7WwfQucQ
+    status: 200
+    headers:
+      content-type: application/json; charset=UTF-8
+      x-gemini-service-tier: standard
+  authored: true
+- request:
+    body:
+      contents:
+      - parts:
+        - text: What's the weather in Paris? Use the tool.
+        role: user
+      - parts:
+        - functionCall:
+            id: c41d07ae
+            args:
+              city: Paris
+            name: get_weather
+          thoughtSignature: Cl8BHu1NI-Ph_uYzK6zeMlEh89LMn3LU4Xv99RvfsrpG-xdvlr2FLC5QrCufDeXlSS-Bm1QdIO3dQh8EwJSOo2PtsusM2HugMn4AWDzp0nSUslYz3ZK5UlSIrrqMsFeb_dyA
+        role: model
+      - parts:
+        - functionResponse:
+            id: c41d07ae
+            name: get_weather
+            response:
+              error: Weather service unavailable for this city (error 503).
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant. Use tools when they help.
+        role: user
+      tools:
+      - functionDeclarations:
+        - description: Get the current weather for a city.
+          name: get_weather
+          parameters_json_schema:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+      generationConfig:
+        maxOutputTokens: 1024
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    body:
+      candidates:
+      - content:
+          parts:
+          - text: Sorry, the weather service is unavailable for Paris right now. Please try again later.
+          role: model
+        finishReason: STOP
+        index: 0
+      usageMetadata:
+        promptTokenCount: 131
+        candidatesTokenCount: 19
+        totalTokenCount: 150
+        promptTokensDetails:
+        - modality: TEXT
+          tokenCount: 131
+      modelVersion: gemini-3.5-flash-lite
+      responseId: q7eWIsOL9ECgmUUMIXMi5w
+    status: 200
+    headers:
+      content-type: application/json; charset=UTF-8
+      x-gemini-service-tier: standard
+  authored: true

@@ -1,0 +1,243 @@
+version: 1
+provider: anthropic
+scenario: stream_parallel_tools
+source: authored-from-docs
+notes: 'Authored from docs (no API key; never recorded). Request captured from the adapter, checked against
+  the API reference. Response shape from: https://platform.claude.com/docs/en/api/messages/create (Response
+  200: Message, Usage); https://platform.claude.com/docs/en/build-with-claude/streaming (event flow, deltas)'
+interactions:
+- request:
+    body:
+      max_tokens: 1024
+      messages:
+      - role: user
+        content:
+        - type: text
+          text: What's the weather in Paris and in Tokyo? Call the tool once per city, both calls in the
+            same turn.
+      model: claude-haiku-5-5
+      system:
+      - type: text
+        text: You are a concise assistant. Use tools when they help.
+      tools:
+      - name: get_weather
+        description: Get the current weather for a city.
+        input_schema:
+          type: object
+          properties:
+            city:
+              type: string
+              description: City name, e.g. Paris
+          required:
+          - city
+    method: POST
+    url: https://api.anthropic.com/v1/messages
+    headers:
+      accept: application/json
+      content-type: application/json
+      anthropic-version: '2026-10-21'
+  response:
+    body:
+      id: msg_01zVjXsZqKpMvqt6AFctAG0Z
+      type: message
+      role: assistant
+      model: claude-haiku-5-5
+      content:
+      - type: tool_use
+        id: toolu_01kyAo4OAkna7luRg968cFjK
+        name: get_weather
+        input:
+          city: Paris
+      - type: tool_use
+        id: toolu_01U3xxmS765kq1FIhXFwKOr8
+        name: get_weather
+        input:
+          city: Tokyo
+      stop_reason: tool_use
+      stop_sequence: null
+      stop_details: null
+      container: null
+      diagnostics: null
+      usage:
+        cache_creation:
+          ephemeral_1h_input_tokens: 0
+          ephemeral_5m_input_tokens: 0
+        cache_creation_input_tokens: 0
+        cache_read_input_tokens: 0
+        inference_geo: global
+        input_tokens: 631
+        output_tokens: 101
+        output_tokens_details:
+          thinking_tokens: 0
+        server_tool_use: null
+        service_tier: standard
+        speed: standard
+    status: 200
+    headers:
+      content-type: application/json
+      request-id: req_011C3VJi1HFp9NPOEbLhpe5u
+  authored: true
+- request:
+    body:
+      max_tokens: 1024
+      messages:
+      - role: user
+        content:
+        - type: text
+          text: What's the weather in Paris and in Tokyo? Call the tool once per city, both calls in the
+            same turn.
+      model: claude-haiku-5-5
+      stream: true
+      system:
+      - type: text
+        text: You are a concise assistant. Use tools when they help.
+      tools:
+      - name: get_weather
+        description: Get the current weather for a city.
+        input_schema:
+          type: object
+          properties:
+            city:
+              type: string
+              description: City name, e.g. Paris
+          required:
+          - city
+    method: POST
+    url: https://api.anthropic.com/v1/messages
+    headers:
+      accept: application/json
+      content-type: application/json
+      anthropic-version: '2026-10-21'
+  response:
+    status: 200
+    headers:
+      content-type: text/event-stream; charset=utf-8
+      request-id: req_011CwmLEaN7oBIi2p9Oq2rzm
+    sse:
+    - event: message_start
+      data:
+        type: message_start
+        message:
+          id: msg_01peZcYBV11UeZWmNQYhVQbI
+          type: message
+          role: assistant
+          model: claude-haiku-5-5
+          content: []
+          stop_reason: null
+          stop_sequence: null
+          stop_details: null
+          container: null
+          diagnostics: null
+          usage:
+            cache_creation:
+              ephemeral_1h_input_tokens: 0
+              ephemeral_5m_input_tokens: 0
+            cache_creation_input_tokens: 0
+            cache_read_input_tokens: 0
+            inference_geo: global
+            input_tokens: 631
+            output_tokens: 2
+            output_tokens_details:
+              thinking_tokens: 0
+            server_tool_use: null
+            service_tier: standard
+            speed: standard
+    - event: content_block_start
+      data:
+        type: content_block_start
+        index: 0
+        content_block:
+          type: tool_use
+          id: toolu_01WoHCgQhF0OS53cr45X3JzR
+          name: get_weather
+          input: {}
+    - event: content_block_delta
+      data:
+        type: content_block_delta
+        index: 0
+        delta:
+          type: input_json_delta
+          partial_json: ''
+    - event: content_block_delta
+      data:
+        type: content_block_delta
+        index: 0
+        delta:
+          type: input_json_delta
+          partial_json: '{"city":'
+    - event: content_block_delta
+      data:
+        type: content_block_delta
+        index: 0
+        delta:
+          type: input_json_delta
+          partial_json: ' "Pa'
+    - event: content_block_delta
+      data:
+        type: content_block_delta
+        index: 0
+        delta:
+          type: input_json_delta
+          partial_json: ris"}
+    - event: content_block_stop
+      data:
+        type: content_block_stop
+        index: 0
+    - event: content_block_start
+      data:
+        type: content_block_start
+        index: 1
+        content_block:
+          type: tool_use
+          id: toolu_0151lUlrs59txQ4AiAi6EGio
+          name: get_weather
+          input: {}
+    - event: content_block_delta
+      data:
+        type: content_block_delta
+        index: 1
+        delta:
+          type: input_json_delta
+          partial_json: ''
+    - event: content_block_delta
+      data:
+        type: content_block_delta
+        index: 1
+        delta:
+          type: input_json_delta
+          partial_json: '{"city":'
+    - event: content_block_delta
+      data:
+        type: content_block_delta
+        index: 1
+        delta:
+          type: input_json_delta
+          partial_json: ' "To'
+    - event: content_block_delta
+      data:
+        type: content_block_delta
+        index: 1
+        delta:
+          type: input_json_delta
+          partial_json: kyo"}
+    - event: content_block_stop
+      data:
+        type: content_block_stop
+        index: 1
+    - event: message_delta
+      data:
+        type: message_delta
+        delta:
+          stop_reason: tool_use
+          stop_sequence: null
+        usage:
+          input_tokens: 631
+          cache_creation_input_tokens: 0
+          cache_read_input_tokens: 0
+          output_tokens: 101
+          output_tokens_details:
+            thinking_tokens: 0
+    - event: message_stop
+      data:
+        type: message_stop
+  authored: true

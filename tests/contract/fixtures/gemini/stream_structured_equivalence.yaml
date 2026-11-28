@@ -1,0 +1,139 @@
+version: 1
+provider: gemini
+scenario: stream_structured_equivalence
+source: authored-from-docs
+notes: responseJsonSchema answer via generateContent, then the same via streamGenerateContent as partial
+  JSON chunks (https://aistudio.google.com/docs/structured-output.md?generate-content=true).
+interactions:
+- request:
+    body:
+      contents:
+      - parts:
+        - text: Paris is 18 degrees Celsius and sunny today. Extract the weather report.
+        role: user
+      systemInstruction:
+        parts:
+        - text: Extract the requested data.
+        role: user
+      generationConfig:
+        maxOutputTokens: 512
+        responseMimeType: application/json
+        responseJsonSchema:
+          properties:
+            city:
+              title: City
+              type: string
+            temp_c:
+              title: Temp C
+              type: integer
+            conditions:
+              title: Conditions
+              type: string
+          required:
+          - city
+          - temp_c
+          - conditions
+          title: WeatherReport
+          type: object
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    body:
+      candidates:
+      - content:
+          parts:
+          - text: '{"city": "Paris", "temp_c": 18, "conditions": "sunny"}'
+          role: model
+        finishReason: STOP
+        index: 0
+      usageMetadata:
+        promptTokenCount: 29
+        candidatesTokenCount: 17
+        totalTokenCount: 46
+        promptTokensDetails:
+        - modality: TEXT
+          tokenCount: 29
+      modelVersion: gemini-3.5-flash-lite
+      responseId: QseI1mW3fr3XhCI5KAA0AQ
+    status: 200
+    headers:
+      content-type: application/json; charset=UTF-8
+      x-gemini-service-tier: standard
+  authored: true
+- request:
+    body:
+      contents:
+      - parts:
+        - text: Paris is 18 degrees Celsius and sunny today. Extract the weather report.
+        role: user
+      systemInstruction:
+        parts:
+        - text: Extract the requested data.
+        role: user
+      generationConfig:
+        maxOutputTokens: 512
+        responseMimeType: application/json
+        responseJsonSchema:
+          properties:
+            city:
+              title: City
+              type: string
+            temp_c:
+              title: Temp C
+              type: integer
+            conditions:
+              title: Conditions
+              type: string
+          required:
+          - city
+          - temp_c
+          - conditions
+          title: WeatherReport
+          type: object
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  authored: true
+  response:
+    status: 200
+    headers:
+      content-type: text/event-stream
+      x-gemini-service-tier: standard
+    sse:
+    - data:
+        candidates:
+        - content:
+            parts:
+            - text: '{"city": "Paris", "temp_c": 18, '
+            role: model
+          index: 0
+        usageMetadata:
+          promptTokenCount: 29
+          totalTokenCount: 29
+          promptTokensDetails:
+          - modality: TEXT
+            tokenCount: 29
+        modelVersion: gemini-3.5-flash-lite
+        responseId: 8FCz2HPF9jp0IvHeO6SC2A
+    - data:
+        candidates:
+        - content:
+            parts:
+            - text: '"conditions": "sunny"}'
+            role: model
+          index: 0
+          finishReason: STOP
+        usageMetadata:
+          promptTokenCount: 29
+          candidatesTokenCount: 17
+          totalTokenCount: 46
+          promptTokensDetails:
+          - modality: TEXT
+            tokenCount: 29
+        modelVersion: gemini-3.5-flash-lite
+        responseId: 8FCz2HPF9jp0IvHeO6SC2A

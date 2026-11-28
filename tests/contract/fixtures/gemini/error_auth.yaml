@@ -1,0 +1,44 @@
+version: 1
+provider: gemini
+scenario: error_auth
+source: authored-from-docs
+notes: 'Invalid API key: 400 INVALID_ARGUMENT with ErrorInfo reason API_KEY_INVALID, the body quoted verbatim
+  in https://aistudio.google.com/docs/api-errors.md?generate-content=true ("Error response format"). Maps
+  to AuthError (status_code 400).'
+interactions:
+- request:
+    body:
+      contents:
+      - parts:
+        - text: 'Reply with exactly the word: pong'
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant.
+        role: user
+      generationConfig:
+        maxOutputTokens: 256
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    status: 400
+    headers:
+      content-type: application/json; charset=UTF-8
+    body:
+      error:
+        code: 400
+        message: API key not valid. Please pass a valid API key.
+        status: INVALID_ARGUMENT
+        details:
+        - '@type': type.googleapis.com/google.rpc.ErrorInfo
+          reason: API_KEY_INVALID
+          domain: googleapis.com
+          metadata:
+            service: generativelanguage.googleapis.com
+        - '@type': type.googleapis.com/google.rpc.LocalizedMessage
+          locale: en-US
+          message: API key not valid. Please pass a valid API key.
+  authored: true

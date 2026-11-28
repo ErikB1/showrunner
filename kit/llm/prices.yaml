@@ -1,0 +1,381 @@
+# Dated LLM price table (built-in). Loaded and validated by kit/llm/pricing.py.
+#
+# Format (schema_version 1)
+# -------------------------
+# free_providers: providers whose every model is explicitly free (local inference).
+# models: one item per (provider, model). `model` is the id an adapter is *configured*
+#   with (UsageRecord.model); `aliases` are other ids that mean exactly the same model
+#   and price. No prefix or fuzzy matching is ever done.
+#   prices: dated entries; the entry used for a call is the one with the latest
+#     `effective_from` on or before the call's UTC date.
+#     effective_from: the earliest date the price is known to apply: the model's release
+#                     date from the provider's official model page or changelog (cited in
+#                     the note), otherwise the date it was checked. A UTC calendar day: the
+#                     entry takes over at 00:00 UTC (providers may announce in local time).
+#     source / checked / verified / note: provenance. `verified: false` = the number was
+#                     not confirmed on an official page; such an entry must carry a note.
+#     tokens:         USD per 1,000,000 tokens. input (uncached), cache_read,
+#                     cache_write (short TTL), cache_write_long (long TTL), output
+#                     (reasoning included unless `reasoning` is given). A component left
+#                     out is "not offered": usage on it fails to price instead of being
+#                     billed at some guessed rate.
+#     long_context:   whole-request price tiers selected when the request's total input
+#                     (uncached + cache read + cache writes) is ABOVE `above_input_tokens`.
+#     service_tiers:  batch / flex / priority. Either `multiplier` (applied to every
+#                     component of the base and long-context prices, as the source states
+#                     it) or explicit `tokens` (+ `long_context` when the base has tiers).
+#                     A tier not listed is not priced: a call served on it fails to price.
+#     units:          optional per-unit prices (e.g. image, second), USD per unit; for
+#                     media models.
+#
+# Numbers are exact decimals (the loader never turns them into floats). Prices move
+# monthly: add a new dated entry rather than editing an old one, or extend the table with
+# a user file (SHOWRUNNER_PRICE_FILES or load_price_table(extra paths)).
+schema_version: 1
+
+free_providers:
+  - provider: ollama
+    note: Local models served by Ollama on our own GPU; no per-token charge.
+
+models:
+  # ------------------------------------------------------------------ Anthropic
+  - provider: anthropic
+    model: claude-haiku-5-5
+    prices:
+      - effective_from: 2026-10-07  # release date per the model overview page
+        currency: USD
+        source: https://platform.claude.com/docs/en/about-claude/pricing
+        checked: 2026-11-25
+        verified: true
+        note: >-
+          Also on https://platform.claude.com/docs/en/models/haiku-5-5/overview. Priced by
+          prompt length; the prompt counts all input including cache reads and writes.
+          Batch API is 50% off; caching multipliers stack with it. Priority Tier is
+          commitment-based (no list price), so it is not priced here. US-only inference
+          (inference_geo=us, 1.1x) is not modelled.
+        tokens:
+          input: 0.10
+          cache_read: 0.01
+          cache_write: 0.125
+          cache_write_long: 0.20
+          output: 0.50
+        long_context:
+          - above_input_tokens: 100000
+            tokens:
+              input: 0.50
+              cache_read: 0.05
+              cache_write: 0.625
+              cache_write_long: 1.00
+              output: 2.50
+        service_tiers:
+          batch:
+            multiplier: 0.5
+
+  - provider: anthropic
+    model: claude-sonnet-5-5
+    prices:
+      - effective_from: 2026-09-28  # release date per the model overview page
+        currency: USD
+        source: https://platform.claude.com/docs/en/about-claude/pricing
+        checked: 2026-11-25
+        verified: true
+        note: >-
+          Also on https://platform.claude.com/docs/en/models/sonnet-5-5/overview. Full 1M
+          context at standard pricing (no long-context tier). Cache hits are 0.05x input.
+          Batch API is 50% off; caching multipliers stack with it. Priority Tier is
+          commitment-based (no list price), so it is not priced here. US-only inference
+          (inference_geo=us, 1.1x) is not modelled.
+        tokens:
+          input: 2
+          cache_read: 0.10
+          cache_write: 2.50
+          cache_write_long: 4
+          output: 10
+        service_tiers:
+          batch:
+            multiplier: 0.5
+
+  # ------------------------------------------------------------------ Google Gemini API
+  - provider: gemini
+    model: gemini-3.5-flash-lite
+    prices:
+      - effective_from: 2026-07-21  # GA date per the changelog (see note)
+        currency: USD
+        source: https://ai.google.dev/gemini-api/docs/pricing
+        checked: 2026-11-25
+        verified: true
+        note: >-
+          The source URL redirects to https://aistudio.google.com/docs/pricing (paid tier).
+          Stable model per https://aistudio.google.com/docs/models. Release date from
+          https://aistudio.google.com/docs/changelog ("July 21, 2026 ... Gemini 3.5
+          Flash-Lite generally available (GA)"); the changelog lists no price change for it
+          since, but the price was checked only on the check date. Output price includes
+          thinking tokens. cache_read = "context caching price"; explicit-cache storage
+          ($1.00 / 1M tokens per hour) is time-based and not modelled; no per-token cache
+          write price is listed. Same input price for text/image/video/audio.
+        tokens:
+          input: 0.30
+          cache_read: 0.03
+          output: 2.50
+        service_tiers:
+          batch:
+            tokens:
+              input: 0.15
+              cache_read: 0.015
+              output: 1.25
+          flex:
+            tokens:
+              input: 0.15
+              cache_read: 0.02
+              output: 1.25
+          priority:
+            tokens:
+              input: 0.54
+              cache_read: 0.05
+              output: 4.50
+
+  - provider: gemini
+    model: gemini-3.1-flash-lite
+    prices:
+      - effective_from: 2026-05-07  # GA date per the changelog (see note)
+        currency: USD
+        source: https://ai.google.dev/gemini-api/docs/pricing
+        checked: 2026-11-25
+        verified: true
+        note: >-
+          The source URL redirects to https://aistudio.google.com/docs/pricing (paid tier).
+          Stable model; release date from https://aistudio.google.com/docs/changelog ("May 7,
+          2026 Released gemini-3.1-flash-lite, the generally available (GA) version"); the
+          changelog lists no price change for it since, but the price was checked only on
+          the check date. Prices are the text/image/video rates; audio input is priced higher
+          ($0.50 standard) and is not distinguished by Usage, so audio input would be
+          under-priced. Output price includes thinking tokens. cache_read = "context
+          caching price"; storage is time-based and not modelled.
+        tokens:
+          input: 0.25
+          cache_read: 0.025
+          output: 1.50
+        service_tiers:
+          batch:
+            tokens:
+              input: 0.125
+              cache_read: 0.0125
+              output: 0.75
+          flex:
+            tokens:
+              input: 0.125
+              cache_read: 0.0125
+              output: 0.75
+          priority:
+            tokens:
+              input: 0.45
+              cache_read: 0.045
+              output: 2.70
+
+  # ------------------------------------------------------------------ OpenAI
+  - provider: openai
+    model: gpt-6.2-sol
+    prices:
+      - effective_from: 2026-11-17  # launch date per the changelog (see note)
+        currency: USD
+        source: https://developers.openai.com/api/docs/pricing
+        checked: 2026-11-25
+        verified: true
+        note: >-
+          Mid tier of the GPT-6.2 lineup: "Our go-to model for everyday work, from coding
+          to powering agents at scale."
+          (https://developers.openai.com/api/docs/models/gpt-6.2-sol). Launched Nov 17,
+          2026 per https://developers.openai.com/api/docs/changelog. cache_write = "30m
+          write", cache_write_long = "12h write". "For requests with more than 272K input
+          tokens, input and cache rates double and output costs 1.5 times the short-context
+          rate for the full request"; whether cached tokens count toward the 272K is not
+          stated, they are counted here. "Batch costs 50% of Standard rates. Fast mode
+          costs twice the Standard rate for the same context length." "Priority processing
+          was renamed Fast mode on July 30, 2026". Fast mode guide (https://developers.openai.com/api/docs/guides/fast-mode): "You can
+          use either service_tier: "priority" or service_tier: "fast" in your API
+          requests"; "For GPT-5.6 and earlier models, the response returns priority whether
+          the request specifies priority or fast" (nothing is said for GPT-6). A response
+          tier of "fast" or "priority" is priced here as the "priority" service tier. Flex is not
+          offered for this model. Not modelled: Ultrafast, background-request discounts,
+          and "Regional processing (data residency) endpoints are charged a 10% uplift".
+        tokens:
+          input: 2
+          cache_read: 0.10
+          cache_write: 2.50
+          cache_write_long: 5
+          output: 10
+        long_context:
+          - above_input_tokens: 272000
+            tokens:
+              input: 4
+              cache_read: 0.20
+              cache_write: 5
+              cache_write_long: 10
+              output: 15
+        service_tiers:
+          batch:
+            multiplier: 0.5
+          priority:
+            multiplier: 2
+
+  - provider: openai
+    model: gpt-6-sol
+    prices:
+      - effective_from: 2026-09-22  # launch date per the changelog (see note)
+        currency: USD
+        source: https://developers.openai.com/api/docs/pricing
+        checked: 2026-11-25
+        verified: true
+        note: >-
+          "Built to power complex coding and agentic workflows."
+          (https://developers.openai.com/api/docs/models/gpt-6-sol). Released Sep 22, 2026
+          per https://developers.openai.com/api/docs/changelog ("Released GPT-6 Sol
+          (gpt-6-sol) and GPT-6 Luna (gpt-6-luna)", "GPT-6 Sol: $2 input, $0.20 cached
+          input, and $10 output"). cache_write = "30m write", cache_write_long = "12h
+          write" (pricing page; the model page lists only the $2.5 cache write). "Prompts
+          with more than 272K input tokens are priced at 2x input and cache rates and 1.5x
+          output for the full request"; whether cached tokens count toward the 272K is not
+          stated, they are counted here. "Batch and Flex are priced at 50% of Standard
+          rates. Fast mode is priced at 2x the applicable rates." Fast mode (formerly
+          Priority processing): Fast mode guide (https://developers.openai.com/api/docs/guides/fast-mode): "You can
+          use either service_tier: "priority" or service_tier: "fast" in your API
+          requests"; "For GPT-5.6 and earlier models, the response returns priority whether
+          the request specifies priority or fast" (nothing is said for GPT-6). A response
+          tier of "fast" or "priority" is priced here as the "priority" service tier. The model page says "Chat Completions
+          supports function calling only with reasoning_effort set to none". Not modelled:
+          the 10% regional-processing and FedRAMP uplifts.
+        tokens:
+          input: 2
+          cache_read: 0.20
+          cache_write: 2.50
+          cache_write_long: 5
+          output: 10
+        long_context:
+          - above_input_tokens: 272000
+            tokens:
+              input: 4
+              cache_read: 0.40
+              cache_write: 5
+              cache_write_long: 10
+              output: 15
+        service_tiers:
+          batch:
+            multiplier: 0.5
+          flex:
+            multiplier: 0.5
+          priority:
+            multiplier: 2
+
+  - provider: openai
+    model: gpt-6-luna
+    prices:
+      - effective_from: 2026-09-22  # launch date per the changelog (see note)
+        currency: USD
+        source: https://developers.openai.com/api/docs/pricing
+        checked: 2026-11-25
+        verified: true
+        note: >-
+          "Our most efficient model for focused, high-volume tasks."
+          (https://developers.openai.com/api/docs/models/gpt-6-luna). Released Sep 22, 2026
+          per https://developers.openai.com/api/docs/changelog ("GPT-6 Luna: $0.10 input,
+          $0.01 cached input, and $0.50 output"). cache_write = "30m write",
+          cache_write_long = "12h write" (pricing page). "Prompts with more than 272K
+          input tokens are priced at 2x input and cache rates and 1.5x output for the full
+          request"; cached tokens are counted toward the 272K here (not stated). "Batch and
+          Flex are priced at 50% of Standard rates. Fast mode is priced at 2x the
+          applicable rates." Fast mode guide (https://developers.openai.com/api/docs/guides/fast-mode): "You can
+          use either service_tier: "priority" or service_tier: "fast" in your API
+          requests"; "For GPT-5.6 and earlier models, the response returns priority whether
+          the request specifies priority or fast" (nothing is said for GPT-6). A response
+          tier of "fast" or "priority" is priced here as the "priority" service tier. "Chat Completions supports function calling only with
+          reasoning_effort set to none" (model page). Not modelled: background-request
+          discounts (30% / 40% below Standard) and the 10% regional-processing and
+          FedRAMP uplifts.
+        tokens:
+          input: 0.10
+          cache_read: 0.01
+          cache_write: 0.125
+          cache_write_long: 0.25
+          output: 0.50
+        long_context:
+          - above_input_tokens: 272000
+            tokens:
+              input: 0.20
+              cache_read: 0.02
+              cache_write: 0.25
+              cache_write_long: 0.50
+              output: 0.75
+        service_tiers:
+          batch:
+            multiplier: 0.5
+          flex:
+            multiplier: 0.5
+          priority:
+            multiplier: 2
+
+  # ------------------------------------------------------------------ Local media models
+  - provider: diffusers
+    model: flux.2-klein-4b
+    prices:
+      - effective_from: 2026-01-14  # Hugging Face repo creation date (API createdAt)
+        currency: USD
+        source: https://huggingface.co/black-forest-labs/FLUX.2-klein-4B
+        checked: 2026-11-27
+        verified: true
+        note: >-
+          Local inference on our own GPU (studio/media/flux2.py): weights are Apache-2.0
+          and free to download, so an image costs $0. Electricity is not modelled.
+        units:
+          image: 0
+  - provider: ffmpeg
+    model: ken-burns
+    prices:
+      - effective_from: 2026-11-27  # the date this local recipe was added
+        currency: USD
+        source: https://ffmpeg.org/legal.html
+        checked: 2026-11-27
+        verified: true
+        note: >-
+          Local ffmpeg (zoompan over a keyframe, studio/media/ffmpeg.py) on our own CPU: no
+          charge, so a second of clip costs $0. Electricity is not modelled.
+        units:
+          second: 0
+  - provider: ffmpeg
+    model: assemble
+    prices:
+      - effective_from: 2026-11-27  # the date this local recipe was added
+        currency: USD
+        source: https://ffmpeg.org/legal.html
+        checked: 2026-11-27
+        verified: true
+        note: >-
+          Local ffmpeg assembly of the finished short (studio/media/assembly.py) on our own
+          CPU: no charge. Electricity is not modelled.
+        units:
+          second: 0
+  - provider: onnxruntime
+    model: kokoro-82m
+    prices:
+      - effective_from: 2025-02-14  # Hugging Face repo creation date (API createdAt)
+        currency: USD
+        source: https://huggingface.co/fastrtc/kokoro-onnx
+        checked: 2026-11-27
+        verified: true
+        note: >-
+          Kokoro-82M (Apache-2.0) as ONNX, run locally on the CPU (studio/media/kokoro.py):
+          no charge per character. Electricity is not modelled.
+        units:
+          character: 0
+  - provider: transformers
+    model: ace-step-1.5-turbo
+    prices:
+      - effective_from: 2026-01-23  # Hugging Face repo creation date (API createdAt)
+        currency: USD
+        source: https://huggingface.co/ACE-Step/Ace-Step1.5
+        checked: 2026-11-27
+        verified: true
+        note: >-
+          ACE-Step 1.5 turbo (MIT), run locally on our own GPU (studio/media/acestep.py):
+          no charge per second of music. Electricity is not modelled.
+        units:
+          second: 0

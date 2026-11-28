@@ -1,0 +1,419 @@
+version: 1
+provider: openai
+scenario: stream_parallel_tools
+source: authored-from-docs
+notes: 'Authored from the Chat Completions reference (https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create;
+  completion object example: id, object, created, model, choices[].message{role, content, refusal, annotations},
+  logprobs, finish_reason, usage{prompt_tokens, completion_tokens, total_tokens, prompt_tokens_details{cached_tokens,
+  audio_tokens}, completion_tokens_details{reasoning_tokens, audio_tokens, accepted_prediction_tokens,
+  rejected_prediction_tokens}}, service_tier ''default'') and the openai 3.59 SDK types (types/chat/chat_completion.py,
+  types/completion_usage.py). gpt-6-sol has no dated snapshot (https://developers.openai.com/api/docs/models/gpt-6-sol),
+  so model echoes the id. Token counts are plausible values, not measurements. Requests without tools
+  leave reasoning_effort at the model default (medium), so reasoning_tokens > 0; requests with tools carry
+  reasoning_effort ''none'' (the only effort gpt-6-sol accepts with tools on Chat Completions), so reasoning_tokens
+  is 0. x-request-id per https://developers.openai.com/api/reference/overview. Tool calls per the create
+  reference ''Functions'' example (request with tools and reasoning_effort ''none''; response message
+  content null, tool_calls[{id ''call_...'', type ''function'', function{name, arguments (a JSON string)}}],
+  finish_reason ''tool_calls'') and the SDK types (chat_completion_message_function_tool_call.py). Tool
+  results go back as role ''tool'' messages with tool_call_id.Stream shape from https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create
+  (streaming example: role chunk with content '''', content deltas, an empty-delta chunk with finish_reason,
+  data: [DONE]) and the chunk object reference https://developers.openai.com/api/reference/resources/chat/subresources/completions/streaming-events
+  (include_usage: ''an additional chunk will be streamed before the data: [DONE] message ... the choices
+  field will always be an empty array. All other chunks will also include a usage field, but with a null
+  value''; obfuscation is ''included by default''). No final usage-chunk example exists in the docs; its
+  usage object follows the completion usage schema. Streamed tool calls per the chunk reference (delta.tool_calls:
+  array of {index, id, function{arguments, name}, type}); the first delta of a call carries index, id,
+  type and name with empty arguments, later deltas carry index and argument fragments. ASSUMED fragmenting
+  (no verbatim Chat Completions tool-call stream example in the docs). Request instructions use the developer
+  role (Chat Completions reference, system message: ''With o1 models and newer, use developer messages
+  for this purpose instead'').'
+interactions:
+- request:
+    body:
+      model: gpt-6-sol
+      messages:
+      - role: developer
+        content: You are a concise assistant. Use tools when they help.
+      - role: user
+        content: What's the weather in Paris and in Tokyo? Call the tool once per city, both calls in
+          the same turn.
+      tools:
+      - type: function
+        function:
+          name: get_weather
+          parameters:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+          description: Get the current weather for a city.
+      parallel_tool_calls: true
+      reasoning_effort: none
+      max_completion_tokens: 1024
+    method: POST
+    url: https://api.openai.com/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      id: chatcmpl-Cr1iM3n4O5p6Q7r8S9t0U1v2W3x4
+      object: chat.completion
+      created: 1795622400
+      model: gpt-6-sol
+      choices:
+      - index: 0
+        message:
+          role: assistant
+          content: null
+          refusal: null
+          annotations: []
+          tool_calls:
+          - id: call_Bc2dE8fG1hI4jK7lM0nO3pQ6
+            type: function
+            function:
+              name: get_weather
+              arguments: '{"city":"Paris"}'
+          - id: call_De3fG9hI2jK5lM8nO1pQ4rS7
+            type: function
+            function:
+              name: get_weather
+              arguments: '{"city":"Tokyo"}'
+        logprobs: null
+        finish_reason: tool_calls
+      usage:
+        prompt_tokens: 96
+        completion_tokens: 34
+        total_tokens: 130
+        prompt_tokens_details:
+          cached_tokens: 0
+          audio_tokens: 0
+        completion_tokens_details:
+          reasoning_tokens: 0
+          audio_tokens: 0
+          accepted_prediction_tokens: 0
+          rejected_prediction_tokens: 0
+      service_tier: default
+    status: 200
+    headers:
+      content-type: application/json
+      x-request-id: req_a3b4c5d6e7f849a0b1c2d3e4f5a6b7c8
+  authored: true
+- request:
+    body:
+      model: gpt-6-sol
+      stream: true
+      messages:
+      - role: developer
+        content: You are a concise assistant. Use tools when they help.
+      - role: user
+        content: What's the weather in Paris and in Tokyo? Call the tool once per city, both calls in
+          the same turn.
+      tools:
+      - type: function
+        function:
+          name: get_weather
+          parameters:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+          description: Get the current weather for a city.
+      parallel_tool_calls: true
+      reasoning_effort: none
+      max_completion_tokens: 1024
+      stream_options:
+        include_usage: true
+    method: POST
+    url: https://api.openai.com/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    status: 200
+    headers:
+      content-type: text/event-stream; charset=utf-8
+      x-request-id: req_b4c5d6e7f8a940b1c2d3e4f5a6b7c8d9
+    sse:
+    - data:
+        id: chatcmpl-Cr1iN4o5P6q7R8s9T0u1V2w3X4y5
+        object: chat.completion.chunk
+        created: 1795622460
+        model: gpt-6-sol
+        service_tier: default
+        system_fingerprint: null
+        choices:
+        - index: 0
+          delta:
+            role: assistant
+            content: null
+            refusal: null
+          logprobs: null
+          finish_reason: null
+        usage: null
+        obfuscation: r4N7vQ2m
+    - data:
+        id: chatcmpl-Cr1iN4o5P6q7R8s9T0u1V2w3X4y5
+        object: chat.completion.chunk
+        created: 1795622460
+        model: gpt-6-sol
+        service_tier: default
+        system_fingerprint: null
+        choices:
+        - index: 0
+          delta:
+            tool_calls:
+            - index: 0
+              id: call_Fg4hI0jK3lM6nO9pQ2rS5tU8
+              type: function
+              function:
+                name: get_weather
+                arguments: ''
+          logprobs: null
+          finish_reason: null
+        usage: null
+        obfuscation: r4N7vQ2m
+    - data:
+        id: chatcmpl-Cr1iN4o5P6q7R8s9T0u1V2w3X4y5
+        object: chat.completion.chunk
+        created: 1795622460
+        model: gpt-6-sol
+        service_tier: default
+        system_fingerprint: null
+        choices:
+        - index: 0
+          delta:
+            tool_calls:
+            - index: 0
+              function:
+                arguments: '{"'
+          logprobs: null
+          finish_reason: null
+        usage: null
+        obfuscation: a9
+    - data:
+        id: chatcmpl-Cr1iN4o5P6q7R8s9T0u1V2w3X4y5
+        object: chat.completion.chunk
+        created: 1795622460
+        model: gpt-6-sol
+        service_tier: default
+        system_fingerprint: null
+        choices:
+        - index: 0
+          delta:
+            tool_calls:
+            - index: 0
+              function:
+                arguments: city
+          logprobs: null
+          finish_reason: null
+        usage: null
+        obfuscation: a9
+    - data:
+        id: chatcmpl-Cr1iN4o5P6q7R8s9T0u1V2w3X4y5
+        object: chat.completion.chunk
+        created: 1795622460
+        model: gpt-6-sol
+        service_tier: default
+        system_fingerprint: null
+        choices:
+        - index: 0
+          delta:
+            tool_calls:
+            - index: 0
+              function:
+                arguments: '":"'
+          logprobs: null
+          finish_reason: null
+        usage: null
+        obfuscation: a9
+    - data:
+        id: chatcmpl-Cr1iN4o5P6q7R8s9T0u1V2w3X4y5
+        object: chat.completion.chunk
+        created: 1795622460
+        model: gpt-6-sol
+        service_tier: default
+        system_fingerprint: null
+        choices:
+        - index: 0
+          delta:
+            tool_calls:
+            - index: 0
+              function:
+                arguments: Paris
+          logprobs: null
+          finish_reason: null
+        usage: null
+        obfuscation: a9
+    - data:
+        id: chatcmpl-Cr1iN4o5P6q7R8s9T0u1V2w3X4y5
+        object: chat.completion.chunk
+        created: 1795622460
+        model: gpt-6-sol
+        service_tier: default
+        system_fingerprint: null
+        choices:
+        - index: 0
+          delta:
+            tool_calls:
+            - index: 0
+              function:
+                arguments: '"}'
+          logprobs: null
+          finish_reason: null
+        usage: null
+        obfuscation: a9
+    - data:
+        id: chatcmpl-Cr1iN4o5P6q7R8s9T0u1V2w3X4y5
+        object: chat.completion.chunk
+        created: 1795622460
+        model: gpt-6-sol
+        service_tier: default
+        system_fingerprint: null
+        choices:
+        - index: 0
+          delta:
+            tool_calls:
+            - index: 1
+              id: call_Hi5jK1lM4nO7pQ0rS3tU6vW9
+              type: function
+              function:
+                name: get_weather
+                arguments: ''
+          logprobs: null
+          finish_reason: null
+        usage: null
+        obfuscation: r4N7vQ2m
+    - data:
+        id: chatcmpl-Cr1iN4o5P6q7R8s9T0u1V2w3X4y5
+        object: chat.completion.chunk
+        created: 1795622460
+        model: gpt-6-sol
+        service_tier: default
+        system_fingerprint: null
+        choices:
+        - index: 0
+          delta:
+            tool_calls:
+            - index: 1
+              function:
+                arguments: '{"'
+          logprobs: null
+          finish_reason: null
+        usage: null
+        obfuscation: a9
+    - data:
+        id: chatcmpl-Cr1iN4o5P6q7R8s9T0u1V2w3X4y5
+        object: chat.completion.chunk
+        created: 1795622460
+        model: gpt-6-sol
+        service_tier: default
+        system_fingerprint: null
+        choices:
+        - index: 0
+          delta:
+            tool_calls:
+            - index: 1
+              function:
+                arguments: city
+          logprobs: null
+          finish_reason: null
+        usage: null
+        obfuscation: a9
+    - data:
+        id: chatcmpl-Cr1iN4o5P6q7R8s9T0u1V2w3X4y5
+        object: chat.completion.chunk
+        created: 1795622460
+        model: gpt-6-sol
+        service_tier: default
+        system_fingerprint: null
+        choices:
+        - index: 0
+          delta:
+            tool_calls:
+            - index: 1
+              function:
+                arguments: '":"'
+          logprobs: null
+          finish_reason: null
+        usage: null
+        obfuscation: a9
+    - data:
+        id: chatcmpl-Cr1iN4o5P6q7R8s9T0u1V2w3X4y5
+        object: chat.completion.chunk
+        created: 1795622460
+        model: gpt-6-sol
+        service_tier: default
+        system_fingerprint: null
+        choices:
+        - index: 0
+          delta:
+            tool_calls:
+            - index: 1
+              function:
+                arguments: Tokyo
+          logprobs: null
+          finish_reason: null
+        usage: null
+        obfuscation: a9
+    - data:
+        id: chatcmpl-Cr1iN4o5P6q7R8s9T0u1V2w3X4y5
+        object: chat.completion.chunk
+        created: 1795622460
+        model: gpt-6-sol
+        service_tier: default
+        system_fingerprint: null
+        choices:
+        - index: 0
+          delta:
+            tool_calls:
+            - index: 1
+              function:
+                arguments: '"}'
+          logprobs: null
+          finish_reason: null
+        usage: null
+        obfuscation: a9
+    - data:
+        id: chatcmpl-Cr1iN4o5P6q7R8s9T0u1V2w3X4y5
+        object: chat.completion.chunk
+        created: 1795622460
+        model: gpt-6-sol
+        service_tier: default
+        system_fingerprint: null
+        choices:
+        - index: 0
+          delta: {}
+          logprobs: null
+          finish_reason: tool_calls
+        usage: null
+        obfuscation: pV0x
+    - data:
+        id: chatcmpl-Cr1iN4o5P6q7R8s9T0u1V2w3X4y5
+        object: chat.completion.chunk
+        created: 1795622460
+        model: gpt-6-sol
+        service_tier: default
+        system_fingerprint: null
+        choices: []
+        usage:
+          prompt_tokens: 96
+          completion_tokens: 34
+          total_tokens: 130
+          prompt_tokens_details:
+            cached_tokens: 0
+            audio_tokens: 0
+          completion_tokens_details:
+            reasoning_tokens: 0
+            audio_tokens: 0
+            accepted_prediction_tokens: 0
+            rejected_prediction_tokens: 0
+        obfuscation: Qx7
+    - data_text: '[DONE]'
+  authored: true

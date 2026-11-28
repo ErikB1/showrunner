@@ -1,0 +1,930 @@
+{
+ "format": 1,
+ "run_id": "run-7cbe4599c916427f",
+ "recording": true,
+ "live": false,
+ "title": "Bolt's Blooming Day",
+ "request": "A 30-second short about a small round robot who plants a garden on a rooftop.",
+ "recorded_at": "2026-11-27T19:15:39.014488Z",
+ "finished_at": "2026-11-27T19:19:49.416537Z",
+ "duration_s": 250.4,
+ "models": {
+  "llm": [
+   "ollama/qwen3:8b"
+  ],
+  "media": [
+   "image: diffusers/flux.2-klein-4b",
+   "tts: onnxruntime/kokoro-82m",
+   "music: transformers/ace-step-1.5-turbo",
+   "video: ffmpeg/ken-burns",
+   "video: ffmpeg/assemble"
+  ]
+ },
+ "stages": [
+  {
+   "stage": "interview",
+   "started_at": "2026-11-27T19:15:39.014488Z",
+   "finished_at": "2026-11-27T19:15:57.138655Z",
+   "duration_s": 18.1,
+   "events": 60
+  },
+  {
+   "stage": "plot",
+   "started_at": "2026-11-27T19:15:58.526632Z",
+   "finished_at": "2026-11-27T19:16:01.860421Z",
+   "duration_s": 3.3,
+   "events": 4
+  },
+  {
+   "stage": "script",
+   "started_at": "2026-11-27T19:16:01.887305Z",
+   "finished_at": "2026-11-27T19:16:30.470446Z",
+   "duration_s": 28.6,
+   "events": 16
+  },
+  {
+   "stage": "storyboard",
+   "started_at": "2026-11-27T19:16:30.524932Z",
+   "finished_at": "2026-11-27T19:17:18.264239Z",
+   "duration_s": 47.7,
+   "events": 32
+  },
+  {
+   "stage": "keyframes",
+   "started_at": "2026-11-27T19:17:18.331632Z",
+   "finished_at": "2026-11-27T19:19:22.119252Z",
+   "duration_s": 123.8,
+   "events": 53
+  },
+  {
+   "stage": "audio",
+   "started_at": "2026-11-27T19:19:23.159070Z",
+   "finished_at": "2026-11-27T19:19:34.367435Z",
+   "duration_s": 11.2,
+   "events": 8
+  },
+  {
+   "stage": "clips",
+   "started_at": "2026-11-27T19:19:34.513313Z",
+   "finished_at": "2026-11-27T19:19:43.870403Z",
+   "duration_s": 9.4,
+   "events": 12
+  },
+  {
+   "stage": "assemble",
+   "started_at": "2026-11-27T19:19:43.900279Z",
+   "finished_at": "2026-11-27T19:19:49.416537Z",
+   "duration_s": 5.5,
+   "events": 2
+  }
+ ],
+ "notes": [
+  "This is a recording of a real run, replayed: nothing on this page calls a model.",
+  "Every model ran locally on one 8 GB GPU (LLM through Ollama), so the run cost $0.",
+  "The interview was answered automatically by the end-to-end check that made the run (the answers follow the questions within a second in the log); the questions, answers and everything after them are the run's real output.",
+  "The event log covers the pipeline pass. A later keyframes pass of the same run (every job a cache hit) is left out."
+ ],
+ "interview": {
+  "questions": [
+   {
+    "number": 1,
+    "field": "audience",
+    "question": "Who is the target audience for this video?",
+    "answer": "kids aged 6 to 10"
+   },
+   {
+    "number": 2,
+    "field": "tone",
+    "question": "What tone or mood should the video have? For example, should it be cheerful, adventurous, or calming?",
+    "answer": "gentle and hopeful"
+   },
+   {
+    "number": 3,
+    "field": "style_references",
+    "question": "What visual styles, artists, films, or genres should we draw inspiration from for the look of the video?",
+    "answer": "soft watercolour picture-book illustration"
+   },
+   {
+    "number": 4,
+    "field": "aspect_ratio",
+    "question": "Should the video be in landscape, vertical, or square format?",
+    "answer": "16:9"
+   },
+   {
+    "number": 5,
+    "field": "characters",
+    "question": "Could you tell me about the characters in the video?",
+    "answer": "Bolt: a small round white robot with one blue eye and a red antenna"
+   },
+   {
+    "number": 6,
+    "field": "must_have",
+    "question": "What elements must definitely appear in the video?",
+    "answer": "a sunflower blooming at the end"
+   },
+   {
+    "number": 7,
+    "field": "must_avoid",
+    "question": "Are there any specific elements or themes that should not be included in the video?",
+    "answer": "nothing sad"
+   }
+  ],
+  "brief": {
+   "request": "A 30-second short about a small round robot who plants a garden on a rooftop.",
+   "audience": "kids aged 6 to 10",
+   "tone": "gentle and hopeful",
+   "style_references": [
+    "soft watercolour",
+    "picture-book illustration"
+   ],
+   "duration_s": 30,
+   "aspect_ratio": "16:9",
+   "characters": [
+    {
+     "name": "Bolt",
+     "description": "a small round white robot with one blue eye and a red antenna"
+    }
+   ],
+   "must_have": [
+    "a sunflower blooming at the end"
+   ],
+   "must_avoid": [
+    "sad"
+   ]
+  }
+ },
+ "plot": {
+  "title": "Bolt's Blooming Day",
+  "logline": "A small robot named Bolt transforms an empty rooftop into a vibrant garden, culminating in the blooming of a sunflower.",
+  "beats": [
+   "Bolt, a small round white robot with one blue eye and a red antenna, explores an empty rooftop with determination.",
+   "Bolt uses his tools to plant seeds and nurture them with care, working through challenges like wind and rain.",
+   "A sunflower finally blooms, marking Bolt's success and bringing joy to the rooftop garden."
+  ]
+ },
+ "script": {
+  "title": "Bolt's Blooming Day",
+  "version": 1,
+  "outcome": "approved",
+  "reviews": [
+   {
+    "version": 1,
+    "decision": "approve",
+    "notes": null
+   }
+  ],
+  "scenes": [
+   {
+    "duration_s": 10,
+    "visuals": "Bolt, a small round white robot with one blue eye and a red antenna, explores an empty rooftop with determination, sunlight glinting off his red antenna",
+    "narration": "Bolt looked around, wondering what he could grow on the roof."
+   },
+   {
+    "duration_s": 10,
+    "visuals": "Bolt uses his tools to plant seeds and nurture them with care, working through challenges like wind and rain, shown in soft watercolour style",
+    "narration": "He planted seeds and waited, even when the wind tried to blow them away."
+   },
+   {
+    "duration_s": 10,
+    "visuals": "A sunflower finally blooms, marking Bolt's success and bringing joy to the rooftop garden, bathed in warm light",
+    "narration": "A sunflower blooming at the end proves that even a small robot can make a big difference."
+   }
+  ],
+  "sources": [
+   "Notes on Structure for Short Videos",
+   "Notes on Structure for Short Videos"
+  ]
+ },
+ "storyboard": {
+  "version": 1,
+  "outcome": "approved",
+  "reviews": [
+   {
+    "version": 1,
+    "decision": "approve",
+    "notes": null
+   }
+  ],
+  "style": "A soft watercolour pastel palette with warm lighting, evoking a gentle, hopeful mood akin to a picture-book illustration.",
+  "characters": [
+   {
+    "name": "Bolt",
+    "role": "Gardening Robot",
+    "look": "A small round white robot with one blue eye and a red antenna, smooth metallic body with soft pastel shading, rounded edges, and a gentle glow around the antenna."
+   }
+  ],
+  "shots": [
+   {
+    "id": "sc01-sh01",
+    "scene": 1,
+    "duration_s": 4,
+    "framing": "wide shot, eye-level",
+    "setting": "an empty rooftop on a sunny day",
+    "action": "Bolt stands on the rooftop, his red antenna catching sunlight, scanning the area with his blue eye",
+    "image_prompt": "A small white robot with a red antenna stands on a sunlit rooftop, looking around with a blue eye. Soft pastel lighting, gentle watercolour style. The scene is bright and hopeful.",
+    "narration": "Bolt looked around, wondering what he could grow on the roof."
+   },
+   {
+    "id": "sc01-sh02",
+    "scene": 1,
+    "duration_s": 6,
+    "framing": "medium shot, slightly lowered angle",
+    "setting": "same rooftop, now in focus",
+    "action": "Bolt tilts his head slightly, his blue eye glowing softly as he contemplates the possibilities",
+    "image_prompt": "Medium shot of Bolt, tilted head, blue eye glowing, red antenna catching light. Soft pastel shading, gentle watercolour style. The robot is thoughtful and determined.",
+    "narration": "Bolt looked around, wondering what he could grow on the roof."
+   },
+   {
+    "id": "sc02-sh01",
+    "scene": 2,
+    "duration_s": 4,
+    "framing": "wide shot, slight low angle",
+    "setting": "Roof garden with scattered soil and a few sprouting seedlings",
+    "action": "Bolt kneels in the soil, carefully planting seeds with his small tools, his red antenna glowing gently",
+    "image_prompt": "Bolt, a small white robot with a blue eye and red antenna, kneels in a patch of soil on a sunny rooftop garden, planting seeds with gentle care, soft watercolour pastels, warm golden light",
+    "narration": "He planted seeds and waited"
+   },
+   {
+    "id": "sc02-sh02",
+    "scene": 2,
+    "duration_s": 6,
+    "framing": "close-up, slow pull-out",
+    "setting": "Roof garden with a few sprouting seedlings and a breeze",
+    "action": "Bolt shields the fragile sprouts from a gust of wind, his antenna flickering with determination",
+    "image_prompt": "Close-up of Bolt's red antenna flickering as he shields young sprouts from a light breeze, warm light casting soft shadows, pastel watercolour style",
+    "narration": "even when the wind tried to blow them away"
+   },
+   {
+    "id": "sc03-sh01",
+    "scene": 3,
+    "duration_s": 4,
+    "framing": "wide shot, high angle",
+    "setting": "sunlit rooftop garden",
+    "action": "Bolt stands beside a fully bloomed sunflower, his antenna glowing gently in the warm light",
+    "image_prompt": "A wide shot of Bolt standing beside a tall sunflower blooming on a sunny rooftop, pastel soft lighting, gentle glow on his antenna, watercolour style",
+    "narration": "A sunflower blooming at the end proves that"
+   },
+   {
+    "id": "sc03-sh02",
+    "scene": 3,
+    "duration_s": 6,
+    "framing": "close-up, slow push-in",
+    "setting": "sunlit rooftop garden",
+    "action": "Bolt's antenna glows brighter as the sunflower sways in the warm breeze, symbolizing his quiet triumph",
+    "image_prompt": "A close-up of Bolt's glowing antenna and the swaying sunflower in warm pastel light, soft watercolour style, emphasizing hope and growth",
+    "narration": "even a small robot can make a big difference"
+   }
+  ]
+ },
+ "keyframes": {
+  "pass": 1,
+  "width": 768,
+  "height": 432,
+  "generated": 15,
+  "cache_hits": 0,
+  "budget_trip": null,
+  "gate": {
+   "min_alignment": 0.1,
+   "min_character_ratio": 0.8,
+   "min_style_ratio": 0.55,
+   "require_detection": false,
+   "weights": {
+    "alignment": 1.0,
+    "consistency": 1.0,
+    "style": 0.5,
+    "aesthetic": 0.5
+   },
+   "calibrated": false
+  },
+  "shots": [
+   {
+    "id": "sc01-sh01",
+    "status": "passed",
+    "attempt": 1,
+    "attempts": 1,
+    "prompt": "A small white robot with a red antenna stands on a sunlit rooftop, looking around with a blue eye. Soft pastel lighting, gentle watercolour style. The scene is bright and hopeful.",
+    "narration": "Bolt looked around, wondering what he could grow on the roof.",
+    "alignment": 0.9945307374000549,
+    "aesthetic": 6.05256986618042,
+    "failures": [],
+    "candidates": [
+     {
+      "attempt": 1,
+      "accepted": true,
+      "passed": true,
+      "alignment": 0.9945307374000549,
+      "aesthetic": 6.05256986618042,
+      "identity": [
+       {
+        "name": "Bolt",
+        "ratio": 0.9709671414215263
+       }
+      ],
+      "style_ratio": 0.8034493980773116,
+      "failures": []
+     },
+     {
+      "attempt": 1,
+      "accepted": false,
+      "passed": true,
+      "alignment": 0.9998944997787476,
+      "aesthetic": 6.02164363861084,
+      "identity": [
+       {
+        "name": "Bolt",
+        "ratio": 0.94876946046505
+       }
+      ],
+      "style_ratio": 0.848763569278915,
+      "failures": []
+     }
+    ],
+    "image": "keyframes/sc01-sh01.jpg"
+   },
+   {
+    "id": "sc01-sh02",
+    "status": "passed",
+    "attempt": 1,
+    "attempts": 1,
+    "prompt": "Medium shot of Bolt, tilted head, blue eye glowing, red antenna catching light. Soft pastel shading, gentle watercolour style. The robot is thoughtful and determined.",
+    "narration": "Bolt looked around, wondering what he could grow on the roof.",
+    "alignment": 0.9941800832748413,
+    "aesthetic": 5.911808490753174,
+    "failures": [],
+    "candidates": [
+     {
+      "attempt": 1,
+      "accepted": true,
+      "passed": true,
+      "alignment": 0.9941800832748413,
+      "aesthetic": 5.911808490753174,
+      "identity": [
+       {
+        "name": "Bolt",
+        "ratio": 0.9670494312725345
+       }
+      ],
+      "style_ratio": 0.9039149630769492,
+      "failures": []
+     },
+     {
+      "attempt": 1,
+      "accepted": false,
+      "passed": true,
+      "alignment": 0.9777138829231262,
+      "aesthetic": 5.736547470092773,
+      "identity": [
+       {
+        "name": "Bolt",
+        "ratio": 0.9959837381451674
+       }
+      ],
+      "style_ratio": 0.9099832634876978,
+      "failures": []
+     }
+    ],
+    "image": "keyframes/sc01-sh02.jpg"
+   },
+   {
+    "id": "sc02-sh01",
+    "status": "passed",
+    "attempt": 1,
+    "attempts": 1,
+    "prompt": "Bolt, a small white robot with a blue eye and red antenna, kneels in a patch of soil on a sunny rooftop garden, planting seeds with gentle care, soft watercolour pastels, warm golden light",
+    "narration": "He planted seeds and waited",
+    "alignment": 0.9697853922843933,
+    "aesthetic": 6.242369174957275,
+    "failures": [],
+    "candidates": [
+     {
+      "attempt": 1,
+      "accepted": true,
+      "passed": true,
+      "alignment": 0.9697853922843933,
+      "aesthetic": 6.242369174957275,
+      "identity": [
+       {
+        "name": "Bolt",
+        "ratio": 0.8874950621741389
+       }
+      ],
+      "style_ratio": 0.7981465183402383,
+      "failures": []
+     },
+     {
+      "attempt": 1,
+      "accepted": false,
+      "passed": true,
+      "alignment": 0.9005298018455505,
+      "aesthetic": 6.351245880126953,
+      "identity": [
+       {
+        "name": "Bolt",
+        "ratio": 0.8564714095753103
+       }
+      ],
+      "style_ratio": 0.7998693221900157,
+      "failures": []
+     }
+    ],
+    "image": "keyframes/sc02-sh01.jpg"
+   },
+   {
+    "id": "sc02-sh02",
+    "status": "passed",
+    "attempt": 1,
+    "attempts": 1,
+    "prompt": "Close-up of Bolt's red antenna flickering as he shields young sprouts from a light breeze, warm light casting soft shadows, pastel watercolour style",
+    "narration": "even when the wind tried to blow them away",
+    "alignment": 0.16559311747550964,
+    "aesthetic": 6.427516460418701,
+    "failures": [],
+    "candidates": [
+     {
+      "attempt": 1,
+      "accepted": true,
+      "passed": true,
+      "alignment": 0.16559311747550964,
+      "aesthetic": 6.427516460418701,
+      "identity": [
+       {
+        "name": "Bolt",
+        "ratio": 0.881056411151156
+       }
+      ],
+      "style_ratio": 0.8039968115837469,
+      "failures": []
+     },
+     {
+      "attempt": 1,
+      "accepted": false,
+      "passed": false,
+      "alignment": 0.04115288704633713,
+      "aesthetic": 5.829372406005859,
+      "identity": [
+       {
+        "name": "Bolt",
+        "ratio": 0.9365301244692372
+       }
+      ],
+      "style_ratio": 0.8393070226680754,
+      "failures": [
+       "the image does not match the prompt well (SigLIP 2 match 0.041, below the uncalibrated floor 0.100)"
+      ]
+     }
+    ],
+    "image": "keyframes/sc02-sh02.jpg"
+   },
+   {
+    "id": "sc03-sh01",
+    "status": "passed",
+    "attempt": 1,
+    "attempts": 1,
+    "prompt": "A wide shot of Bolt standing beside a tall sunflower blooming on a sunny rooftop, pastel soft lighting, gentle glow on his antenna, watercolour style",
+    "narration": "A sunflower blooming at the end proves that",
+    "alignment": 0.9981897473335266,
+    "aesthetic": 6.066450595855713,
+    "failures": [],
+    "candidates": [
+     {
+      "attempt": 1,
+      "accepted": true,
+      "passed": true,
+      "alignment": 0.9981897473335266,
+      "aesthetic": 6.066450595855713,
+      "identity": [
+       {
+        "name": "Bolt",
+        "ratio": 0.9784609204304443
+       }
+      ],
+      "style_ratio": 0.786988485046139,
+      "failures": []
+     },
+     {
+      "attempt": 1,
+      "accepted": false,
+      "passed": true,
+      "alignment": 0.9983256459236145,
+      "aesthetic": 5.862381935119629,
+      "identity": [
+       {
+        "name": "Bolt",
+        "ratio": 0.9589056069469291
+       }
+      ],
+      "style_ratio": 0.798210078119654,
+      "failures": []
+     }
+    ],
+    "image": "keyframes/sc03-sh01.jpg"
+   },
+   {
+    "id": "sc03-sh02",
+    "status": "passed",
+    "attempt": 1,
+    "attempts": 1,
+    "prompt": "A close-up of Bolt's glowing antenna and the swaying sunflower in warm pastel light, soft watercolour style, emphasizing hope and growth",
+    "narration": "even a small robot can make a big difference",
+    "alignment": 0.9998365640640259,
+    "aesthetic": 6.204756736755371,
+    "failures": [],
+    "candidates": [
+     {
+      "attempt": 1,
+      "accepted": true,
+      "passed": true,
+      "alignment": 0.9998365640640259,
+      "aesthetic": 6.204756736755371,
+      "identity": [
+       {
+        "name": "Bolt",
+        "ratio": 0.890458363183784
+       }
+      ],
+      "style_ratio": 0.8009157043789868,
+      "failures": []
+     },
+     {
+      "attempt": 1,
+      "accepted": false,
+      "passed": true,
+      "alignment": 0.9999749660491943,
+      "aesthetic": 5.732457637786865,
+      "identity": [
+       {
+        "name": "Bolt",
+        "ratio": 0.8880458883458513
+       }
+      ],
+      "style_ratio": 0.7918403508223686,
+      "failures": []
+     }
+    ],
+    "image": "keyframes/sc03-sh02.jpg"
+   }
+  ]
+ },
+ "cost": {
+  "currency": "USD",
+  "totals": {
+   "calls": 55,
+   "cost": {
+    "input": "0",
+    "cache_read": "0",
+    "cache_write": "0",
+    "cache_write_long": "0",
+    "output": "0",
+    "reasoning": "0",
+    "media": "0",
+    "total": "0"
+   },
+   "cost_complete": true,
+   "unknown_cost_calls": 0,
+   "tokens": {
+    "input": 9403,
+    "cache_read": 7056,
+    "cache_write": 0,
+    "cache_write_long": 0,
+    "output": 3820,
+    "reasoning": 0
+   },
+   "media_calls": 26,
+   "cache_hits": 0
+  },
+  "rows": [
+   {
+    "stage": "interview",
+    "provider": "ollama",
+    "model": "qwen3:8b",
+    "purpose": "primary",
+    "calls": 15,
+    "cost": {
+     "input": "0",
+     "cache_read": "0",
+     "cache_write": "0",
+     "cache_write_long": "0",
+     "output": "0",
+     "reasoning": "0",
+     "media": "0",
+     "total": "0"
+    },
+    "cost_complete": true,
+    "unknown_cost_calls": 0,
+    "tokens": {
+     "input": 1634,
+     "cache_read": 2357,
+     "cache_write": 0,
+     "cache_write_long": 0,
+     "output": 502,
+     "reasoning": 0
+    },
+    "media_calls": 0,
+    "cache_hits": 0
+   },
+   {
+    "stage": "plot",
+    "provider": "ollama",
+    "model": "qwen3:8b",
+    "purpose": "primary",
+    "calls": 1,
+    "cost": {
+     "input": "0",
+     "cache_read": "0",
+     "cache_write": "0",
+     "cache_write_long": "0",
+     "output": "0",
+     "reasoning": "0",
+     "media": "0",
+     "total": "0"
+    },
+    "cost_complete": true,
+    "unknown_cost_calls": 0,
+    "tokens": {
+     "input": 991,
+     "cache_read": 4,
+     "cache_write": 0,
+     "cache_write_long": 0,
+     "output": 124,
+     "reasoning": 0
+    },
+    "media_calls": 0,
+    "cache_hits": 0
+   },
+   {
+    "stage": "script",
+    "provider": "ollama",
+    "model": "qwen3:8b",
+    "purpose": "primary",
+    "calls": 4,
+    "cost": {
+     "input": "0",
+     "cache_read": "0",
+     "cache_write": "0",
+     "cache_write_long": "0",
+     "output": "0",
+     "reasoning": "0",
+     "media": "0",
+     "total": "0"
+    },
+    "cost_complete": true,
+    "unknown_cost_calls": 0,
+    "tokens": {
+     "input": 3230,
+     "cache_read": 2562,
+     "cache_write": 0,
+     "cache_write_long": 0,
+     "output": 1164,
+     "reasoning": 0
+    },
+    "media_calls": 0,
+    "cache_hits": 0
+   },
+   {
+    "stage": "storyboard",
+    "provider": "ollama",
+    "model": "qwen3:8b",
+    "purpose": "primary",
+    "calls": 8,
+    "cost": {
+     "input": "0",
+     "cache_read": "0",
+     "cache_write": "0",
+     "cache_write_long": "0",
+     "output": "0",
+     "reasoning": "0",
+     "media": "0",
+     "total": "0"
+    },
+    "cost_complete": true,
+    "unknown_cost_calls": 0,
+    "tokens": {
+     "input": 3386,
+     "cache_read": 2130,
+     "cache_write": 0,
+     "cache_write_long": 0,
+     "output": 2023,
+     "reasoning": 0
+    },
+    "media_calls": 0,
+    "cache_hits": 0
+   },
+   {
+    "stage": "keyframes",
+    "provider": "ollama",
+    "model": "qwen3:8b",
+    "purpose": "primary",
+    "calls": 1,
+    "cost": {
+     "input": "0",
+     "cache_read": "0",
+     "cache_write": "0",
+     "cache_write_long": "0",
+     "output": "0",
+     "reasoning": "0",
+     "media": "0",
+     "total": "0"
+    },
+    "cost_complete": true,
+    "unknown_cost_calls": 0,
+    "tokens": {
+     "input": 162,
+     "cache_read": 3,
+     "cache_write": 0,
+     "cache_write_long": 0,
+     "output": 7,
+     "reasoning": 0
+    },
+    "media_calls": 0,
+    "cache_hits": 0
+   },
+   {
+    "stage": "keyframes",
+    "provider": "diffusers",
+    "model": "flux.2-klein-4b",
+    "purpose": "media",
+    "calls": 15,
+    "cost": {
+     "input": "0",
+     "cache_read": "0",
+     "cache_write": "0",
+     "cache_write_long": "0",
+     "output": "0",
+     "reasoning": "0",
+     "media": "0",
+     "total": "0"
+    },
+    "cost_complete": true,
+    "unknown_cost_calls": 0,
+    "tokens": {
+     "input": 0,
+     "cache_read": 0,
+     "cache_write": 0,
+     "cache_write_long": 0,
+     "output": 0,
+     "reasoning": 0
+    },
+    "media_calls": 15,
+    "cache_hits": 0
+   },
+   {
+    "stage": "audio",
+    "provider": "onnxruntime",
+    "model": "kokoro-82m",
+    "purpose": "media",
+    "calls": 3,
+    "cost": {
+     "input": "0",
+     "cache_read": "0",
+     "cache_write": "0",
+     "cache_write_long": "0",
+     "output": "0",
+     "reasoning": "0",
+     "media": "0",
+     "total": "0"
+    },
+    "cost_complete": true,
+    "unknown_cost_calls": 0,
+    "tokens": {
+     "input": 0,
+     "cache_read": 0,
+     "cache_write": 0,
+     "cache_write_long": 0,
+     "output": 0,
+     "reasoning": 0
+    },
+    "media_calls": 3,
+    "cache_hits": 0
+   },
+   {
+    "stage": "audio",
+    "provider": "transformers",
+    "model": "ace-step-1.5-turbo",
+    "purpose": "media",
+    "calls": 1,
+    "cost": {
+     "input": "0",
+     "cache_read": "0",
+     "cache_write": "0",
+     "cache_write_long": "0",
+     "output": "0",
+     "reasoning": "0",
+     "media": "0",
+     "total": "0"
+    },
+    "cost_complete": true,
+    "unknown_cost_calls": 0,
+    "tokens": {
+     "input": 0,
+     "cache_read": 0,
+     "cache_write": 0,
+     "cache_write_long": 0,
+     "output": 0,
+     "reasoning": 0
+    },
+    "media_calls": 1,
+    "cache_hits": 0
+   },
+   {
+    "stage": "clips",
+    "provider": "ffmpeg",
+    "model": "ken-burns",
+    "purpose": "media",
+    "calls": 6,
+    "cost": {
+     "input": "0",
+     "cache_read": "0",
+     "cache_write": "0",
+     "cache_write_long": "0",
+     "output": "0",
+     "reasoning": "0",
+     "media": "0",
+     "total": "0"
+    },
+    "cost_complete": true,
+    "unknown_cost_calls": 0,
+    "tokens": {
+     "input": 0,
+     "cache_read": 0,
+     "cache_write": 0,
+     "cache_write_long": 0,
+     "output": 0,
+     "reasoning": 0
+    },
+    "media_calls": 6,
+    "cache_hits": 0
+   },
+   {
+    "stage": "assemble",
+    "provider": "ffmpeg",
+    "model": "assemble",
+    "purpose": "media",
+    "calls": 1,
+    "cost": {
+     "input": "0",
+     "cache_read": "0",
+     "cache_write": "0",
+     "cache_write_long": "0",
+     "output": "0",
+     "reasoning": "0",
+     "media": "0",
+     "total": "0"
+    },
+    "cost_complete": true,
+    "unknown_cost_calls": 0,
+    "tokens": {
+     "input": 0,
+     "cache_read": 0,
+     "cache_write": 0,
+     "cache_write_long": 0,
+     "output": 0,
+     "reasoning": 0
+    },
+    "media_calls": 1,
+    "cache_hits": 0
+   }
+  ],
+  "warnings": []
+ },
+ "video": {
+  "file": "video.mp4",
+  "duration_s": 30.0,
+  "width": 1280,
+  "height": 720,
+  "max_dollars": "2.00"
+ },
+ "files": {
+  "events.jsonl": {
+   "bytes": 116124,
+   "sha256": "1a2fcdd587c31858e9ff2f2cef5c3e624519f9d34c1f247a67228e7b51a8d9ed"
+  },
+  "keyframes/sc01-sh01.jpg": {
+   "bytes": 53314,
+   "sha256": "05f1f714fb5742ebdec11c8d6c014454459eca8ff8f096bcf786278335f81649"
+  },
+  "keyframes/sc01-sh02.jpg": {
+   "bytes": 28104,
+   "sha256": "662b298cd4965cccaf421b9ab16f39f77ec8e7820f86825de993bd053e5d404e"
+  },
+  "keyframes/sc02-sh01.jpg": {
+   "bytes": 103182,
+   "sha256": "9f8e3591d75655f45825272ba557a5461f0b7823c26f0e1ff47474707a795b4e"
+  },
+  "keyframes/sc02-sh02.jpg": {
+   "bytes": 66364,
+   "sha256": "d325f63f01e9156ee0a238b0080f160626b93f7a9f74190563ee58682ebfe7f4"
+  },
+  "keyframes/sc03-sh01.jpg": {
+   "bytes": 64323,
+   "sha256": "00d0991518bb24a011ef7b2f09abb6af574fd0b8b7cb6bc88032f5a470a41f0a"
+  },
+  "keyframes/sc03-sh02.jpg": {
+   "bytes": 70750,
+   "sha256": "ab911ea08a1e769fedcfc6eb3d220c190356a7aa919b98360e5888fda612e5c0"
+  },
+  "video.mp4": {
+   "bytes": 5913349,
+   "sha256": "ca7590c0d6296e6d3ff8d7168d423b23ab562d2226bf172ba8f158cddca81184"
+  }
+ }
+}

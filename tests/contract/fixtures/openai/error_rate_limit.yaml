@@ -1,0 +1,78 @@
+version: 1
+provider: openai
+scenario: error_rate_limit
+source: authored-from-docs
+notes: 'Error envelope {error:{message,type,param,code}} as documented at https://developers.openai.com/api/docs/guides/agents/errors
+  (the only verbatim envelope found) and as parsed by the SDK (_client.py _make_status_error reads body[''error''];
+  _exceptions.APIError reads code/param/type). 429 ''Rate limit reached for requests'' (https://developers.openai.com/api/docs/guides/error-codes);
+  Retry-After: ''The minimum number of seconds to wait before retrying a temporary rate-limit error'';
+  x-ratelimit-* headers per https://developers.openai.com/api/docs/guides/rate-limits. UNCERTAIN: the
+  type/code pair (rate_limit_error / rate_limit_exceeded) is not shown verbatim for Chat Completions.
+  Request instructions use the developer role (Chat Completions reference, system message: ''With o1 models
+  and newer, use developer messages for this purpose instead'').'
+interactions:
+- request:
+    body:
+      model: gpt-6-sol
+      messages:
+      - role: developer
+        content: You are a concise assistant.
+      - role: user
+        content: 'Reply with exactly the word: pong'
+      max_completion_tokens: 256
+    method: POST
+    url: https://api.openai.com/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      error:
+        message: 'Rate limit reached for gpt-6-sol on requests per min (RPM): Limit 500, Used 500, Requested
+          1. Please try again in 7s.'
+        type: rate_limit_error
+        param: null
+        code: rate_limit_exceeded
+    status: 429
+    headers:
+      content-type: application/json
+      x-request-id: req_4b5c6d7e8f9a40b1c2d3e4f5a6b7c8d9
+      retry-after: '7'
+      x-ratelimit-limit-requests: '500'
+      x-ratelimit-remaining-requests: '0'
+      x-ratelimit-reset-requests: 7s
+  authored: true
+- request:
+    body:
+      model: gpt-6-sol
+      stream: true
+      messages:
+      - role: developer
+        content: You are a concise assistant.
+      - role: user
+        content: 'Reply with exactly the word: pong'
+      max_completion_tokens: 256
+      stream_options:
+        include_usage: true
+    method: POST
+    url: https://api.openai.com/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      error:
+        message: 'Rate limit reached for gpt-6-sol on requests per min (RPM): Limit 500, Used 500, Requested
+          1. Please try again in 7s.'
+        type: rate_limit_error
+        param: null
+        code: rate_limit_exceeded
+    status: 429
+    headers:
+      content-type: application/json
+      x-request-id: req_5c6d7e8f9a0b41c2d3e4f5a6b7c8d9e0
+      retry-after: '7'
+      x-ratelimit-limit-requests: '500'
+      x-ratelimit-remaining-requests: '0'
+      x-ratelimit-reset-requests: 7s
+  authored: true

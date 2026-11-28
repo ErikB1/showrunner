@@ -1,0 +1,3630 @@
+{
+  "eval": "retrieval",
+  "stamp": {
+    "date": "2026-11-26 03:15 UTC",
+    "dataset": "retrieval-queries@v2 (32 queries, 36 evidence spans)",
+    "corpus": "8 documents, sha256 verified against the labels",
+    "index": "Postgres schema 'rag' (SHOWRUNNER_DATABASE_URL)",
+    "embedding model": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2@233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "code": "sha256:b34c59145660 over studio/rag/*.py",
+    "retriever": "candidates=50, rerank_top_n=20, rrf_k=60"
+  },
+  "summary": {
+    "queries": 32,
+    "evidence_spans": 36,
+    "variants": {
+      "full": {
+        "recall@1": 0.8125,
+        "recall@3": 0.9375,
+        "recall@5": 0.953125,
+        "mrr@5": 0.8984375,
+        "hit@5": 31,
+        "queries": 32
+      },
+      "fused": {
+        "recall@1": 0.71875,
+        "recall@3": 0.953125,
+        "recall@5": 1.0,
+        "mrr@5": 0.8567708333333334,
+        "hit@5": 32,
+        "queries": 32
+      },
+      "dense": {
+        "recall@1": 0.625,
+        "recall@3": 0.875,
+        "recall@5": 0.921875,
+        "mrr@5": 0.7630208333333334,
+        "hit@5": 30,
+        "queries": 32
+      },
+      "lexical": {
+        "recall@1": 0.59375,
+        "recall@3": 0.828125,
+        "recall@5": 0.90625,
+        "mrr@5": 0.7276041666666667,
+        "hit@5": 29,
+        "queries": 32
+      }
+    },
+    "by_difficulty": {
+      "easy": {
+        "full": {
+          "recall@1": 0.8571428571428571,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr@5": 0.9523809523809523,
+          "hit@5": 21,
+          "queries": 21
+        },
+        "fused": {
+          "recall@1": 0.7619047619047619,
+          "recall@3": 0.9761904761904762,
+          "recall@5": 1.0,
+          "mrr@5": 0.8968253968253967,
+          "hit@5": 21,
+          "queries": 21
+        },
+        "dense": {
+          "recall@1": 0.8095238095238095,
+          "recall@3": 0.9761904761904762,
+          "recall@5": 0.9761904761904762,
+          "mrr@5": 0.9126984126984128,
+          "hit@5": 21,
+          "queries": 21
+        },
+        "lexical": {
+          "recall@1": 0.7142857142857143,
+          "recall@3": 0.9523809523809523,
+          "recall@5": 1.0,
+          "mrr@5": 0.8452380952380952,
+          "hit@5": 21,
+          "queries": 21
+        }
+      },
+      "hard": {
+        "full": {
+          "recall@1": 0.7272727272727273,
+          "recall@3": 0.8181818181818182,
+          "recall@5": 0.8636363636363636,
+          "mrr@5": 0.7954545454545454,
+          "hit@5": 10,
+          "queries": 11
+        },
+        "fused": {
+          "recall@1": 0.6363636363636364,
+          "recall@3": 0.9090909090909091,
+          "recall@5": 1.0,
+          "mrr@5": 0.7803030303030304,
+          "hit@5": 11,
+          "queries": 11
+        },
+        "dense": {
+          "recall@1": 0.2727272727272727,
+          "recall@3": 0.6818181818181818,
+          "recall@5": 0.8181818181818182,
+          "mrr@5": 0.4772727272727273,
+          "hit@5": 9,
+          "queries": 11
+        },
+        "lexical": {
+          "recall@1": 0.36363636363636365,
+          "recall@3": 0.5909090909090909,
+          "recall@5": 0.7272727272727273,
+          "mrr@5": 0.503030303030303,
+          "hit@5": 8,
+          "queries": 11
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "q01-low-angle",
+      "query": "What does a low camera angle do to how a subject looks?",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "notes-shots-and-camera",
+          "start": 1259,
+          "end": 1328
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 1,
+      "top": {
+        "full": [
+          "notes-shots-and-camera#2",
+          "notes-genre-looks#0",
+          "notes-shots-and-camera#3",
+          "munsterberg-the-photoplay#9",
+          "freeburg-pictorial-beauty-on-the-screen#6"
+        ],
+        "fused": [
+          "notes-shots-and-camera#2",
+          "munsterberg-the-photoplay#9",
+          "notes-genre-looks#0",
+          "notes-shots-and-camera#3",
+          "notes-genre-looks#2"
+        ],
+        "dense": [
+          "notes-shots-and-camera#2",
+          "munsterberg-the-photoplay#9",
+          "freeburg-pictorial-beauty-on-the-screen#7",
+          "munsterberg-the-photoplay#14",
+          "notes-genre-looks#2"
+        ],
+        "lexical": [
+          "notes-shots-and-camera#2",
+          "notes-genre-looks#0",
+          "munsterberg-the-photoplay#9",
+          "notes-shots-and-camera#3",
+          "freeburg-pictorial-beauty-on-the-screen#3"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "notes-shots-and-camera#2",
+          "dense_rank": 1,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": 6.894824028015137
+        },
+        {
+          "chunk_id": "notes-genre-looks#0",
+          "dense_rank": 6,
+          "lexical_rank": 2,
+          "fused_rank": 3,
+          "rerank_score": -2.6744637489318848
+        },
+        {
+          "chunk_id": "notes-shots-and-camera#3",
+          "dense_rank": 9,
+          "lexical_rank": 4,
+          "fused_rank": 4,
+          "rerank_score": -3.3572118282318115
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#9",
+          "dense_rank": 2,
+          "lexical_rank": 3,
+          "fused_rank": 2,
+          "rerank_score": -4.054588317871094
+        },
+        {
+          "chunk_id": "freeburg-pictorial-beauty-on-the-screen#6",
+          "dense_rank": 18,
+          "lexical_rank": 8,
+          "fused_rank": 6,
+          "rerank_score": -6.816408634185791
+        }
+      ]
+    },
+    {
+      "id": "q02-180-degree-rule",
+      "query": "Explain the 180-degree rule.",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "notes-shots-and-camera",
+          "start": 2970,
+          "end": 3041
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 1,
+      "top": {
+        "full": [
+          "notes-shots-and-camera#4",
+          "aristotle-poetics#16",
+          "aristotle-poetics#8",
+          "esenwein-leeds-writing-the-photoplay#8",
+          "freeburg-pictorial-beauty-on-the-screen#16"
+        ],
+        "fused": [
+          "notes-shots-and-camera#4",
+          "esenwein-leeds-writing-the-photoplay#45",
+          "esenwein-leeds-writing-the-photoplay#8",
+          "aristotle-poetics#7",
+          "aristotle-poetics#16"
+        ],
+        "dense": [
+          "notes-shots-and-camera#4",
+          "freeburg-pictorial-beauty-on-the-screen#27",
+          "notes-shots-and-camera#2",
+          "freeburg-pictorial-beauty-on-the-screen#54",
+          "freeburg-pictorial-beauty-on-the-screen#50"
+        ],
+        "lexical": [
+          "notes-shots-and-camera#4",
+          "esenwein-leeds-writing-the-photoplay#45",
+          "aristotle-poetics#27",
+          "munsterberg-the-photoplay#44",
+          "munsterberg-the-photoplay#5"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "notes-shots-and-camera#4",
+          "dense_rank": 1,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": 5.599951267242432
+        },
+        {
+          "chunk_id": "aristotle-poetics#16",
+          "dense_rank": 26,
+          "lexical_rank": 7,
+          "fused_rank": 5,
+          "rerank_score": -10.073569297790527
+        },
+        {
+          "chunk_id": "aristotle-poetics#8",
+          "dense_rank": 22,
+          "lexical_rank": 12,
+          "fused_rank": 6,
+          "rerank_score": -10.098918914794922
+        },
+        {
+          "chunk_id": "esenwein-leeds-writing-the-photoplay#8",
+          "dense_rank": 15,
+          "lexical_rank": 11,
+          "fused_rank": 3,
+          "rerank_score": -10.208223342895508
+        },
+        {
+          "chunk_id": "freeburg-pictorial-beauty-on-the-screen#16",
+          "dense_rank": 6,
+          "lexical_rank": null,
+          "fused_rank": 16,
+          "rerank_score": -10.75750732421875
+        }
+      ]
+    },
+    {
+      "id": "q03-seamless-cut",
+      "query": "How can a cut between two shots feel seamless?",
+      "difficulty": "hard",
+      "spans": [
+        {
+          "source": "notes-shots-and-camera",
+          "start": 3235,
+          "end": 3283
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "first_hit": 2
+      },
+      "dense": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "first_hit": 2
+      },
+      "lexical": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "first_hit": 2
+      },
+      "dense_candidate_first_hit": 2,
+      "lexical_candidate_first_hit": 2,
+      "top": {
+        "full": [
+          "notes-shots-and-camera#4",
+          "notes-genre-looks#6",
+          "freeburg-pictorial-beauty-on-the-screen#62",
+          "notes-shots-and-camera#2",
+          "notes-genre-looks#2"
+        ],
+        "fused": [
+          "freeburg-pictorial-beauty-on-the-screen#62",
+          "notes-shots-and-camera#4",
+          "notes-shots-and-camera#3",
+          "notes-genre-looks#6",
+          "notes-shots-and-camera#0"
+        ],
+        "dense": [
+          "freeburg-pictorial-beauty-on-the-screen#62",
+          "notes-shots-and-camera#4",
+          "notes-shots-and-camera#0",
+          "notes-shots-and-camera#3",
+          "freeburg-pictorial-beauty-on-the-screen#4"
+        ],
+        "lexical": [
+          "notes-genre-looks#6",
+          "notes-shots-and-camera#4",
+          "freeburg-pictorial-beauty-on-the-screen#62",
+          "notes-shots-and-camera#3",
+          "notes-genre-looks#2"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "notes-shots-and-camera#4",
+          "dense_rank": 2,
+          "lexical_rank": 2,
+          "fused_rank": 2,
+          "rerank_score": -3.588216781616211
+        },
+        {
+          "chunk_id": "notes-genre-looks#6",
+          "dense_rank": 11,
+          "lexical_rank": 1,
+          "fused_rank": 4,
+          "rerank_score": -4.565516471862793
+        },
+        {
+          "chunk_id": "freeburg-pictorial-beauty-on-the-screen#62",
+          "dense_rank": 1,
+          "lexical_rank": 3,
+          "fused_rank": 1,
+          "rerank_score": -8.703706741333008
+        },
+        {
+          "chunk_id": "notes-shots-and-camera#2",
+          "dense_rank": 12,
+          "lexical_rank": 6,
+          "fused_rank": 6,
+          "rerank_score": -10.040682792663574
+        },
+        {
+          "chunk_id": "notes-genre-looks#2",
+          "dense_rank": 32,
+          "lexical_rank": 5,
+          "fused_rank": 12,
+          "rerank_score": -10.16923713684082
+        }
+      ]
+    },
+    {
+      "id": "q04-handheld",
+      "query": "When does handheld camera work suit a scene?",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "notes-shots-and-camera",
+          "start": 2569,
+          "end": 2659
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 1,
+      "top": {
+        "full": [
+          "notes-shots-and-camera#3",
+          "freeburg-pictorial-beauty-on-the-screen#32",
+          "notes-genre-looks#4",
+          "notes-shots-and-camera#0",
+          "notes-shots-and-camera#2"
+        ],
+        "fused": [
+          "notes-shots-and-camera#3",
+          "esenwein-leeds-writing-the-photoplay#5",
+          "munsterberg-the-photoplay#28",
+          "freeburg-pictorial-beauty-on-the-screen#3",
+          "freeburg-pictorial-beauty-on-the-screen#62"
+        ],
+        "dense": [
+          "notes-shots-and-camera#3",
+          "freeburg-pictorial-beauty-on-the-screen#62",
+          "freeburg-pictorial-beauty-on-the-screen#40",
+          "esenwein-leeds-writing-the-photoplay#5",
+          "freeburg-pictorial-beauty-on-the-screen#0"
+        ],
+        "lexical": [
+          "notes-shots-and-camera#3",
+          "freeburg-pictorial-beauty-on-the-screen#32",
+          "notes-shots-and-camera#0",
+          "notes-genre-looks#4",
+          "munsterberg-the-photoplay#28"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "notes-shots-and-camera#3",
+          "dense_rank": 1,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": 3.995793342590332
+        },
+        {
+          "chunk_id": "freeburg-pictorial-beauty-on-the-screen#32",
+          "dense_rank": 28,
+          "lexical_rank": 2,
+          "fused_rank": 6,
+          "rerank_score": -3.285918712615967
+        },
+        {
+          "chunk_id": "notes-genre-looks#4",
+          "dense_rank": null,
+          "lexical_rank": 4,
+          "fused_rank": 17,
+          "rerank_score": -5.837602615356445
+        },
+        {
+          "chunk_id": "notes-shots-and-camera#0",
+          "dense_rank": 38,
+          "lexical_rank": 3,
+          "fused_rank": 7,
+          "rerank_score": -6.395720481872559
+        },
+        {
+          "chunk_id": "notes-shots-and-camera#2",
+          "dense_rank": 16,
+          "lexical_rank": 34,
+          "fused_rank": 10,
+          "rerank_score": -6.93337345123291
+        }
+      ]
+    },
+    {
+      "id": "q05-establishing-shots",
+      "query": "How many establishing wide shots does a short video need?",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "notes-shots-and-camera",
+          "start": 234,
+          "end": 295
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 1,
+      "top": {
+        "full": [
+          "notes-shots-and-camera#0",
+          "notes-short-form-structure#0",
+          "notes-short-form-structure#3",
+          "notes-short-form-structure#2",
+          "notes-genre-looks#2"
+        ],
+        "fused": [
+          "notes-shots-and-camera#0",
+          "notes-short-form-structure#0",
+          "notes-short-form-structure#3",
+          "notes-short-form-structure#2",
+          "notes-shots-and-camera#1"
+        ],
+        "dense": [
+          "notes-shots-and-camera#0",
+          "notes-short-form-structure#0",
+          "notes-short-form-structure#3",
+          "freeburg-pictorial-beauty-on-the-screen#62",
+          "notes-short-form-structure#2"
+        ],
+        "lexical": [
+          "notes-shots-and-camera#0",
+          "notes-short-form-structure#0",
+          "notes-short-form-structure#2",
+          "notes-short-form-structure#3",
+          "notes-shots-and-camera#1"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "notes-shots-and-camera#0",
+          "dense_rank": 1,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": 4.210851669311523
+        },
+        {
+          "chunk_id": "notes-short-form-structure#0",
+          "dense_rank": 2,
+          "lexical_rank": 2,
+          "fused_rank": 2,
+          "rerank_score": 2.236881732940674
+        },
+        {
+          "chunk_id": "notes-short-form-structure#3",
+          "dense_rank": 3,
+          "lexical_rank": 4,
+          "fused_rank": 3,
+          "rerank_score": -6.8809003829956055
+        },
+        {
+          "chunk_id": "notes-short-form-structure#2",
+          "dense_rank": 5,
+          "lexical_rank": 3,
+          "fused_rank": 4,
+          "rerank_score": -7.518007755279541
+        },
+        {
+          "chunk_id": "notes-genre-looks#2",
+          "dense_rank": 26,
+          "lexical_rank": 7,
+          "fused_rank": 10,
+          "rerank_score": -7.640069961547852
+        }
+      ]
+    },
+    {
+      "id": "q06-push-in",
+      "query": "The camera slowly moves closer as the character realises something. What is that move called and what does it do?",
+      "difficulty": "hard",
+      "spans": [
+        {
+          "source": "notes-shots-and-camera",
+          "start": 2190,
+          "end": 2276
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 1,
+      "top": {
+        "full": [
+          "notes-shots-and-camera#3",
+          "notes-shots-and-camera#4",
+          "munsterberg-the-photoplay#9",
+          "freeburg-pictorial-beauty-on-the-screen#59",
+          "freeburg-pictorial-beauty-on-the-screen#46"
+        ],
+        "fused": [
+          "notes-shots-and-camera#3",
+          "munsterberg-the-photoplay#9",
+          "notes-shots-and-camera#4",
+          "freeburg-pictorial-beauty-on-the-screen#46",
+          "freeburg-pictorial-beauty-on-the-screen#58"
+        ],
+        "dense": [
+          "notes-shots-and-camera#3",
+          "freeburg-pictorial-beauty-on-the-screen#47",
+          "munsterberg-the-photoplay#9",
+          "munsterberg-the-photoplay#16",
+          "freeburg-pictorial-beauty-on-the-screen#50"
+        ],
+        "lexical": [
+          "notes-shots-and-camera#3",
+          "notes-shots-and-camera#4",
+          "notes-short-form-structure#2",
+          "freeburg-pictorial-beauty-on-the-screen#46",
+          "munsterberg-the-photoplay#9"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "notes-shots-and-camera#3",
+          "dense_rank": 1,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": 3.813695192337036
+        },
+        {
+          "chunk_id": "notes-shots-and-camera#4",
+          "dense_rank": 8,
+          "lexical_rank": 2,
+          "fused_rank": 3,
+          "rerank_score": -1.210942268371582
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#9",
+          "dense_rank": 3,
+          "lexical_rank": 5,
+          "fused_rank": 2,
+          "rerank_score": -2.557753086090088
+        },
+        {
+          "chunk_id": "freeburg-pictorial-beauty-on-the-screen#59",
+          "dense_rank": 29,
+          "lexical_rank": 22,
+          "fused_rank": 14,
+          "rerank_score": -2.5960543155670166
+        },
+        {
+          "chunk_id": "freeburg-pictorial-beauty-on-the-screen#46",
+          "dense_rank": 14,
+          "lexical_rank": 4,
+          "fused_rank": 4,
+          "rerank_score": -2.9814887046813965
+        }
+      ]
+    },
+    {
+      "id": "q07-dutch-angle",
+      "query": "What does a Dutch angle signal?",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "notes-shots-and-camera",
+          "start": 1409,
+          "end": 1490
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 1,
+      "top": {
+        "full": [
+          "notes-shots-and-camera#2",
+          "munsterberg-the-photoplay#9",
+          "freeburg-pictorial-beauty-on-the-screen#46",
+          "notes-genre-looks#2",
+          "freeburg-pictorial-beauty-on-the-screen#50"
+        ],
+        "fused": [
+          "notes-shots-and-camera#2",
+          "notes-genre-looks#2",
+          "munsterberg-the-photoplay#9",
+          "freeburg-pictorial-beauty-on-the-screen#52",
+          "notes-short-form-structure#1"
+        ],
+        "dense": [
+          "notes-shots-and-camera#2",
+          "freeburg-pictorial-beauty-on-the-screen#52",
+          "notes-short-form-structure#1",
+          "freeburg-pictorial-beauty-on-the-screen#46",
+          "notes-short-form-structure#0"
+        ],
+        "lexical": [
+          "notes-shots-and-camera#2",
+          "munsterberg-the-photoplay#9",
+          "notes-genre-looks#2"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "notes-shots-and-camera#2",
+          "dense_rank": 1,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": 3.6170616149902344
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#9",
+          "dense_rank": 29,
+          "lexical_rank": 2,
+          "fused_rank": 3,
+          "rerank_score": -10.614261627197266
+        },
+        {
+          "chunk_id": "freeburg-pictorial-beauty-on-the-screen#46",
+          "dense_rank": 4,
+          "lexical_rank": null,
+          "fused_rank": 6,
+          "rerank_score": -11.002748489379883
+        },
+        {
+          "chunk_id": "notes-genre-looks#2",
+          "dense_rank": 14,
+          "lexical_rank": 3,
+          "fused_rank": 2,
+          "rerank_score": -11.02798843383789
+        },
+        {
+          "chunk_id": "freeburg-pictorial-beauty-on-the-screen#50",
+          "dense_rank": 11,
+          "lexical_rank": null,
+          "fused_rank": 13,
+          "rerank_score": -11.121660232543945
+        }
+      ]
+    },
+    {
+      "id": "q08-noir-lighting",
+      "query": "How should I light a film noir scene?",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "notes-genre-looks",
+          "start": 1047,
+          "end": 1139
+        },
+        {
+          "source": "notes-genre-looks",
+          "start": 555,
+          "end": 697
+        }
+      ],
+      "full": {
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 1,
+      "top": {
+        "full": [
+          "notes-genre-looks#0",
+          "notes-genre-looks#1",
+          "notes-genre-looks#2",
+          "notes-genre-looks#4",
+          "munsterberg-the-photoplay#44"
+        ],
+        "fused": [
+          "notes-genre-looks#1",
+          "notes-genre-looks#0",
+          "esenwein-leeds-writing-the-photoplay#5",
+          "notes-genre-looks#4",
+          "freeburg-pictorial-beauty-on-the-screen#62"
+        ],
+        "dense": [
+          "notes-genre-looks#1",
+          "notes-genre-looks#0",
+          "esenwein-leeds-writing-the-photoplay#5",
+          "esenwein-leeds-writing-the-photoplay#0",
+          "freeburg-pictorial-beauty-on-the-screen#58"
+        ],
+        "lexical": [
+          "notes-genre-looks#1",
+          "notes-genre-looks#0",
+          "freeburg-pictorial-beauty-on-the-screen#62",
+          "notes-genre-looks#4",
+          "notes-short-form-structure#4"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "notes-genre-looks#0",
+          "dense_rank": 2,
+          "lexical_rank": 2,
+          "fused_rank": 2,
+          "rerank_score": 1.9875249862670898
+        },
+        {
+          "chunk_id": "notes-genre-looks#1",
+          "dense_rank": 1,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": 0.8392899036407471
+        },
+        {
+          "chunk_id": "notes-genre-looks#2",
+          "dense_rank": 7,
+          "lexical_rank": 11,
+          "fused_rank": 6,
+          "rerank_score": -6.69839334487915
+        },
+        {
+          "chunk_id": "notes-genre-looks#4",
+          "dense_rank": 14,
+          "lexical_rank": 4,
+          "fused_rank": 4,
+          "rerank_score": -7.109351634979248
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#44",
+          "dense_rank": 31,
+          "lexical_rank": 27,
+          "fused_rank": 12,
+          "rerank_score": -7.776366233825684
+        }
+      ]
+    },
+    {
+      "id": "q09-hidden-monster",
+      "query": "How do I keep the monster in a scary video from being fully seen?",
+      "difficulty": "hard",
+      "spans": [
+        {
+          "source": "notes-genre-looks",
+          "start": 1698,
+          "end": 1762
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "first_hit": 3
+      },
+      "dense": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "rr": 0.0,
+        "first_hit": null
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 19,
+      "top": {
+        "full": [
+          "notes-genre-looks#2",
+          "freeburg-pictorial-beauty-on-the-screen#14",
+          "notes-shots-and-camera#4",
+          "notes-shots-and-camera#2",
+          "notes-short-form-structure#3"
+        ],
+        "fused": [
+          "notes-shots-and-camera#4",
+          "esenwein-leeds-writing-the-photoplay#14",
+          "notes-genre-looks#2",
+          "notes-shots-and-camera#2",
+          "notes-short-form-structure#0"
+        ],
+        "dense": [
+          "notes-genre-looks#2",
+          "esenwein-leeds-writing-the-photoplay#5",
+          "notes-shots-and-camera#4",
+          "esenwein-leeds-writing-the-photoplay#11",
+          "notes-short-form-structure#2"
+        ],
+        "lexical": [
+          "notes-shots-and-camera#4",
+          "esenwein-leeds-writing-the-photoplay#14",
+          "notes-short-form-structure#0",
+          "esenwein-leeds-writing-the-photoplay#6",
+          "esenwein-leeds-writing-the-photoplay#4"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "notes-genre-looks#2",
+          "dense_rank": 1,
+          "lexical_rank": 19,
+          "fused_rank": 3,
+          "rerank_score": -1.8602256774902344
+        },
+        {
+          "chunk_id": "freeburg-pictorial-beauty-on-the-screen#14",
+          "dense_rank": null,
+          "lexical_rank": 6,
+          "fused_rank": 18,
+          "rerank_score": -6.971868515014648
+        },
+        {
+          "chunk_id": "notes-shots-and-camera#4",
+          "dense_rank": 3,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": -6.981660842895508
+        },
+        {
+          "chunk_id": "notes-shots-and-camera#2",
+          "dense_rank": 17,
+          "lexical_rank": 12,
+          "fused_rank": 4,
+          "rerank_score": -8.54538345336914
+        },
+        {
+          "chunk_id": "notes-short-form-structure#3",
+          "dense_rank": 16,
+          "lexical_rank": 22,
+          "fused_rank": 7,
+          "rerank_score": -9.349642753601074
+        }
+      ]
+    },
+    {
+      "id": "q10-comedy-reaction",
+      "query": "In comedy, should I cut on the gag or on the reaction?",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "notes-genre-looks",
+          "start": 2374,
+          "end": 2460
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 1,
+      "top": {
+        "full": [
+          "notes-genre-looks#3",
+          "munsterberg-the-photoplay#44",
+          "aristotle-poetics#24",
+          "munsterberg-the-photoplay#25",
+          "notes-shots-and-camera#4"
+        ],
+        "fused": [
+          "notes-genre-looks#3",
+          "munsterberg-the-photoplay#25",
+          "notes-genre-looks#6",
+          "munsterberg-the-photoplay#44",
+          "notes-shots-and-camera#1"
+        ],
+        "dense": [
+          "notes-genre-looks#3",
+          "freeburg-pictorial-beauty-on-the-screen#7",
+          "munsterberg-the-photoplay#44",
+          "munsterberg-the-photoplay#25",
+          "freeburg-pictorial-beauty-on-the-screen#19"
+        ],
+        "lexical": [
+          "notes-genre-looks#3",
+          "notes-genre-looks#6",
+          "munsterberg-the-photoplay#25",
+          "notes-shots-and-camera#4",
+          "esenwein-leeds-writing-the-photoplay#45"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "notes-genre-looks#3",
+          "dense_rank": 1,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": 6.6825103759765625
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#44",
+          "dense_rank": 3,
+          "lexical_rank": 11,
+          "fused_rank": 4,
+          "rerank_score": -8.81677532196045
+        },
+        {
+          "chunk_id": "aristotle-poetics#24",
+          "dense_rank": 44,
+          "lexical_rank": 9,
+          "fused_rank": 9,
+          "rerank_score": -9.772319793701172
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#25",
+          "dense_rank": 4,
+          "lexical_rank": 3,
+          "fused_rank": 2,
+          "rerank_score": -9.876986503601074
+        },
+        {
+          "chunk_id": "notes-shots-and-camera#4",
+          "dense_rank": 34,
+          "lexical_rank": 4,
+          "fused_rank": 7,
+          "rerank_score": -10.125886917114258
+        }
+      ]
+    },
+    {
+      "id": "q11-cutting-pace",
+      "query": "How should cutting pace differ between action films and romance?",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "notes-genre-looks",
+          "start": 3096,
+          "end": 3191
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 1,
+      "top": {
+        "full": [
+          "notes-genre-looks#6",
+          "lindsay-art-of-the-moving-picture#4",
+          "lindsay-art-of-the-moving-picture#5",
+          "notes-shots-and-camera#4",
+          "lindsay-art-of-the-moving-picture#0"
+        ],
+        "fused": [
+          "notes-genre-looks#6",
+          "lindsay-art-of-the-moving-picture#4",
+          "freeburg-pictorial-beauty-on-the-screen#62",
+          "lindsay-art-of-the-moving-picture#5",
+          "notes-genre-looks#4"
+        ],
+        "dense": [
+          "notes-genre-looks#6",
+          "lindsay-art-of-the-moving-picture#4",
+          "freeburg-pictorial-beauty-on-the-screen#7",
+          "freeburg-pictorial-beauty-on-the-screen#41",
+          "lindsay-art-of-the-moving-picture#7"
+        ],
+        "lexical": [
+          "notes-genre-looks#6",
+          "lindsay-art-of-the-moving-picture#4",
+          "freeburg-pictorial-beauty-on-the-screen#62",
+          "lindsay-art-of-the-moving-picture#5",
+          "notes-shots-and-camera#4"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "notes-genre-looks#6",
+          "dense_rank": 1,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": 3.5235395431518555
+        },
+        {
+          "chunk_id": "lindsay-art-of-the-moving-picture#4",
+          "dense_rank": 2,
+          "lexical_rank": 2,
+          "fused_rank": 2,
+          "rerank_score": -0.09189563244581223
+        },
+        {
+          "chunk_id": "lindsay-art-of-the-moving-picture#5",
+          "dense_rank": 9,
+          "lexical_rank": 4,
+          "fused_rank": 4,
+          "rerank_score": -4.8223981857299805
+        },
+        {
+          "chunk_id": "notes-shots-and-camera#4",
+          "dense_rank": 32,
+          "lexical_rank": 5,
+          "fused_rank": 8,
+          "rerank_score": -5.064009666442871
+        },
+        {
+          "chunk_id": "lindsay-art-of-the-moving-picture#0",
+          "dense_rank": 12,
+          "lexical_rank": 9,
+          "fused_rank": 6,
+          "rerank_score": -6.97862434387207
+        }
+      ]
+    },
+    {
+      "id": "q12-hook",
+      "query": "What should happen in the first three seconds of a short video?",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "notes-short-form-structure",
+          "start": 229,
+          "end": 262
+        },
+        {
+          "source": "notes-short-form-structure",
+          "start": 393,
+          "end": 492
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 1,
+      "top": {
+        "full": [
+          "notes-short-form-structure#0",
+          "munsterberg-the-photoplay#39",
+          "notes-shots-and-camera#0",
+          "notes-short-form-structure#3",
+          "munsterberg-the-photoplay#19"
+        ],
+        "fused": [
+          "notes-short-form-structure#0",
+          "notes-short-form-structure#3",
+          "notes-shots-and-camera#0",
+          "munsterberg-the-photoplay#39",
+          "notes-short-form-structure#2"
+        ],
+        "dense": [
+          "notes-short-form-structure#0",
+          "notes-short-form-structure#3",
+          "notes-short-form-structure#2",
+          "munsterberg-the-photoplay#39",
+          "munsterberg-the-photoplay#30"
+        ],
+        "lexical": [
+          "notes-short-form-structure#0",
+          "notes-shots-and-camera#0",
+          "munsterberg-the-photoplay#22",
+          "notes-short-form-structure#3",
+          "munsterberg-the-photoplay#39"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "notes-short-form-structure#0",
+          "dense_rank": 1,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": 7.232550621032715
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#39",
+          "dense_rank": 4,
+          "lexical_rank": 5,
+          "fused_rank": 4,
+          "rerank_score": -3.6022846698760986
+        },
+        {
+          "chunk_id": "notes-shots-and-camera#0",
+          "dense_rank": 6,
+          "lexical_rank": 2,
+          "fused_rank": 3,
+          "rerank_score": -4.66894006729126
+        },
+        {
+          "chunk_id": "notes-short-form-structure#3",
+          "dense_rank": 2,
+          "lexical_rank": 4,
+          "fused_rank": 2,
+          "rerank_score": -5.0761542320251465
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#19",
+          "dense_rank": 32,
+          "lexical_rank": 10,
+          "fused_rank": 11,
+          "rerank_score": -6.278141975402832
+        }
+      ]
+    },
+    {
+      "id": "q13-narration-words",
+      "query": "How many words of narration fit in a sixty-second video?",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "notes-short-form-structure",
+          "start": 2150,
+          "end": 2231
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 1,
+      "top": {
+        "full": [
+          "notes-short-form-structure#3",
+          "notes-short-form-structure#0",
+          "notes-short-form-structure#2",
+          "notes-shots-and-camera#0",
+          "munsterberg-the-photoplay#39"
+        ],
+        "fused": [
+          "notes-short-form-structure#3",
+          "notes-short-form-structure#0",
+          "notes-shots-and-camera#0",
+          "notes-short-form-structure#2",
+          "munsterberg-the-photoplay#22"
+        ],
+        "dense": [
+          "notes-short-form-structure#3",
+          "notes-short-form-structure#0",
+          "munsterberg-the-photoplay#7",
+          "freeburg-pictorial-beauty-on-the-screen#31",
+          "notes-shots-and-camera#0"
+        ],
+        "lexical": [
+          "notes-short-form-structure#3",
+          "notes-short-form-structure#0",
+          "notes-shots-and-camera#0",
+          "notes-short-form-structure#2",
+          "munsterberg-the-photoplay#22"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "notes-short-form-structure#3",
+          "dense_rank": 1,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": 5.957289695739746
+        },
+        {
+          "chunk_id": "notes-short-form-structure#0",
+          "dense_rank": 2,
+          "lexical_rank": 2,
+          "fused_rank": 2,
+          "rerank_score": 0.03591269627213478
+        },
+        {
+          "chunk_id": "notes-short-form-structure#2",
+          "dense_rank": 6,
+          "lexical_rank": 4,
+          "fused_rank": 4,
+          "rerank_score": -8.788467407226562
+        },
+        {
+          "chunk_id": "notes-shots-and-camera#0",
+          "dense_rank": 5,
+          "lexical_rank": 3,
+          "fused_rank": 3,
+          "rerank_score": -10.376138687133789
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#39",
+          "dense_rank": 17,
+          "lexical_rank": 13,
+          "fused_rank": 8,
+          "rerank_score": -10.526813507080078
+        }
+      ]
+    },
+    {
+      "id": "q14-consistent-character",
+      "query": "How do I make a recurring character look the same in every generated image?",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "notes-short-form-structure",
+          "start": 2297,
+          "end": 2346
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 1,
+      "top": {
+        "full": [
+          "notes-short-form-structure#4",
+          "notes-shots-and-camera#4",
+          "esenwein-leeds-writing-the-photoplay#5",
+          "munsterberg-the-photoplay#11",
+          "notes-shots-and-camera#2"
+        ],
+        "fused": [
+          "notes-short-form-structure#4",
+          "notes-shots-and-camera#4",
+          "notes-short-form-structure#3",
+          "freeburg-pictorial-beauty-on-the-screen#54",
+          "notes-short-form-structure#2"
+        ],
+        "dense": [
+          "notes-short-form-structure#4",
+          "notes-shots-and-camera#4",
+          "esenwein-leeds-writing-the-photoplay#26",
+          "esenwein-leeds-writing-the-photoplay#11",
+          "esenwein-leeds-writing-the-photoplay#4"
+        ],
+        "lexical": [
+          "notes-short-form-structure#4",
+          "notes-shots-and-camera#2",
+          "notes-short-form-structure#3",
+          "notes-short-form-structure#0",
+          "notes-short-form-structure#1"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "notes-short-form-structure#4",
+          "dense_rank": 1,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": 5.866418361663818
+        },
+        {
+          "chunk_id": "notes-shots-and-camera#4",
+          "dense_rank": 2,
+          "lexical_rank": 9,
+          "fused_rank": 2,
+          "rerank_score": -2.293241500854492
+        },
+        {
+          "chunk_id": "esenwein-leeds-writing-the-photoplay#5",
+          "dense_rank": 33,
+          "lexical_rank": 15,
+          "fused_rank": 9,
+          "rerank_score": -6.40522575378418
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#11",
+          "dense_rank": 29,
+          "lexical_rank": 31,
+          "fused_rank": 14,
+          "rerank_score": -6.6592888832092285
+        },
+        {
+          "chunk_id": "notes-shots-and-camera#2",
+          "dense_rank": null,
+          "lexical_rank": 2,
+          "fused_rank": 17,
+          "rerank_score": -6.952430248260498
+        }
+      ]
+    },
+    {
+      "id": "q15-chekhov",
+      "query": "If a gun is shown at the start, should it matter by the end?",
+      "difficulty": "hard",
+      "spans": [
+        {
+          "source": "notes-short-form-structure",
+          "start": 1401,
+          "end": 1467
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "rr": 0.2,
+        "first_hit": 5
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 5,
+      "top": {
+        "full": [
+          "notes-short-form-structure#2",
+          "munsterberg-the-photoplay#44",
+          "aristotle-poetics#7",
+          "notes-short-form-structure#0",
+          "munsterberg-the-photoplay#26"
+        ],
+        "fused": [
+          "notes-short-form-structure#2",
+          "aristotle-poetics#7",
+          "freeburg-pictorial-beauty-on-the-screen#48",
+          "munsterberg-the-photoplay#43",
+          "munsterberg-the-photoplay#44"
+        ],
+        "dense": [
+          "notes-short-form-structure#2",
+          "aristotle-poetics#7",
+          "munsterberg-the-photoplay#43",
+          "freeburg-pictorial-beauty-on-the-screen#48",
+          "freeburg-pictorial-beauty-on-the-screen#7"
+        ],
+        "lexical": [
+          "munsterberg-the-photoplay#26",
+          "lindsay-art-of-the-moving-picture#16",
+          "lindsay-art-of-the-moving-picture#8",
+          "munsterberg-the-photoplay#44",
+          "notes-short-form-structure#2"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "notes-short-form-structure#2",
+          "dense_rank": 1,
+          "lexical_rank": 5,
+          "fused_rank": 1,
+          "rerank_score": -1.3659002780914307
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#44",
+          "dense_rank": 14,
+          "lexical_rank": 4,
+          "fused_rank": 5,
+          "rerank_score": -4.410152912139893
+        },
+        {
+          "chunk_id": "aristotle-poetics#7",
+          "dense_rank": 2,
+          "lexical_rank": 6,
+          "fused_rank": 2,
+          "rerank_score": -7.236549377441406
+        },
+        {
+          "chunk_id": "notes-short-form-structure#0",
+          "dense_rank": 8,
+          "lexical_rank": 47,
+          "fused_rank": 14,
+          "rerank_score": -7.265579700469971
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#26",
+          "dense_rank": null,
+          "lexical_rank": 1,
+          "fused_rank": 18,
+          "rerank_score": -8.348289489746094
+        }
+      ]
+    },
+    {
+      "id": "q16-close-up-attention",
+      "query": "According to M\u00fcnsterberg, which mental act does the close-up make visible?",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "munsterberg-the-photoplay",
+          "start": 18292,
+          "end": 18375
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "first_hit": 2
+      },
+      "dense": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "first_hit": 2
+      },
+      "lexical": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "first_hit": 2
+      },
+      "dense_candidate_first_hit": 2,
+      "lexical_candidate_first_hit": 2,
+      "top": {
+        "full": [
+          "munsterberg-the-photoplay#16",
+          "munsterberg-the-photoplay#25",
+          "munsterberg-the-photoplay#20",
+          "notes-shots-and-camera#1",
+          "munsterberg-the-photoplay#19"
+        ],
+        "fused": [
+          "munsterberg-the-photoplay#25",
+          "munsterberg-the-photoplay#16",
+          "munsterberg-the-photoplay#20",
+          "munsterberg-the-photoplay#26",
+          "munsterberg-the-photoplay#41"
+        ],
+        "dense": [
+          "munsterberg-the-photoplay#20",
+          "munsterberg-the-photoplay#16",
+          "munsterberg-the-photoplay#25",
+          "munsterberg-the-photoplay#17",
+          "notes-shots-and-camera#1"
+        ],
+        "lexical": [
+          "munsterberg-the-photoplay#25",
+          "munsterberg-the-photoplay#16",
+          "aristotle-poetics#10",
+          "freeburg-pictorial-beauty-on-the-screen#54",
+          "munsterberg-the-photoplay#26"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "munsterberg-the-photoplay#16",
+          "dense_rank": 2,
+          "lexical_rank": 2,
+          "fused_rank": 2,
+          "rerank_score": 1.4388556480407715
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#25",
+          "dense_rank": 3,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": -2.2307052612304688
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#20",
+          "dense_rank": 1,
+          "lexical_rank": 10,
+          "fused_rank": 3,
+          "rerank_score": -2.3966312408447266
+        },
+        {
+          "chunk_id": "notes-shots-and-camera#1",
+          "dense_rank": 5,
+          "lexical_rank": 21,
+          "fused_rank": 6,
+          "rerank_score": -3.1264636516571045
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#19",
+          "dense_rank": 13,
+          "lexical_rank": 39,
+          "fused_rank": 14,
+          "rerank_score": -3.8258652687072754
+        }
+      ]
+    },
+    {
+      "id": "q17-cut-back",
+      "query": "What is a cut-back and which mental function does it mirror?",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "munsterberg-the-photoplay",
+          "start": 25420,
+          "end": 25478
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 1,
+      "top": {
+        "full": [
+          "munsterberg-the-photoplay#25",
+          "munsterberg-the-photoplay#26",
+          "munsterberg-the-photoplay#44",
+          "esenwein-leeds-writing-the-photoplay#40",
+          "munsterberg-the-photoplay#2"
+        ],
+        "fused": [
+          "munsterberg-the-photoplay#25",
+          "munsterberg-the-photoplay#26",
+          "munsterberg-the-photoplay#44",
+          "munsterberg-the-photoplay#2",
+          "freeburg-pictorial-beauty-on-the-screen#8"
+        ],
+        "dense": [
+          "munsterberg-the-photoplay#25",
+          "munsterberg-the-photoplay#14",
+          "munsterberg-the-photoplay#41",
+          "munsterberg-the-photoplay#26",
+          "munsterberg-the-photoplay#2"
+        ],
+        "lexical": [
+          "munsterberg-the-photoplay#25",
+          "munsterberg-the-photoplay#26",
+          "esenwein-leeds-writing-the-photoplay#45",
+          "freeburg-pictorial-beauty-on-the-screen#26",
+          "munsterberg-the-photoplay#44"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "munsterberg-the-photoplay#25",
+          "dense_rank": 1,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": 3.140505075454712
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#26",
+          "dense_rank": 4,
+          "lexical_rank": 2,
+          "fused_rank": 2,
+          "rerank_score": -4.496694564819336
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#44",
+          "dense_rank": 14,
+          "lexical_rank": 5,
+          "fused_rank": 3,
+          "rerank_score": -6.307109832763672
+        },
+        {
+          "chunk_id": "esenwein-leeds-writing-the-photoplay#40",
+          "dense_rank": 26,
+          "lexical_rank": 10,
+          "fused_rank": 9,
+          "rerank_score": -8.424993515014648
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#2",
+          "dense_rank": 5,
+          "lexical_rank": 17,
+          "fused_rank": 4,
+          "rerank_score": -9.359292984008789
+        }
+      ]
+    },
+    {
+      "id": "q18-several-places",
+      "query": "How can a film show what is happening in several places at the same moment?",
+      "difficulty": "hard",
+      "spans": [
+        {
+          "source": "munsterberg-the-photoplay",
+          "start": 35475,
+          "end": 37538
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "rr": 0.0,
+        "first_hit": null
+      },
+      "lexical": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense_candidate_first_hit": 7,
+      "lexical_candidate_first_hit": 1,
+      "top": {
+        "full": [
+          "munsterberg-the-photoplay#37",
+          "freeburg-pictorial-beauty-on-the-screen#63",
+          "munsterberg-the-photoplay#39",
+          "freeburg-pictorial-beauty-on-the-screen#62",
+          "munsterberg-the-photoplay#28"
+        ],
+        "fused": [
+          "munsterberg-the-photoplay#37",
+          "munsterberg-the-photoplay#39",
+          "esenwein-leeds-writing-the-photoplay#1",
+          "munsterberg-the-photoplay#28",
+          "freeburg-pictorial-beauty-on-the-screen#62"
+        ],
+        "dense": [
+          "munsterberg-the-photoplay#28",
+          "freeburg-pictorial-beauty-on-the-screen#62",
+          "munsterberg-the-photoplay#30",
+          "munsterberg-the-photoplay#27",
+          "esenwein-leeds-writing-the-photoplay#5"
+        ],
+        "lexical": [
+          "munsterberg-the-photoplay#37",
+          "notes-shots-and-camera#0",
+          "lindsay-art-of-the-moving-picture#20",
+          "munsterberg-the-photoplay#39",
+          "esenwein-leeds-writing-the-photoplay#1"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "munsterberg-the-photoplay#37",
+          "dense_rank": 7,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": 5.43780517578125
+        },
+        {
+          "chunk_id": "freeburg-pictorial-beauty-on-the-screen#63",
+          "dense_rank": 36,
+          "lexical_rank": 7,
+          "fused_rank": 8,
+          "rerank_score": -1.3094866275787354
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#39",
+          "dense_rank": 19,
+          "lexical_rank": 4,
+          "fused_rank": 2,
+          "rerank_score": -3.796133518218994
+        },
+        {
+          "chunk_id": "freeburg-pictorial-beauty-on-the-screen#62",
+          "dense_rank": 2,
+          "lexical_rank": 34,
+          "fused_rank": 5,
+          "rerank_score": -5.66591215133667
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#28",
+          "dense_rank": 1,
+          "lexical_rank": 31,
+          "fused_rank": 4,
+          "rerank_score": -6.312322616577148
+        }
+      ]
+    },
+    {
+      "id": "q19-character-memory",
+      "query": "How does a film show a character's own memory of the past?",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "munsterberg-the-photoplay",
+          "start": 28419,
+          "end": 29723
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 1,
+      "top": {
+        "full": [
+          "munsterberg-the-photoplay#28",
+          "munsterberg-the-photoplay#23",
+          "munsterberg-the-photoplay#32",
+          "munsterberg-the-photoplay#37",
+          "munsterberg-the-photoplay#21"
+        ],
+        "fused": [
+          "munsterberg-the-photoplay#28",
+          "munsterberg-the-photoplay#32",
+          "munsterberg-the-photoplay#23",
+          "notes-short-form-structure#2",
+          "munsterberg-the-photoplay#21"
+        ],
+        "dense": [
+          "munsterberg-the-photoplay#28",
+          "munsterberg-the-photoplay#23",
+          "munsterberg-the-photoplay#32",
+          "munsterberg-the-photoplay#30",
+          "munsterberg-the-photoplay#25"
+        ],
+        "lexical": [
+          "munsterberg-the-photoplay#28",
+          "munsterberg-the-photoplay#36",
+          "notes-short-form-structure#3",
+          "munsterberg-the-photoplay#32",
+          "munsterberg-the-photoplay#37"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "munsterberg-the-photoplay#28",
+          "dense_rank": 1,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": 5.540827751159668
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#23",
+          "dense_rank": 2,
+          "lexical_rank": 7,
+          "fused_rank": 3,
+          "rerank_score": 1.726496696472168
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#32",
+          "dense_rank": 3,
+          "lexical_rank": 4,
+          "fused_rank": 2,
+          "rerank_score": 0.024389449506998062
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#37",
+          "dense_rank": 38,
+          "lexical_rank": 5,
+          "fused_rank": 11,
+          "rerank_score": -0.671012282371521
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#21",
+          "dense_rank": 9,
+          "lexical_rank": 13,
+          "fused_rank": 5,
+          "rerank_score": -3.896535873413086
+        }
+      ]
+    },
+    {
+      "id": "q20-cut-away",
+      "query": "Why is it better to cut away just before a violent climax instead of showing it?",
+      "difficulty": "hard",
+      "spans": [
+        {
+          "source": "munsterberg-the-photoplay",
+          "start": 42881,
+          "end": 42995
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "first_hit": 3
+      },
+      "lexical": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "first_hit": 3
+      },
+      "dense_candidate_first_hit": 3,
+      "lexical_candidate_first_hit": 3,
+      "top": {
+        "full": [
+          "munsterberg-the-photoplay#44",
+          "notes-genre-looks#3",
+          "munsterberg-the-photoplay#15",
+          "freeburg-pictorial-beauty-on-the-screen#6",
+          "lindsay-art-of-the-moving-picture#3"
+        ],
+        "fused": [
+          "munsterberg-the-photoplay#44",
+          "munsterberg-the-photoplay#25",
+          "freeburg-pictorial-beauty-on-the-screen#19",
+          "notes-genre-looks#6",
+          "lindsay-art-of-the-moving-picture#7"
+        ],
+        "dense": [
+          "freeburg-pictorial-beauty-on-the-screen#7",
+          "munsterberg-the-photoplay#25",
+          "munsterberg-the-photoplay#44",
+          "munsterberg-the-photoplay#19",
+          "notes-shots-and-camera#3"
+        ],
+        "lexical": [
+          "freeburg-pictorial-beauty-on-the-screen#19",
+          "freeburg-pictorial-beauty-on-the-screen#32",
+          "munsterberg-the-photoplay#44",
+          "lindsay-art-of-the-moving-picture#3",
+          "esenwein-leeds-writing-the-photoplay#45"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "munsterberg-the-photoplay#44",
+          "dense_rank": 3,
+          "lexical_rank": 3,
+          "fused_rank": 1,
+          "rerank_score": 0.0766119509935379
+        },
+        {
+          "chunk_id": "notes-genre-looks#3",
+          "dense_rank": 37,
+          "lexical_rank": 21,
+          "fused_rank": 15,
+          "rerank_score": -6.795207977294922
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#15",
+          "dense_rank": 9,
+          "lexical_rank": 14,
+          "fused_rank": 6,
+          "rerank_score": -7.5828094482421875
+        },
+        {
+          "chunk_id": "freeburg-pictorial-beauty-on-the-screen#6",
+          "dense_rank": 24,
+          "lexical_rank": 32,
+          "fused_rank": 14,
+          "rerank_score": -7.715053558349609
+        },
+        {
+          "chunk_id": "lindsay-art-of-the-moving-picture#3",
+          "dense_rank": null,
+          "lexical_rank": 4,
+          "fused_rank": 19,
+          "rerank_score": -8.119953155517578
+        }
+      ]
+    },
+    {
+      "id": "q21-most-important-part",
+      "query": "What is the most important part of a tragedy according to Aristotle?",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "aristotle-poetics",
+          "start": 2250,
+          "end": 3939
+        }
+      ],
+      "full": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "first_hit": 2
+      },
+      "fused": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "first_hit": 3
+      },
+      "dense": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "first_hit": 3
+      },
+      "lexical": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "rr": 0.25,
+        "first_hit": 4
+      },
+      "dense_candidate_first_hit": 3,
+      "lexical_candidate_first_hit": 4,
+      "top": {
+        "full": [
+          "aristotle-poetics#7",
+          "aristotle-poetics#3",
+          "aristotle-poetics#19",
+          "aristotle-poetics#4",
+          "aristotle-poetics#20"
+        ],
+        "fused": [
+          "aristotle-poetics#7",
+          "aristotle-poetics#19",
+          "aristotle-poetics#3",
+          "aristotle-poetics#23",
+          "aristotle-poetics#0"
+        ],
+        "dense": [
+          "aristotle-poetics#7",
+          "aristotle-poetics#19",
+          "aristotle-poetics#3",
+          "aristotle-poetics#22",
+          "aristotle-poetics#23"
+        ],
+        "lexical": [
+          "aristotle-poetics#7",
+          "aristotle-poetics#20",
+          "aristotle-poetics#19",
+          "aristotle-poetics#3",
+          "aristotle-poetics#8"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "aristotle-poetics#7",
+          "dense_rank": 1,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": 2.909080982208252
+        },
+        {
+          "chunk_id": "aristotle-poetics#3",
+          "dense_rank": 3,
+          "lexical_rank": 4,
+          "fused_rank": 3,
+          "rerank_score": 1.080565333366394
+        },
+        {
+          "chunk_id": "aristotle-poetics#19",
+          "dense_rank": 2,
+          "lexical_rank": 3,
+          "fused_rank": 2,
+          "rerank_score": 0.021216243505477905
+        },
+        {
+          "chunk_id": "aristotle-poetics#4",
+          "dense_rank": 9,
+          "lexical_rank": 14,
+          "fused_rank": 8,
+          "rerank_score": -0.36995643377304077
+        },
+        {
+          "chunk_id": "aristotle-poetics#20",
+          "dense_rank": 14,
+          "lexical_rank": 2,
+          "fused_rank": 6,
+          "rerank_score": -2.0036561489105225
+        }
+      ]
+    },
+    {
+      "id": "q22-reversal",
+      "query": "What is a reversal of the situation?",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "aristotle-poetics",
+          "start": 13540,
+          "end": 14045
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 1,
+      "top": {
+        "full": [
+          "aristotle-poetics#16",
+          "aristotle-poetics#18",
+          "aristotle-poetics#15",
+          "notes-short-form-structure#1",
+          "aristotle-poetics#3"
+        ],
+        "fused": [
+          "aristotle-poetics#16",
+          "aristotle-poetics#15",
+          "aristotle-poetics#18",
+          "notes-short-form-structure#1",
+          "aristotle-poetics#17"
+        ],
+        "dense": [
+          "aristotle-poetics#16",
+          "notes-short-form-structure#1",
+          "aristotle-poetics#15",
+          "aristotle-poetics#18",
+          "esenwein-leeds-writing-the-photoplay#38"
+        ],
+        "lexical": [
+          "aristotle-poetics#16",
+          "aristotle-poetics#15",
+          "aristotle-poetics#18",
+          "aristotle-poetics#3",
+          "aristotle-poetics#17"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "aristotle-poetics#16",
+          "dense_rank": 1,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": 8.071684837341309
+        },
+        {
+          "chunk_id": "aristotle-poetics#18",
+          "dense_rank": 4,
+          "lexical_rank": 3,
+          "fused_rank": 3,
+          "rerank_score": 3.6483476161956787
+        },
+        {
+          "chunk_id": "aristotle-poetics#15",
+          "dense_rank": 3,
+          "lexical_rank": 2,
+          "fused_rank": 2,
+          "rerank_score": 1.8429393768310547
+        },
+        {
+          "chunk_id": "notes-short-form-structure#1",
+          "dense_rank": 2,
+          "lexical_rank": 7,
+          "fused_rank": 4,
+          "rerank_score": -0.48218482732772827
+        },
+        {
+          "chunk_id": "aristotle-poetics#3",
+          "dense_rank": null,
+          "lexical_rank": 4,
+          "fused_rank": 11,
+          "rerank_score": -2.881662368774414
+        }
+      ]
+    },
+    {
+      "id": "q23-tragic-hero",
+      "query": "What kind of hero makes an audience feel pity and fear when things go wrong for them?",
+      "difficulty": "hard",
+      "spans": [
+        {
+          "source": "aristotle-poetics",
+          "start": 17910,
+          "end": 17998
+        }
+      ],
+      "full": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "first_hit": 2
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "rr": 0.25,
+        "first_hit": 4
+      },
+      "lexical": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense_candidate_first_hit": 4,
+      "lexical_candidate_first_hit": 1,
+      "top": {
+        "full": [
+          "aristotle-poetics#25",
+          "aristotle-poetics#22",
+          "aristotle-poetics#14",
+          "lindsay-art-of-the-moving-picture#5",
+          "aristotle-poetics#17"
+        ],
+        "fused": [
+          "aristotle-poetics#22",
+          "aristotle-poetics#25",
+          "aristotle-poetics#17",
+          "aristotle-poetics#14",
+          "lindsay-art-of-the-moving-picture#7"
+        ],
+        "dense": [
+          "aristotle-poetics#27",
+          "aristotle-poetics#25",
+          "aristotle-poetics#14",
+          "aristotle-poetics#22",
+          "aristotle-poetics#17"
+        ],
+        "lexical": [
+          "aristotle-poetics#22",
+          "aristotle-poetics#17",
+          "aristotle-poetics#25",
+          "aristotle-poetics#0",
+          "esenwein-leeds-writing-the-photoplay#23"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "aristotle-poetics#25",
+          "dense_rank": 2,
+          "lexical_rank": 3,
+          "fused_rank": 2,
+          "rerank_score": -1.0181723833084106
+        },
+        {
+          "chunk_id": "aristotle-poetics#22",
+          "dense_rank": 4,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": -1.7362226247787476
+        },
+        {
+          "chunk_id": "aristotle-poetics#14",
+          "dense_rank": 3,
+          "lexical_rank": 7,
+          "fused_rank": 4,
+          "rerank_score": -3.3253989219665527
+        },
+        {
+          "chunk_id": "lindsay-art-of-the-moving-picture#5",
+          "dense_rank": 8,
+          "lexical_rank": 39,
+          "fused_rank": 13,
+          "rerank_score": -4.809201240539551
+        },
+        {
+          "chunk_id": "aristotle-poetics#17",
+          "dense_rank": 5,
+          "lexical_rank": 2,
+          "fused_rank": 3,
+          "rerank_score": -5.029877662658691
+        }
+      ]
+    },
+    {
+      "id": "q24-episodic-plots",
+      "query": "Why do episodic plots, where scenes just follow one another, fail?",
+      "difficulty": "hard",
+      "spans": [
+        {
+          "source": "aristotle-poetics",
+          "start": 11809,
+          "end": 11924
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "first_hit": 3
+      },
+      "lexical": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense_candidate_first_hit": 3,
+      "lexical_candidate_first_hit": 1,
+      "top": {
+        "full": [
+          "aristotle-poetics#13",
+          "aristotle-poetics#3",
+          "esenwein-leeds-writing-the-photoplay#37",
+          "munsterberg-the-photoplay#40",
+          "aristotle-poetics#14"
+        ],
+        "fused": [
+          "aristotle-poetics#13",
+          "esenwein-leeds-writing-the-photoplay#37",
+          "aristotle-poetics#15",
+          "freeburg-pictorial-beauty-on-the-screen#62",
+          "esenwein-leeds-writing-the-photoplay#6"
+        ],
+        "dense": [
+          "freeburg-pictorial-beauty-on-the-screen#62",
+          "freeburg-pictorial-beauty-on-the-screen#28",
+          "aristotle-poetics#13",
+          "freeburg-pictorial-beauty-on-the-screen#30",
+          "esenwein-leeds-writing-the-photoplay#37"
+        ],
+        "lexical": [
+          "aristotle-poetics#13",
+          "munsterberg-the-photoplay#40",
+          "esenwein-leeds-writing-the-photoplay#20",
+          "esenwein-leeds-writing-the-photoplay#16",
+          "aristotle-poetics#3"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "aristotle-poetics#13",
+          "dense_rank": 3,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": 0.8189752101898193
+        },
+        {
+          "chunk_id": "aristotle-poetics#3",
+          "dense_rank": 36,
+          "lexical_rank": 5,
+          "fused_rank": 7,
+          "rerank_score": -4.631196975708008
+        },
+        {
+          "chunk_id": "esenwein-leeds-writing-the-photoplay#37",
+          "dense_rank": 5,
+          "lexical_rank": 10,
+          "fused_rank": 2,
+          "rerank_score": -4.808913707733154
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#40",
+          "dense_rank": 42,
+          "lexical_rank": 2,
+          "fused_rank": 6,
+          "rerank_score": -4.817160129547119
+        },
+        {
+          "chunk_id": "aristotle-poetics#14",
+          "dense_rank": 23,
+          "lexical_rank": 40,
+          "fused_rank": 10,
+          "rerank_score": -5.552145957946777
+        }
+      ]
+    },
+    {
+      "id": "q25-beginning-middle-end",
+      "query": "What do Aristotle and the notes on short videos say about a story having a beginning, a middle and an end?",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "aristotle-poetics",
+          "start": 5902,
+          "end": 5962
+        },
+        {
+          "source": "notes-short-form-structure",
+          "start": 64,
+          "end": 144
+        }
+      ],
+      "full": {
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 0.5,
+        "recall@3": 0.5,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 0.5,
+        "recall@3": 0.5,
+        "recall@5": 0.5,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 1,
+      "top": {
+        "full": [
+          "notes-short-form-structure#0",
+          "aristotle-poetics#7",
+          "notes-shots-and-camera#0",
+          "esenwein-leeds-writing-the-photoplay#7",
+          "aristotle-poetics#3"
+        ],
+        "fused": [
+          "aristotle-poetics#7",
+          "freeburg-pictorial-beauty-on-the-screen#25",
+          "esenwein-leeds-writing-the-photoplay#8",
+          "notes-short-form-structure#0",
+          "esenwein-leeds-writing-the-photoplay#13"
+        ],
+        "dense": [
+          "aristotle-poetics#7",
+          "freeburg-pictorial-beauty-on-the-screen#25",
+          "esenwein-leeds-writing-the-photoplay#48",
+          "aristotle-poetics#20",
+          "aristotle-poetics#30"
+        ],
+        "lexical": [
+          "notes-short-form-structure#0",
+          "aristotle-poetics#7",
+          "notes-shots-and-camera#0",
+          "notes-short-form-structure#2",
+          "esenwein-leeds-writing-the-photoplay#38"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "notes-short-form-structure#0",
+          "dense_rank": 31,
+          "lexical_rank": 1,
+          "fused_rank": 4,
+          "rerank_score": 3.002021312713623
+        },
+        {
+          "chunk_id": "aristotle-poetics#7",
+          "dense_rank": 1,
+          "lexical_rank": 2,
+          "fused_rank": 1,
+          "rerank_score": -0.008979443460702896
+        },
+        {
+          "chunk_id": "notes-shots-and-camera#0",
+          "dense_rank": null,
+          "lexical_rank": 3,
+          "fused_rank": 20,
+          "rerank_score": -6.676863670349121
+        },
+        {
+          "chunk_id": "esenwein-leeds-writing-the-photoplay#7",
+          "dense_rank": 19,
+          "lexical_rank": 14,
+          "fused_rank": 8,
+          "rerank_score": -8.449874877929688
+        },
+        {
+          "chunk_id": "aristotle-poetics#3",
+          "dense_rank": 7,
+          "lexical_rank": 44,
+          "fused_rank": 11,
+          "rerank_score": -8.689327239990234
+        }
+      ]
+    },
+    {
+      "id": "q26-intimate-film",
+      "query": "Which kind of film suits small cosy interiors and gentle everyday moods?",
+      "difficulty": "hard",
+      "spans": [
+        {
+          "source": "lindsay-art-of-the-moving-picture",
+          "start": 13345,
+          "end": 13458
+        },
+        {
+          "source": "lindsay-art-of-the-moving-picture",
+          "start": 15790,
+          "end": 15880
+        }
+      ],
+      "full": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.5,
+        "rr": 0.25,
+        "first_hit": 4
+      },
+      "fused": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "first_hit": 2
+      },
+      "dense": {
+        "recall@1": 0.0,
+        "recall@3": 0.5,
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "first_hit": 2
+      },
+      "lexical": {
+        "recall@1": 0.0,
+        "recall@3": 0.5,
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "first_hit": 2
+      },
+      "dense_candidate_first_hit": 2,
+      "lexical_candidate_first_hit": 2,
+      "top": {
+        "full": [
+          "lindsay-art-of-the-moving-picture#25",
+          "lindsay-art-of-the-moving-picture#29",
+          "notes-genre-looks#1",
+          "lindsay-art-of-the-moving-picture#18",
+          "lindsay-art-of-the-moving-picture#17"
+        ],
+        "fused": [
+          "lindsay-art-of-the-moving-picture#23",
+          "lindsay-art-of-the-moving-picture#18",
+          "lindsay-art-of-the-moving-picture#15",
+          "lindsay-art-of-the-moving-picture#17",
+          "lindsay-art-of-the-moving-picture#25"
+        ],
+        "dense": [
+          "notes-genre-looks#4",
+          "lindsay-art-of-the-moving-picture#18",
+          "lindsay-art-of-the-moving-picture#23",
+          "freeburg-pictorial-beauty-on-the-screen#41",
+          "lindsay-art-of-the-moving-picture#15"
+        ],
+        "lexical": [
+          "lindsay-art-of-the-moving-picture#23",
+          "lindsay-art-of-the-moving-picture#18",
+          "lindsay-art-of-the-moving-picture#29",
+          "lindsay-art-of-the-moving-picture#15",
+          "lindsay-art-of-the-moving-picture#17"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "lindsay-art-of-the-moving-picture#25",
+          "dense_rank": 10,
+          "lexical_rank": 6,
+          "fused_rank": 5,
+          "rerank_score": -6.199297904968262
+        },
+        {
+          "chunk_id": "lindsay-art-of-the-moving-picture#29",
+          "dense_rank": 14,
+          "lexical_rank": 3,
+          "fused_rank": 6,
+          "rerank_score": -6.613286972045898
+        },
+        {
+          "chunk_id": "notes-genre-looks#1",
+          "dense_rank": 15,
+          "lexical_rank": 9,
+          "fused_rank": 8,
+          "rerank_score": -6.961541652679443
+        },
+        {
+          "chunk_id": "lindsay-art-of-the-moving-picture#18",
+          "dense_rank": 2,
+          "lexical_rank": 2,
+          "fused_rank": 2,
+          "rerank_score": -7.1815505027771
+        },
+        {
+          "chunk_id": "lindsay-art-of-the-moving-picture#17",
+          "dense_rank": 7,
+          "lexical_rank": 5,
+          "fused_rank": 4,
+          "rerank_score": -7.447849273681641
+        }
+      ]
+    },
+    {
+      "id": "q27-note-book",
+      "query": "How should a writer capture ideas for plots?",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "esenwein-leeds-writing-the-photoplay",
+          "start": 5347,
+          "end": 7906
+        }
+      ],
+      "full": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "first_hit": 2
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "first_hit": 3
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 3,
+      "top": {
+        "full": [
+          "esenwein-leeds-writing-the-photoplay#0",
+          "esenwein-leeds-writing-the-photoplay#7",
+          "esenwein-leeds-writing-the-photoplay#10",
+          "esenwein-leeds-writing-the-photoplay#18",
+          "esenwein-leeds-writing-the-photoplay#16"
+        ],
+        "fused": [
+          "esenwein-leeds-writing-the-photoplay#6",
+          "esenwein-leeds-writing-the-photoplay#7",
+          "esenwein-leeds-writing-the-photoplay#10",
+          "esenwein-leeds-writing-the-photoplay#12",
+          "esenwein-leeds-writing-the-photoplay#11"
+        ],
+        "dense": [
+          "esenwein-leeds-writing-the-photoplay#6",
+          "esenwein-leeds-writing-the-photoplay#16",
+          "esenwein-leeds-writing-the-photoplay#0",
+          "esenwein-leeds-writing-the-photoplay#10",
+          "esenwein-leeds-writing-the-photoplay#12"
+        ],
+        "lexical": [
+          "esenwein-leeds-writing-the-photoplay#21",
+          "esenwein-leeds-writing-the-photoplay#46",
+          "esenwein-leeds-writing-the-photoplay#7",
+          "esenwein-leeds-writing-the-photoplay#8",
+          "esenwein-leeds-writing-the-photoplay#11"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "esenwein-leeds-writing-the-photoplay#0",
+          "dense_rank": 3,
+          "lexical_rank": 16,
+          "fused_rank": 9,
+          "rerank_score": 4.838470935821533
+        },
+        {
+          "chunk_id": "esenwein-leeds-writing-the-photoplay#7",
+          "dense_rank": 6,
+          "lexical_rank": 3,
+          "fused_rank": 2,
+          "rerank_score": 3.7537665367126465
+        },
+        {
+          "chunk_id": "esenwein-leeds-writing-the-photoplay#10",
+          "dense_rank": 4,
+          "lexical_rank": 10,
+          "fused_rank": 3,
+          "rerank_score": 2.5212244987487793
+        },
+        {
+          "chunk_id": "esenwein-leeds-writing-the-photoplay#18",
+          "dense_rank": 7,
+          "lexical_rank": 8,
+          "fused_rank": 7,
+          "rerank_score": 2.2126240730285645
+        },
+        {
+          "chunk_id": "esenwein-leeds-writing-the-photoplay#16",
+          "dense_rank": 2,
+          "lexical_rank": 14,
+          "fused_rank": 6,
+          "rerank_score": 1.6414753198623657
+        }
+      ]
+    },
+    {
+      "id": "q28-newspaper-plot",
+      "query": "Can I base a script on a story from the newspaper?",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "esenwein-leeds-writing-the-photoplay",
+          "start": 8555,
+          "end": 9575
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "first_hit": 2
+      },
+      "dense": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "first_hit": 3
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 3,
+      "top": {
+        "full": [
+          "esenwein-leeds-writing-the-photoplay#11",
+          "esenwein-leeds-writing-the-photoplay#12",
+          "esenwein-leeds-writing-the-photoplay#10",
+          "esenwein-leeds-writing-the-photoplay#48",
+          "esenwein-leeds-writing-the-photoplay#16"
+        ],
+        "fused": [
+          "esenwein-leeds-writing-the-photoplay#12",
+          "esenwein-leeds-writing-the-photoplay#11",
+          "esenwein-leeds-writing-the-photoplay#4",
+          "esenwein-leeds-writing-the-photoplay#16",
+          "esenwein-leeds-writing-the-photoplay#10"
+        ],
+        "dense": [
+          "esenwein-leeds-writing-the-photoplay#11",
+          "esenwein-leeds-writing-the-photoplay#12",
+          "esenwein-leeds-writing-the-photoplay#16",
+          "notes-short-form-structure#3",
+          "esenwein-leeds-writing-the-photoplay#4"
+        ],
+        "lexical": [
+          "esenwein-leeds-writing-the-photoplay#12",
+          "esenwein-leeds-writing-the-photoplay#4",
+          "esenwein-leeds-writing-the-photoplay#10",
+          "esenwein-leeds-writing-the-photoplay#11",
+          "esenwein-leeds-writing-the-photoplay#16"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "esenwein-leeds-writing-the-photoplay#11",
+          "dense_rank": 1,
+          "lexical_rank": 4,
+          "fused_rank": 2,
+          "rerank_score": -1.3981659412384033
+        },
+        {
+          "chunk_id": "esenwein-leeds-writing-the-photoplay#12",
+          "dense_rank": 2,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": -2.754591941833496
+        },
+        {
+          "chunk_id": "esenwein-leeds-writing-the-photoplay#10",
+          "dense_rank": 6,
+          "lexical_rank": 3,
+          "fused_rank": 5,
+          "rerank_score": -3.78666353225708
+        },
+        {
+          "chunk_id": "esenwein-leeds-writing-the-photoplay#48",
+          "dense_rank": 17,
+          "lexical_rank": 8,
+          "fused_rank": 8,
+          "rerank_score": -6.533967018127441
+        },
+        {
+          "chunk_id": "esenwein-leeds-writing-the-photoplay#16",
+          "dense_rank": 3,
+          "lexical_rank": 5,
+          "fused_rank": 4,
+          "rerank_score": -6.8222737312316895
+        }
+      ]
+    },
+    {
+      "id": "q29-new-twist",
+      "query": "How can I make an old, familiar story feel original?",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "esenwein-leeds-writing-the-photoplay",
+          "start": 17201,
+          "end": 17251
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "first_hit": 2
+      },
+      "dense": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "first_hit": 3
+      },
+      "lexical": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "first_hit": 3
+      },
+      "dense_candidate_first_hit": 3,
+      "lexical_candidate_first_hit": 3,
+      "top": {
+        "full": [
+          "esenwein-leeds-writing-the-photoplay#21",
+          "esenwein-leeds-writing-the-photoplay#26",
+          "esenwein-leeds-writing-the-photoplay#11",
+          "esenwein-leeds-writing-the-photoplay#38",
+          "esenwein-leeds-writing-the-photoplay#16"
+        ],
+        "fused": [
+          "esenwein-leeds-writing-the-photoplay#26",
+          "esenwein-leeds-writing-the-photoplay#21",
+          "esenwein-leeds-writing-the-photoplay#48",
+          "esenwein-leeds-writing-the-photoplay#18",
+          "esenwein-leeds-writing-the-photoplay#38"
+        ],
+        "dense": [
+          "esenwein-leeds-writing-the-photoplay#16",
+          "esenwein-leeds-writing-the-photoplay#48",
+          "esenwein-leeds-writing-the-photoplay#21",
+          "esenwein-leeds-writing-the-photoplay#26",
+          "esenwein-leeds-writing-the-photoplay#11"
+        ],
+        "lexical": [
+          "esenwein-leeds-writing-the-photoplay#26",
+          "esenwein-leeds-writing-the-photoplay#18",
+          "esenwein-leeds-writing-the-photoplay#21",
+          "esenwein-leeds-writing-the-photoplay#38",
+          "esenwein-leeds-writing-the-photoplay#36"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "esenwein-leeds-writing-the-photoplay#21",
+          "dense_rank": 3,
+          "lexical_rank": 3,
+          "fused_rank": 2,
+          "rerank_score": 0.2689366936683655
+        },
+        {
+          "chunk_id": "esenwein-leeds-writing-the-photoplay#26",
+          "dense_rank": 4,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": -0.27138662338256836
+        },
+        {
+          "chunk_id": "esenwein-leeds-writing-the-photoplay#11",
+          "dense_rank": 5,
+          "lexical_rank": 16,
+          "fused_rank": 7,
+          "rerank_score": -1.423696517944336
+        },
+        {
+          "chunk_id": "esenwein-leeds-writing-the-photoplay#38",
+          "dense_rank": 13,
+          "lexical_rank": 4,
+          "fused_rank": 5,
+          "rerank_score": -2.634787082672119
+        },
+        {
+          "chunk_id": "esenwein-leeds-writing-the-photoplay#16",
+          "dense_rank": 1,
+          "lexical_rank": 29,
+          "fused_rank": 10,
+          "rerank_score": -3.2753381729125977
+        }
+      ]
+    },
+    {
+      "id": "q30-spent-thrills",
+      "query": "Why can earlier spectacular moments ruin the big climax of a film?",
+      "difficulty": "hard",
+      "spans": [
+        {
+          "source": "freeburg-pictorial-beauty-on-the-screen",
+          "start": 10535,
+          "end": 14273
+        }
+      ],
+      "full": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "rr": 0.0,
+        "first_hit": null
+      },
+      "fused": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "rr": 0.25,
+        "first_hit": 4
+      },
+      "dense": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "first_hit": 3
+      },
+      "lexical": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "rr": 0.0,
+        "first_hit": null
+      },
+      "dense_candidate_first_hit": 3,
+      "lexical_candidate_first_hit": 23,
+      "top": {
+        "full": [
+          "munsterberg-the-photoplay#44",
+          "lindsay-art-of-the-moving-picture#3",
+          "aristotle-poetics#25",
+          "munsterberg-the-photoplay#39",
+          "munsterberg-the-photoplay#10"
+        ],
+        "fused": [
+          "munsterberg-the-photoplay#44",
+          "lindsay-art-of-the-moving-picture#7",
+          "freeburg-pictorial-beauty-on-the-screen#62",
+          "freeburg-pictorial-beauty-on-the-screen#19",
+          "aristotle-poetics#25"
+        ],
+        "dense": [
+          "freeburg-pictorial-beauty-on-the-screen#6",
+          "freeburg-pictorial-beauty-on-the-screen#33",
+          "freeburg-pictorial-beauty-on-the-screen#19",
+          "freeburg-pictorial-beauty-on-the-screen#10",
+          "munsterberg-the-photoplay#23"
+        ],
+        "lexical": [
+          "freeburg-pictorial-beauty-on-the-screen#43",
+          "lindsay-art-of-the-moving-picture#7",
+          "munsterberg-the-photoplay#39",
+          "aristotle-poetics#25",
+          "lindsay-art-of-the-moving-picture#3"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "munsterberg-the-photoplay#44",
+          "dense_rank": 6,
+          "lexical_rank": 10,
+          "fused_rank": 1,
+          "rerank_score": -3.728179931640625
+        },
+        {
+          "chunk_id": "lindsay-art-of-the-moving-picture#3",
+          "dense_rank": null,
+          "lexical_rank": 5,
+          "fused_rank": 19,
+          "rerank_score": -5.72519588470459
+        },
+        {
+          "chunk_id": "aristotle-poetics#25",
+          "dense_rank": 33,
+          "lexical_rank": 4,
+          "fused_rank": 5,
+          "rerank_score": -5.874843597412109
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#39",
+          "dense_rank": null,
+          "lexical_rank": 3,
+          "fused_rank": 16,
+          "rerank_score": -6.989919662475586
+        },
+        {
+          "chunk_id": "munsterberg-the-photoplay#10",
+          "dense_rank": 50,
+          "lexical_rank": 14,
+          "fused_rank": 7,
+          "rerank_score": -7.997149467468262
+        }
+      ]
+    },
+    {
+      "id": "q31-types-of-motion",
+      "query": "What are the four types of pictorial motion?",
+      "difficulty": "easy",
+      "spans": [
+        {
+          "source": "freeburg-pictorial-beauty-on-the-screen",
+          "start": 39731,
+          "end": 39874
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "lexical": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense_candidate_first_hit": 1,
+      "lexical_candidate_first_hit": 1,
+      "top": {
+        "full": [
+          "freeburg-pictorial-beauty-on-the-screen#56",
+          "freeburg-pictorial-beauty-on-the-screen#51",
+          "freeburg-pictorial-beauty-on-the-screen#61",
+          "freeburg-pictorial-beauty-on-the-screen#45",
+          "freeburg-pictorial-beauty-on-the-screen#36"
+        ],
+        "fused": [
+          "freeburg-pictorial-beauty-on-the-screen#56",
+          "freeburg-pictorial-beauty-on-the-screen#51",
+          "freeburg-pictorial-beauty-on-the-screen#45",
+          "freeburg-pictorial-beauty-on-the-screen#61",
+          "freeburg-pictorial-beauty-on-the-screen#64"
+        ],
+        "dense": [
+          "freeburg-pictorial-beauty-on-the-screen#56",
+          "freeburg-pictorial-beauty-on-the-screen#45",
+          "freeburg-pictorial-beauty-on-the-screen#36",
+          "freeburg-pictorial-beauty-on-the-screen#51",
+          "freeburg-pictorial-beauty-on-the-screen#61"
+        ],
+        "lexical": [
+          "freeburg-pictorial-beauty-on-the-screen#56",
+          "freeburg-pictorial-beauty-on-the-screen#51",
+          "lindsay-art-of-the-moving-picture#22",
+          "freeburg-pictorial-beauty-on-the-screen#61",
+          "freeburg-pictorial-beauty-on-the-screen#64"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "freeburg-pictorial-beauty-on-the-screen#56",
+          "dense_rank": 1,
+          "lexical_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": 9.652655601501465
+        },
+        {
+          "chunk_id": "freeburg-pictorial-beauty-on-the-screen#51",
+          "dense_rank": 4,
+          "lexical_rank": 2,
+          "fused_rank": 2,
+          "rerank_score": 4.713094711303711
+        },
+        {
+          "chunk_id": "freeburg-pictorial-beauty-on-the-screen#61",
+          "dense_rank": 5,
+          "lexical_rank": 4,
+          "fused_rank": 4,
+          "rerank_score": 3.5617311000823975
+        },
+        {
+          "chunk_id": "freeburg-pictorial-beauty-on-the-screen#45",
+          "dense_rank": 2,
+          "lexical_rank": 7,
+          "fused_rank": 3,
+          "rerank_score": 1.2886908054351807
+        },
+        {
+          "chunk_id": "freeburg-pictorial-beauty-on-the-screen#36",
+          "dense_rank": 3,
+          "lexical_rank": 16,
+          "fused_rank": 7,
+          "rerank_score": 1.1393938064575195
+        }
+      ]
+    },
+    {
+      "id": "q32-screenwriter-composes",
+      "query": "Is the screenwriter partly responsible for how the shots will look?",
+      "difficulty": "hard",
+      "spans": [
+        {
+          "source": "freeburg-pictorial-beauty-on-the-screen",
+          "start": 20190,
+          "end": 23297
+        }
+      ],
+      "full": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "fused": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "first_hit": 1
+      },
+      "dense": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "rr": 0.0,
+        "first_hit": null
+      },
+      "lexical": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "rr": 0.0,
+        "first_hit": null
+      },
+      "dense_candidate_first_hit": 6,
+      "lexical_candidate_first_hit": 8,
+      "top": {
+        "full": [
+          "freeburg-pictorial-beauty-on-the-screen#31",
+          "freeburg-pictorial-beauty-on-the-screen#33",
+          "notes-shots-and-camera#2",
+          "notes-genre-looks#2",
+          "notes-short-form-structure#3"
+        ],
+        "fused": [
+          "freeburg-pictorial-beauty-on-the-screen#31",
+          "notes-shots-and-camera#2",
+          "freeburg-pictorial-beauty-on-the-screen#20",
+          "freeburg-pictorial-beauty-on-the-screen#62",
+          "notes-short-form-structure#4"
+        ],
+        "dense": [
+          "freeburg-pictorial-beauty-on-the-screen#34",
+          "esenwein-leeds-writing-the-photoplay#3",
+          "freeburg-pictorial-beauty-on-the-screen#33",
+          "esenwein-leeds-writing-the-photoplay#17",
+          "freeburg-pictorial-beauty-on-the-screen#48"
+        ],
+        "lexical": [
+          "notes-shots-and-camera#2",
+          "notes-short-form-structure#4",
+          "notes-genre-looks#0",
+          "munsterberg-the-photoplay#15",
+          "freeburg-pictorial-beauty-on-the-screen#20"
+        ]
+      },
+      "full_stage_ranks": [
+        {
+          "chunk_id": "freeburg-pictorial-beauty-on-the-screen#31",
+          "dense_rank": 6,
+          "lexical_rank": 8,
+          "fused_rank": 1,
+          "rerank_score": -4.563400745391846
+        },
+        {
+          "chunk_id": "freeburg-pictorial-beauty-on-the-screen#33",
+          "dense_rank": 3,
+          "lexical_rank": 50,
+          "fused_rank": 8,
+          "rerank_score": -4.745988845825195
+        },
+        {
+          "chunk_id": "notes-shots-and-camera#2",
+          "dense_rank": 31,
+          "lexical_rank": 1,
+          "fused_rank": 2,
+          "rerank_score": -5.089094638824463
+        },
+        {
+          "chunk_id": "notes-genre-looks#2",
+          "dense_rank": null,
+          "lexical_rank": 6,
+          "fused_rank": 20,
+          "rerank_score": -5.4979939460754395
+        },
+        {
+          "chunk_id": "notes-short-form-structure#3",
+          "dense_rank": 38,
+          "lexical_rank": 35,
+          "fused_rank": 13,
+          "rerank_score": -6.429083824157715
+        }
+      ]
+    }
+  ],
+  "notes": []
+}

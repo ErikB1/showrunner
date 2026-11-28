@@ -1,0 +1,3 @@
+- This repo runs on its own Claude Code config, `.claude-sr/` (gitignored: login, memory, sessions, settings): a `claude()` function in `~/.bashrc` selects it inside the repo (`claude-sr` anywhere; `command claude` = the normal account). When the SessionStart hook `scripts/check-claude-config.sh` warns that a session runs on another config: stop and tell me.
+- The build plan is `docs/PLAN.md`. Follow its "How the build runs" section: Opus agents at high effort implement each milestone, independent Opus agents at high effort review, looping until a review has no findings and the milestone's exit check passes.
+- No code is copied from my earlier agent-kit project that inspired this one; patterns are reimplemented from scratch.

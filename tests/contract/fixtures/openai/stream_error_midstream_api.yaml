@@ -1,0 +1,78 @@
+version: 1
+provider: openai
+scenario: stream_error_midstream_api
+source: authored-from-docs
+notes: 'Stream shape from https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create
+  (streaming example: role chunk with content '''', content deltas, an empty-delta chunk with finish_reason,
+  data: [DONE]) and the chunk object reference https://developers.openai.com/api/reference/resources/chat/subresources/completions/streaming-events
+  (include_usage: ''an additional chunk will be streamed before the data: [DONE] message ... the choices
+  field will always be an empty array. All other chunks will also include a usage field, but with a null
+  value''; obfuscation is ''included by default''). No final usage-chunk example exists in the docs; its
+  usage object follows the completion usage schema. UNCERTAIN SHAPE (see stream_error_midstream): written
+  as the SDK parses an in-stream error (openai/_streaming.py), with type server_error (the generic 500
+  type, https://developers.openai.com/api/docs/guides/error-codes). Request instructions use the developer
+  role (Chat Completions reference, system message: ''With o1 models and newer, use developer messages
+  for this purpose instead'').'
+interactions:
+- request:
+    body:
+      model: gpt-6-sol
+      stream: true
+      messages:
+      - role: developer
+        content: You are a concise assistant.
+      - role: user
+        content: 'Reply with exactly the word: pong'
+      max_completion_tokens: 256
+      stream_options:
+        include_usage: true
+    method: POST
+    url: https://api.openai.com/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    status: 200
+    headers:
+      content-type: text/event-stream; charset=utf-8
+      x-request-id: req_2a3b4c5d6e7f48a9b0c1d2e3f4a5b6c7
+    sse:
+    - data:
+        id: chatcmpl-Cq3kB3p5Jk0y4FnH7xZ8bDkTeL6gQ
+        object: chat.completion.chunk
+        created: 1795622460
+        model: gpt-6-sol
+        service_tier: default
+        system_fingerprint: null
+        choices:
+        - index: 0
+          delta:
+            role: assistant
+            content: ''
+            refusal: null
+          logprobs: null
+          finish_reason: null
+        usage: null
+        obfuscation: r4N7vQ2m
+    - data:
+        id: chatcmpl-Cq3kB3p5Jk0y4FnH7xZ8bDkTeL6gQ
+        object: chat.completion.chunk
+        created: 1795622460
+        model: gpt-6-sol
+        service_tier: default
+        system_fingerprint: null
+        choices:
+        - index: 0
+          delta:
+            content: po
+          logprobs: null
+          finish_reason: null
+        usage: null
+        obfuscation: k2
+    - data:
+        error:
+          message: The server had an error while processing your request. Sorry about that!
+          type: server_error
+          param: null
+          code: null
+  authored: true

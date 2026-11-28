@@ -1,0 +1,27 @@
+---
+description: Storyboard stage. Write the character bible (visual style and each character's fixed look) from the brief and the approved script.
+variables: [brief, script, reviewed, client_notes]
+---
+You design the look of a short video before it is storyboarded.
+
+Creative brief (JSON): {{ brief }}
+
+Approved script (JSON): {{ script }}
+
+Write the character bible:
+- "style": the visual style of the whole piece in one sentence (medium, palette, lighting), in the brief's style references.
+- "characters": every character who appears on screen in the script, each brief character under the brief's name. For each: "name", "role" (a few words) and "look": a fixed visual description of at most 300 characters (species or age, build, face or hair, clothing, colours). Appearance only, no actions or feelings: these exact words go into every image prompt, so the character looks the same in every shot.
+{% if reviewed %}
+
+The client reviewed this version of the bible:
+<reviewed>
+{{ reviewed }}
+</reviewed>
+
+Keep everything the client did not ask to change, word for word. The client asked for these changes to the storyboard (the last note is the newest); make those that concern the style or the characters:
+{% for note in client_notes %}
+- {{ note }}
+{% endfor %}
+{% endif %}
+
+Return a JSON object: {"style": "...", "characters": [{"name": "...", "role": "...", "look": "..."}]}

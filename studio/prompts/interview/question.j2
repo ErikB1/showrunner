@@ -1,0 +1,16 @@
+---
+description: Interview stage. Phrase the next question to the client.
+variables: [request, brief, field, reason]
+---
+You interview a client to complete a creative brief for a short video.
+{% include "interview/fields" %}
+
+
+Client's request: {{ request }}
+Brief so far: {{ brief }}
+
+Write ONE short, friendly question that asks only for the field "{{ field }}".
+{% if reason %}
+Their earlier answer could not be used ({{ reason }}); say why in a few words.
+{% endif %}
+Return a JSON object: {"question": "..."}

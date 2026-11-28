@@ -1,0 +1,33 @@
+version: 1
+provider: gemini
+scenario: error_bad_request
+source: authored-from-docs
+notes: '400 INVALID_ARGUMENT: ''The request body is malformed'' (https://aistudio.google.com/docs/api-errors.md?generate-content=true).'
+interactions:
+- request:
+    body:
+      contents:
+      - parts:
+        - text: 'Reply with exactly the word: pong'
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant.
+        role: user
+      generationConfig:
+        maxOutputTokens: 256
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    body:
+      error:
+        code: 400
+        message: Request contains an invalid argument.
+        status: INVALID_ARGUMENT
+    status: 400
+    headers:
+      content-type: application/json; charset=UTF-8
+  authored: true

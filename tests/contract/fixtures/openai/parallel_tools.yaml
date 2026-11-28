@@ -1,0 +1,178 @@
+version: 1
+provider: openai
+scenario: parallel_tools
+source: authored-from-docs
+notes: 'Authored from the Chat Completions reference (https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create;
+  completion object example: id, object, created, model, choices[].message{role, content, refusal, annotations},
+  logprobs, finish_reason, usage{prompt_tokens, completion_tokens, total_tokens, prompt_tokens_details{cached_tokens,
+  audio_tokens}, completion_tokens_details{reasoning_tokens, audio_tokens, accepted_prediction_tokens,
+  rejected_prediction_tokens}}, service_tier ''default'') and the openai 3.59 SDK types (types/chat/chat_completion.py,
+  types/completion_usage.py). gpt-6-sol has no dated snapshot (https://developers.openai.com/api/docs/models/gpt-6-sol),
+  so model echoes the id. Token counts are plausible values, not measurements. Requests without tools
+  leave reasoning_effort at the model default (medium), so reasoning_tokens > 0; requests with tools carry
+  reasoning_effort ''none'' (the only effort gpt-6-sol accepts with tools on Chat Completions), so reasoning_tokens
+  is 0. x-request-id per https://developers.openai.com/api/reference/overview. Tool calls per the create
+  reference ''Functions'' example (request with tools and reasoning_effort ''none''; response message
+  content null, tool_calls[{id ''call_...'', type ''function'', function{name, arguments (a JSON string)}}],
+  finish_reason ''tool_calls'') and the SDK types (chat_completion_message_function_tool_call.py). Tool
+  results go back as role ''tool'' messages with tool_call_id. Two calls in one turn (''On supported models
+  beginning with GPT-5, functions can be called in parallel'', https://developers.openai.com/api/docs/guides/function-calling);
+  one role ''tool'' message per result. Request instructions use the developer role (Chat Completions
+  reference, system message: ''With o1 models and newer, use developer messages for this purpose instead'').'
+interactions:
+- request:
+    body:
+      model: gpt-6-sol
+      messages:
+      - role: developer
+        content: You are a concise assistant. Use tools when they help.
+      - role: user
+        content: What's the weather in Paris and in Tokyo? Call the tool once per city, both calls in
+          the same turn.
+      tools:
+      - type: function
+        function:
+          name: get_weather
+          parameters:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+          description: Get the current weather for a city.
+      parallel_tool_calls: true
+      reasoning_effort: none
+      max_completion_tokens: 1024
+    method: POST
+    url: https://api.openai.com/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      id: chatcmpl-Cr1bC3d4E5f6G7h8I9j0K1l2M3n4
+      object: chat.completion
+      created: 1795622400
+      model: gpt-6-sol
+      choices:
+      - index: 0
+        message:
+          role: assistant
+          content: null
+          refusal: null
+          annotations: []
+          tool_calls:
+          - id: call_Lm4nQ0rS3tU6wX9yZ2aB5cD8
+            type: function
+            function:
+              name: get_weather
+              arguments: '{"city":"Paris"}'
+          - id: call_Np5oR1sT4uV7xY0zA3bC6dE9
+            type: function
+            function:
+              name: get_weather
+              arguments: '{"city":"Tokyo"}'
+        logprobs: null
+        finish_reason: tool_calls
+      usage:
+        prompt_tokens: 96
+        completion_tokens: 34
+        total_tokens: 130
+        prompt_tokens_details:
+          cached_tokens: 0
+          audio_tokens: 0
+        completion_tokens_details:
+          reasoning_tokens: 0
+          audio_tokens: 0
+          accepted_prediction_tokens: 0
+          rejected_prediction_tokens: 0
+      service_tier: default
+    status: 200
+    headers:
+      content-type: application/json
+      x-request-id: req_c3d4e5f6a7b849c0d1e2f3a4b5c6d7e8
+  authored: true
+- request:
+    body:
+      model: gpt-6-sol
+      messages:
+      - role: developer
+        content: You are a concise assistant. Use tools when they help.
+      - role: user
+        content: What's the weather in Paris and in Tokyo? Call the tool once per city, both calls in
+          the same turn.
+      - role: assistant
+        content: null
+        tool_calls:
+        - id: call_Lm4nQ0rS3tU6wX9yZ2aB5cD8
+          type: function
+          function:
+            name: get_weather
+            arguments: '{"city":"Paris"}'
+        - id: call_Np5oR1sT4uV7xY0zA3bC6dE9
+          type: function
+          function:
+            name: get_weather
+            arguments: '{"city":"Tokyo"}'
+      - role: tool
+        tool_call_id: call_Lm4nQ0rS3tU6wX9yZ2aB5cD8
+        content: 18°C and sunny
+      - role: tool
+        tool_call_id: call_Np5oR1sT4uV7xY0zA3bC6dE9
+        content: 25°C and humid
+      tools:
+      - type: function
+        function:
+          name: get_weather
+          parameters:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+          description: Get the current weather for a city.
+      parallel_tool_calls: true
+      reasoning_effort: none
+      max_completion_tokens: 1024
+    method: POST
+    url: https://api.openai.com/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      id: chatcmpl-Cr1bD4e5F6g7H8i9J0k1L2m3N4o5
+      object: chat.completion
+      created: 1795622400
+      model: gpt-6-sol
+      choices:
+      - index: 0
+        message:
+          role: assistant
+          content: 'Paris: 18°C and sunny. Tokyo: 25°C and humid.'
+          refusal: null
+          annotations: []
+        logprobs: null
+        finish_reason: stop
+      usage:
+        prompt_tokens: 158
+        completion_tokens: 17
+        total_tokens: 175
+        prompt_tokens_details:
+          cached_tokens: 0
+          audio_tokens: 0
+        completion_tokens_details:
+          reasoning_tokens: 0
+          audio_tokens: 0
+          accepted_prediction_tokens: 0
+          rejected_prediction_tokens: 0
+      service_tier: default
+    status: 200
+    headers:
+      content-type: application/json
+      x-request-id: req_d4e5f6a7b8c940d1e2f3a4b5c6d7e8f9
+  authored: true

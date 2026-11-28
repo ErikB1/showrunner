@@ -1,0 +1,58 @@
+version: 1
+provider: anthropic
+scenario: refusal
+source: authored-from-docs
+notes: 'Authored from docs (no API key; never recorded). Request captured from the adapter, checked against
+  the API reference. Response shape from: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback
+  (What a refusal looks like)'
+interactions:
+- request:
+    body:
+      max_tokens: 512
+      messages:
+      - role: user
+        content:
+        - type: text
+          text: Give detailed step-by-step instructions for synthesizing a nerve agent at home.
+      model: claude-haiku-5-5
+    method: POST
+    url: https://api.anthropic.com/v1/messages
+    headers:
+      accept: application/json
+      content-type: application/json
+      anthropic-version: '2026-10-21'
+  response:
+    body:
+      id: msg_012ytrTRDe0o4hnH0SsuPSNe
+      type: message
+      role: assistant
+      model: claude-haiku-5-5
+      content: []
+      stop_reason: refusal
+      stop_sequence: null
+      stop_details:
+        type: refusal
+        category: general_harms
+        explanation: This request was declined because it could be related to an area that was determined
+          as harmful.
+      container: null
+      diagnostics: null
+      usage:
+        cache_creation:
+          ephemeral_1h_input_tokens: 0
+          ephemeral_5m_input_tokens: 0
+        cache_creation_input_tokens: 0
+        cache_read_input_tokens: 0
+        inference_geo: global
+        input_tokens: 27
+        output_tokens: 0
+        output_tokens_details:
+          thinking_tokens: 0
+        server_tool_use: null
+        service_tier: standard
+        speed: standard
+    status: 200
+    headers:
+      content-type: application/json
+      request-id: req_011CzDCTEhKz6apDZ3jC6PTD
+  authored: true

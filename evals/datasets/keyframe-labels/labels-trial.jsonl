@@ -1,0 +1,13 @@
+{"item":"kf-fe60b4da32","labeller":"claude-trial","at":"2026-11-27T19:55:27.355508Z","alignment":"yes","identity":{"Pip":"yes"},"acceptable":"yes","seconds":14.3,"test":true,"labelset":"v1:a05f26c615eb"}
+{"item":"kf-be133d69dc","labeller":"claude-trial","at":"2026-11-27T19:55:36.146947Z","alignment":"yes","identity":{"Red Fox":"yes"},"acceptable":"yes","seconds":8.8,"test":true,"labelset":"v1:a05f26c615eb"}
+{"item":"kf-7b557eaa6e","labeller":"claude-trial","at":"2026-11-27T19:55:43.523146Z","alignment":"yes","identity":{"Bolt":"yes"},"acceptable":"yes","seconds":7.4,"test":true,"labelset":"v1:a05f26c615eb"}
+{"item":"kf-626d8a63ca","labeller":"claude-trial","at":"2026-11-27T19:55:50.502560Z","alignment":"yes","identity":{"Penny":"yes"},"acceptable":"yes","seconds":7.0,"test":true,"labelset":"v1:a05f26c615eb"}
+{"item":"kf-6b5e309f6d","labeller":"claude-trial","at":"2026-11-27T19:55:57.778588Z","alignment":"partly","identity":{"Bolt":"yes"},"acceptable":"yes","seconds":7.3,"test":true,"labelset":"v1:a05f26c615eb"}
+{"item":"kf-da9b043a84","labeller":"claude-trial","at":"2026-11-27T19:56:04.495703Z","alignment":"yes","identity":{"Pip":"yes"},"acceptable":"yes","seconds":6.7,"test":true,"labelset":"v1:a05f26c615eb"}
+{"item":"kf-ea13c1308a","labeller":"claude-trial","at":"2026-11-27T19:56:13.782195Z","alignment":"yes","identity":{"dog":"yes","fisherman":"yes"},"acceptable":"yes","seconds":9.3,"test":true,"labelset":"v1:a05f26c615eb"}
+{"item":"kf-aeeb3d61cd","labeller":"claude-trial","at":"2026-11-27T19:56:21.582798Z","alignment":"yes","identity":{"The Cat":"yes","The Lighthouse Keeper":"yes"},"acceptable":"yes","seconds":7.8,"test":true,"labelset":"v1:a05f26c615eb"}
+{"item":"kf-0ccb174f39","labeller":"claude-trial","at":"2026-11-27T19:56:30.610511Z","alignment":"partly","identity":{"Boo":"yes","Soot":"no"},"acceptable":"no","seconds":9.0,"test":true,"labelset":"v1:a05f26c615eb"}
+{"item":"kf-f28e4d19bf","labeller":"claude-trial","at":"2026-11-27T19:56:38.538318Z","alignment":"partly","identity":{"Penny":"yes"},"acceptable":"yes","seconds":7.9,"test":true,"labelset":"v1:a05f26c615eb"}
+{"item":"kf-f28e4d19bf","labeller":"claude-trial","at":"2026-11-27T19:57:06.620534Z","alignment":"partly","identity":{"Penny":"yes"},"acceptable":"no","seconds":14.3,"test":true,"labelset":"v1:a05f26c615eb"}
+{"item":"kf-f28e4d19bf","labeller":"claude-trial","at":"2026-11-27T19:57:11.106283Z","alignment":"partly","identity":{"Penny":"yes"},"acceptable":"no","seconds":2.4,"test":true,"labelset":"v1:a05f26c615eb"}
+{"item":"kf-f28e4d19bf","labeller":"claude-trial","at":"2026-11-27T19:57:20.744625Z","alignment":"partly","identity":{"Penny":"yes"},"acceptable":"yes","seconds":2.1,"test":true,"labelset":"v1:a05f26c615eb"}

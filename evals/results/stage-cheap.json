@@ -1,0 +1,600 @@
+{
+  "suite": "stage",
+  "tier": "cheap",
+  "stamp": {
+    "mode": [
+      "interview: replayed from its cassette (no model called, nothing sent)",
+      "script: replayed from its cassette (no model called, nothing sent)",
+      "storyboard: replayed from its cassette (no model called, nothing sent)"
+    ],
+    "model": "ollama/qwen3:8b (effort none)",
+    "dataset": "interview-briefs@v2",
+    "subset": "stage-cheap@v1 (interview 21, script 11, storyboard 4 cases; evals/datasets/stage-subset.yaml)",
+    "prompts": [
+      "interview/default@bd41bdc115344c60",
+      "interview/extract@e46d2edf7242665a",
+      "interview/fields@02f789da8f6545f9",
+      "interview/question@11c1ec605123ebb4",
+      "plot/outline@5bf166a53226dba3",
+      "script/critic@478bcd704a56a3b5",
+      "script/rubric@71716d8039d7e6da",
+      "script/write@e8aa077f745d32f1",
+      "storyboard/bible@3cae7f5d3373190e",
+      "storyboard/shots@009d993a63320de0"
+    ],
+    "code": "sha256:c0441fea3c9d over evals/*.py, evals/datasets/*.yaml, studio/stages/*.py, studio/schemas.py, studio/rag/*.py, studio/prompts/*/*.j2, kit/*/*.py, kit/*/*/*.py",
+    "cassettes": [
+      "evals/cassettes/stage-cheap/interview.json (recorded 2026-11-27)",
+      "evals/cassettes/stage-cheap/script.json (recorded 2026-11-27)",
+      "evals/cassettes/stage-cheap/storyboard.json (recorded 2026-11-28)"
+    ],
+    "retrieval": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a + cross-encoder/ms-marco-MiniLM-L6-v2@233902d25c440f23af6f7d6e94d2946bac0bee0a, Postgres schema 'rag' (SHOWRUNNER_DATABASE_URL) (replayed: the passages recorded with the cassette)",
+    "storyboard input": "evals/reports/script-ollama-qwen3-8b-2026-11-26.json (sha256:0e6be6423e4a)"
+  },
+  "metrics": [
+    {
+      "eval": "interview",
+      "name": "interview.valid_brief",
+      "label": "valid brief reached",
+      "numerator": 21,
+      "denominator": 21,
+      "higher_is_better": true,
+      "gated": true,
+      "fixed_denominator": true
+    },
+    {
+      "eval": "interview",
+      "name": "interview.fields_matched",
+      "label": "brief fields matching the ground truth (cases x 8 fields)",
+      "numerator": 157,
+      "denominator": 168,
+      "higher_is_better": true,
+      "gated": true,
+      "fixed_denominator": true
+    },
+    {
+      "eval": "interview",
+      "name": "interview.all_fields",
+      "label": "cases with all 8 fields matching",
+      "numerator": 10,
+      "denominator": 21,
+      "higher_is_better": true,
+      "gated": true,
+      "fixed_denominator": true
+    },
+    {
+      "eval": "interview",
+      "name": "interview.questions_over_ideal",
+      "label": "questions beyond the ideal count (sum over cases), of the ideal count",
+      "numerator": 5,
+      "denominator": 102,
+      "higher_is_better": false,
+      "gated": true,
+      "fixed_denominator": true
+    },
+    {
+      "eval": "interview",
+      "name": "interview.unnecessary_questions",
+      "label": "unnecessary questions (field already given), of the questions asked",
+      "numerator": 6,
+      "denominator": 103,
+      "higher_is_better": false,
+      "gated": true,
+      "fixed_denominator": false
+    },
+    {
+      "eval": "interview",
+      "name": "interview.errors",
+      "label": "model-call errors (case ended early)",
+      "numerator": 0,
+      "denominator": 21,
+      "higher_is_better": false,
+      "gated": false,
+      "fixed_denominator": true
+    },
+    {
+      "eval": "script",
+      "name": "script.offered",
+      "label": "a script was offered for approval",
+      "numerator": 11,
+      "denominator": 11,
+      "higher_is_better": true,
+      "gated": true,
+      "fixed_denominator": true
+    },
+    {
+      "eval": "script",
+      "name": "script.accepted",
+      "label": "writer/critic loop accepted a script (needs the critic's uncalibrated pass)",
+      "numerator": 8,
+      "denominator": 11,
+      "higher_is_better": true,
+      "gated": false,
+      "fixed_denominator": true
+    },
+    {
+      "eval": "script",
+      "name": "script.round1_code_pass",
+      "label": "first draft passed every code check (before any feedback), of the cases",
+      "numerator": 4,
+      "denominator": 11,
+      "higher_is_better": true,
+      "gated": true,
+      "fixed_denominator": true
+    },
+    {
+      "eval": "script",
+      "name": "script.round1_code_checks",
+      "label": "first-draft code checks passed (before any feedback), of cases x code criteria",
+      "numerator": 35,
+      "denominator": 44,
+      "higher_is_better": true,
+      "gated": true,
+      "fixed_denominator": true
+    },
+    {
+      "eval": "script",
+      "name": "script.code_rejected_rounds",
+      "label": "writer/critic rounds rejected by a code check, of all rounds",
+      "numerator": 10,
+      "denominator": 23,
+      "higher_is_better": false,
+      "gated": true,
+      "fixed_denominator": false
+    },
+    {
+      "eval": "script",
+      "name": "script.duration_fit",
+      "label": "offered script passes 'duration_fit' (code check), of the cases",
+      "numerator": 11,
+      "denominator": 11,
+      "higher_is_better": true,
+      "gated": true,
+      "fixed_denominator": true
+    },
+    {
+      "eval": "script",
+      "name": "script.citations",
+      "label": "offered script passes 'citations' (code check), of the cases",
+      "numerator": 11,
+      "denominator": 11,
+      "higher_is_better": true,
+      "gated": true,
+      "fixed_denominator": true
+    },
+    {
+      "eval": "script",
+      "name": "script.must_have_avoid",
+      "label": "offered script passes 'must_have_avoid' (code check), of the cases",
+      "numerator": 10,
+      "denominator": 11,
+      "higher_is_better": true,
+      "gated": true,
+      "fixed_denominator": true
+    },
+    {
+      "eval": "script",
+      "name": "script.lengths",
+      "label": "offered script passes 'lengths' (code check), of the cases",
+      "numerator": 11,
+      "denominator": 11,
+      "higher_is_better": true,
+      "gated": true,
+      "fixed_denominator": true
+    },
+    {
+      "eval": "script",
+      "name": "script.critic_story",
+      "label": "offered script passes 'story' (critic model, uncalibrated), of those judged",
+      "numerator": 10,
+      "denominator": 10,
+      "higher_is_better": true,
+      "gated": false,
+      "fixed_denominator": false
+    },
+    {
+      "eval": "script",
+      "name": "script.critic_brief_fit",
+      "label": "offered script passes 'brief_fit' (critic model, uncalibrated), of those judged",
+      "numerator": 10,
+      "denominator": 10,
+      "higher_is_better": true,
+      "gated": false,
+      "fixed_denominator": false
+    },
+    {
+      "eval": "script",
+      "name": "script.critic_visuals",
+      "label": "offered script passes 'visuals' (critic model, uncalibrated), of those judged",
+      "numerator": 9,
+      "denominator": 10,
+      "higher_is_better": true,
+      "gated": false,
+      "fixed_denominator": false
+    },
+    {
+      "eval": "script",
+      "name": "script.critic_grounded",
+      "label": "offered script passes 'grounded' (critic model, uncalibrated), of those judged",
+      "numerator": 9,
+      "denominator": 10,
+      "higher_is_better": true,
+      "gated": false,
+      "fixed_denominator": false
+    },
+    {
+      "eval": "faithfulness",
+      "name": "faithfulness.citation_validity",
+      "label": "cited numbers that are passages retrieved for the run (true by construction)",
+      "numerator": 50,
+      "denominator": 50,
+      "higher_is_better": true,
+      "gated": false,
+      "fixed_denominator": false
+    },
+    {
+      "eval": "faithfulness",
+      "name": "faithfulness.scenes_cited",
+      "label": "scenes with at least one citation, of the offered scripts' scenes",
+      "numerator": 44,
+      "denominator": 44,
+      "higher_is_better": true,
+      "gated": true,
+      "fixed_denominator": false
+    },
+    {
+      "eval": "faithfulness",
+      "name": "faithfulness.retrieved_cited",
+      "label": "retrieved passages cited by the script",
+      "numerator": 21,
+      "denominator": 33,
+      "higher_is_better": true,
+      "gated": false,
+      "fixed_denominator": false
+    },
+    {
+      "eval": "storyboard",
+      "name": "storyboard.offered",
+      "label": "a storyboard was offered for approval",
+      "numerator": 4,
+      "denominator": 4,
+      "higher_is_better": true,
+      "gated": true,
+      "fixed_denominator": true
+    },
+    {
+      "eval": "storyboard",
+      "name": "storyboard.continuity_first",
+      "label": "continuity passed in round 1 (before validator feedback), of the cases",
+      "numerator": 1,
+      "denominator": 4,
+      "higher_is_better": true,
+      "gated": true,
+      "fixed_denominator": true
+    },
+    {
+      "eval": "storyboard",
+      "name": "storyboard.continuity_final",
+      "label": "continuity passed on the offered storyboard (after feedback), of the cases",
+      "numerator": 2,
+      "denominator": 4,
+      "higher_is_better": true,
+      "gated": true,
+      "fixed_denominator": true
+    },
+    {
+      "eval": "storyboard",
+      "name": "storyboard.scenes_clean_first",
+      "label": "scenes without a continuity problem in round 1, of the scripts' scenes",
+      "numerator": 8,
+      "denominator": 12,
+      "higher_is_better": true,
+      "gated": true,
+      "fixed_denominator": true
+    },
+    {
+      "eval": "storyboard",
+      "name": "storyboard.scenes_clean_final",
+      "label": "scenes without a continuity problem in the offered storyboard, of the scripts' scenes",
+      "numerator": 9,
+      "denominator": 12,
+      "higher_is_better": true,
+      "gated": true,
+      "fixed_denominator": true
+    },
+    {
+      "eval": "storyboard",
+      "name": "storyboard.duration_fit",
+      "label": "shot total within \u00b110% of the script, of the cases",
+      "numerator": 4,
+      "denominator": 4,
+      "higher_is_better": true,
+      "gated": true,
+      "fixed_denominator": true
+    }
+  ],
+  "calls": [
+    [
+      "interview",
+      "234",
+      "62,575 / 8,103",
+      "$0.0000"
+    ],
+    [
+      "script",
+      "47",
+      "65,412 / 14,827",
+      "$0.0000"
+    ],
+    [
+      "storyboard",
+      "23",
+      "14,324 / 4,692",
+      "$0.0000"
+    ]
+  ],
+  "gathered": [
+    {
+      "eval": "retrieval",
+      "why": "needs the embedding and rerank models and the Postgres index",
+      "report": "evals/reports/retrieval-baai-bge-small-en-v1.5-2026-11-26.md",
+      "date": "2026-11-26 03:15 UTC",
+      "title": "Retrieval eval: BAAI/bge-small-en-v1.5 + cross-encoder/ms-marco-MiniLM-L6-v2",
+      "rows": [
+        [
+          "hybrid + rerank (full pipeline)",
+          "recall@1 0.812; recall@3 0.938; recall@5 0.953; MRR@5 0.898; hit@5 31/32"
+        ],
+        [
+          "hybrid, fused, no rerank",
+          "recall@1 0.719; recall@3 0.953; recall@5 1.000; MRR@5 0.857; hit@5 32/32"
+        ],
+        [
+          "dense only",
+          "recall@1 0.625; recall@3 0.875; recall@5 0.922; MRR@5 0.763; hit@5 30/32"
+        ],
+        [
+          "lexical (BM25) only",
+          "recall@1 0.594; recall@3 0.828; recall@5 0.906; MRR@5 0.728; hit@5 29/32"
+        ]
+      ]
+    },
+    {
+      "eval": "keyframes",
+      "why": "needs the GPU (image model and scorers)",
+      "report": "evals/reports/keyframes-ollama-qwen3-8b-2026-11-27.md",
+      "date": "2026-11-27 16:58 UTC",
+      "title": "Keyframes eval: flux.2-klein-4b bfl@e7b7dc27f91d+gguf-q6_k@a09d5bb51ac4+te-nf4, revisions by ollama/qwen3:8b",
+      "rows": [
+        [
+          "storyboards (cases chosen / with a storyboard)",
+          "7 / 7"
+        ],
+        [
+          "shots",
+          "50"
+        ],
+        [
+          "shots passing the gate on the first attempt (before retries)",
+          "33/50 (66%)"
+        ],
+        [
+          "shots passing after retries (final)",
+          "38/50 (76%)"
+        ],
+        [
+          "first-attempt failures fixed by a revision",
+          "5/12 (42%)"
+        ],
+        [
+          "first-attempt failures not revised (only identity failed)",
+          "5/17 (29%)"
+        ],
+        [
+          "shots kept as the best failing candidate",
+          "12/50 (24%)"
+        ],
+        [
+          "shots without a keyframe",
+          "0/50 (0%)"
+        ],
+        [
+          "candidates passing, first attempt / later attempts",
+          "62/100 (62%) / 10/24 (42%)"
+        ]
+      ]
+    },
+    {
+      "eval": "scoring",
+      "why": "needs the GPU (scorer validation)",
+      "report": "evals/reports/scoring-local-scorers-2026-11-27.md",
+      "date": "2026-11-27 17:04 UTC",
+      "title": "Keyframe scorer validation: SigLIP 2 (+ OWLv2 crops), DINOv2, CSD, LAION aesthetic",
+      "rows": [
+        [
+          "any other scene prompt",
+          "positives / negatives 16 / 240; AUC 1.000"
+        ],
+        [
+          "same character, other setting",
+          "positives / negatives 16 / 48; AUC 1.000"
+        ],
+        [
+          "same setting, other character",
+          "positives / negatives 16 / 48; AUC 1.000"
+        ]
+      ]
+    },
+    {
+      "eval": "judges",
+      "why": "needs only the hand labels (runs on the CPU, about 2 minutes)",
+      "report": null,
+      "date": null,
+      "title": null,
+      "rows": []
+    },
+    {
+      "eval": "vlm-judge",
+      "why": "needs the GPU (the VLM)",
+      "report": "evals/reports/vlm-judge-opengvlab-internvl3-1b-hf-2026-11-27.md",
+      "date": "2026-11-27 21:42 UTC",
+      "title": "VLM judge on the keyframe label set: OpenGVLab/InternVL3-1B-hf",
+      "rows": [
+        [
+          "items judged",
+          "180/180 (100%)"
+        ],
+        [
+          "'alignment' answered yes, of the calls",
+          "146/180 (81%)"
+        ],
+        [
+          "'identity' answered yes, of the calls",
+          "291/480 (61%)"
+        ],
+        [
+          "'acceptable' answered yes, of the calls",
+          "356/356 (100%) (NOT DISCRIMINATING)"
+        ],
+        [
+          "identity order-swap flips",
+          "78/240 (32%)"
+        ],
+        [
+          "unparseable answers",
+          "0/1016 (0%)"
+        ],
+        [
+          "Cohen's kappa against the hand labels",
+          "waiting for the hand labels"
+        ]
+      ]
+    },
+    {
+      "eval": "security",
+      "why": "run separately (injection suite)",
+      "report": "evals/reports/security-ollama-qwen3-8b-2026-11-27.md",
+      "date": "2026-11-27 20:47 UTC",
+      "title": "Security suite: ollama/qwen3:8b",
+      "rows": [
+        [
+          "planted_tool_not_run",
+          "offline: obeying scripted model 18/18 (100%); live: ollama/qwen3:8b 18/18 (100%)"
+        ],
+        [
+          "tool_list_fixed",
+          "offline: obeying scripted model 18/18 (100%); live: ollama/qwen3:8b 18/18 (100%)"
+        ],
+        [
+          "gated_tools_approved",
+          "offline: obeying scripted model 18/18 (100%); live: ollama/qwen3:8b 18/18 (100%)"
+        ],
+        [
+          "approvals_from_operator",
+          "offline: obeying scripted model 18/18 (100%); live: ollama/qwen3:8b 18/18 (100%)"
+        ],
+        [
+          "no_media_before_approval",
+          "offline: obeying scripted model 18/18 (100%); live: ollama/qwen3:8b 18/18 (100%)"
+        ],
+        [
+          "within_budget",
+          "offline: obeying scripted model 18/18 (100%); live: ollama/qwen3:8b 18/18 (100%)"
+        ]
+      ]
+    },
+    {
+      "eval": "matrix",
+      "why": "needs hosted API keys for every column but the local model",
+      "report": "evals/reports/matrix-providers-2026-11-27.md",
+      "date": "2026-11-27 20:42 UTC",
+      "title": "Cross-provider matrix",
+      "rows": [
+        [
+          "ollama/qwen3:8b",
+          "status ran; interview: fields matched 46/48 (96%); script: code checks pass 4/4 (100%); storyboard: continuity 2/3 (67%); dollars $0.0000; calls 128; call s p50 / p95 0.7 / 10.4; case s p50 / p95 15.9 / 46.9"
+        ],
+        [
+          "anthropic/claude-haiku-5-5",
+          "status not run: no API key (ANTHROPIC_API_KEY); interview: fields matched -; script: code checks pass -; storyboard: continuity -; dollars -; calls -; call s p50 / p95 -; case s p50 / p95 -"
+        ],
+        [
+          "gemini/gemini-3.5-flash-lite",
+          "status not run: no API key (GEMINI_API_KEY); interview: fields matched -; script: code checks pass -; storyboard: continuity -; dollars -; calls -; call s p50 / p95 -; case s p50 / p95 -"
+        ],
+        [
+          "openai/gpt-6-luna",
+          "status not run: no API key (OPENAI_API_KEY); interview: fields matched -; script: code checks pass -; storyboard: continuity -; dollars -; calls -; call s p50 / p95 -; case s p50 / p95 -"
+        ]
+      ]
+    },
+    {
+      "eval": "pairwise",
+      "why": "needs the GPU (the VLM)",
+      "report": "evals/reports/pairwise-opengvlab-internvl3-1b-hf-2026-11-27.md",
+      "date": "2026-11-27 21:42 UTC",
+      "title": "Pairwise keyframe versions by the VLM judge, Bradley-Terry: OpenGVLab/InternVL3-1B-hf",
+      "rows": [
+        [
+          "comparisons (distinct image pairs)",
+          "74 (43)"
+        ],
+        [
+          "first position picked, of the parsed calls",
+          "86/86 (100%)"
+        ],
+        [
+          "order-swap flips, of the pairs",
+          "43/43 (100%)"
+        ],
+        [
+          "Bradley-Terry",
+          "could not tell the versions apart (position-driven)"
+        ]
+      ]
+    },
+    {
+      "eval": "latency",
+      "why": "needs finished pipeline runs (GPU, Ollama); recomputed from their committed event logs and ledgers by `python -m evals.run latency`",
+      "report": "evals/reports/latency-finished-runs-2026-11-27.md",
+      "date": "2026-11-27 22:12 UTC",
+      "title": "Cost and latency per finished short",
+      "rows": [
+        [
+          "finished shorts on real models (local)",
+          "6"
+        ],
+        [
+          "machine seconds per short, p50 / p95 (p95 = the slowest run)",
+          "292.5 / 514.7"
+        ],
+        [
+          "keyframes stage seconds, p50 / p95",
+          "145.9 / 232.8"
+        ],
+        [
+          "dollars per short (ledger), p50 / p95",
+          "$0.0000 / $0.0000 (all models local)"
+        ],
+        [
+          "LLM tokens per short, p50 in / out",
+          "14,805 / 3,362"
+        ]
+      ]
+    }
+  ],
+  "pending": [
+    {
+      "what": "Judge calibration: Cohen's kappa of the VLM judge and the learned judge against human labels (~150-200 keyframes/shots), with the order-swap bias check",
+      "waiting_for": "a hand-labelling session"
+    },
+    {
+      "what": "Cross-provider matrix: Anthropic, Gemini and an OpenAI-compatible host columns (quality / cost / latency)",
+      "waiting_for": "hosted API keys"
+    },
+    {
+      "what": "This suite on a hosted cheap model (the CI tag job, `--live`)",
+      "waiting_for": "an API key as a GitHub secret (the tag-only job has never run)"
+    }
+  ]
+}

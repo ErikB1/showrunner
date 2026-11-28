@@ -1,0 +1,214 @@
+version: 1
+provider: anthropic
+scenario: stream_structured_equivalence
+source: authored-from-docs
+notes: 'Authored from docs (no API key; never recorded). Request captured from the adapter, checked against
+  the API reference. Response shape from: https://platform.claude.com/docs/en/api/messages/create (Response
+  200: Message, Usage); https://platform.claude.com/docs/en/build-with-claude/streaming (event flow, deltas);
+  https://platform.claude.com/docs/en/build-with-claude/structured-outputs'
+interactions:
+- request:
+    body:
+      max_tokens: 512
+      messages:
+      - role: user
+        content:
+        - type: text
+          text: Paris is 18 degrees Celsius and sunny today. Extract the weather report.
+      model: claude-haiku-5-5
+      output_config:
+        format:
+          type: json_schema
+          schema:
+            type: object
+            title: WeatherReport
+            properties:
+              city:
+                type: string
+                title: City
+              temp_c:
+                type: integer
+                title: Temp C
+              conditions:
+                type: string
+                title: Conditions
+            additionalProperties: false
+            required:
+            - city
+            - temp_c
+            - conditions
+      system:
+      - type: text
+        text: Extract the requested data.
+    method: POST
+    url: https://api.anthropic.com/v1/messages
+    headers:
+      accept: application/json
+      content-type: application/json
+      anthropic-version: '2026-10-21'
+  response:
+    body:
+      id: msg_01MQjwDvSIkucv3Ohl3olDVx
+      type: message
+      role: assistant
+      model: claude-haiku-5-5
+      content:
+      - type: text
+        text: '{"city": "Paris", "temp_c": 18, "conditions": "sunny"}'
+      stop_reason: end_turn
+      stop_sequence: null
+      stop_details: null
+      container: null
+      diagnostics: null
+      usage:
+        cache_creation:
+          ephemeral_1h_input_tokens: 0
+          ephemeral_5m_input_tokens: 0
+        cache_creation_input_tokens: 0
+        cache_read_input_tokens: 0
+        inference_geo: global
+        input_tokens: 196
+        output_tokens: 21
+        output_tokens_details:
+          thinking_tokens: 0
+        server_tool_use: null
+        service_tier: standard
+        speed: standard
+    status: 200
+    headers:
+      content-type: application/json
+      request-id: req_011CYP8nxa8hutRLqxwbhMFn
+  authored: true
+- request:
+    body:
+      max_tokens: 512
+      messages:
+      - role: user
+        content:
+        - type: text
+          text: Paris is 18 degrees Celsius and sunny today. Extract the weather report.
+      model: claude-haiku-5-5
+      output_config:
+        format:
+          type: json_schema
+          schema:
+            type: object
+            title: WeatherReport
+            properties:
+              city:
+                type: string
+                title: City
+              temp_c:
+                type: integer
+                title: Temp C
+              conditions:
+                type: string
+                title: Conditions
+            additionalProperties: false
+            required:
+            - city
+            - temp_c
+            - conditions
+      stream: true
+      system:
+      - type: text
+        text: Extract the requested data.
+    method: POST
+    url: https://api.anthropic.com/v1/messages
+    headers:
+      accept: application/json
+      content-type: application/json
+      anthropic-version: '2026-10-21'
+  response:
+    status: 200
+    headers:
+      content-type: text/event-stream; charset=utf-8
+      request-id: req_011C1zgg5d2C4A3TQxkxj000
+    sse:
+    - event: message_start
+      data:
+        type: message_start
+        message:
+          id: msg_01JdZjPLqXmyrDp5qy9KKJDc
+          type: message
+          role: assistant
+          model: claude-haiku-5-5
+          content: []
+          stop_reason: null
+          stop_sequence: null
+          stop_details: null
+          container: null
+          diagnostics: null
+          usage:
+            cache_creation:
+              ephemeral_1h_input_tokens: 0
+              ephemeral_5m_input_tokens: 0
+            cache_creation_input_tokens: 0
+            cache_read_input_tokens: 0
+            inference_geo: global
+            input_tokens: 196
+            output_tokens: 2
+            output_tokens_details:
+              thinking_tokens: 0
+            server_tool_use: null
+            service_tier: standard
+            speed: standard
+    - event: content_block_start
+      data:
+        type: content_block_start
+        index: 0
+        content_block:
+          type: text
+          text: ''
+    - event: ping
+      data:
+        type: ping
+    - event: content_block_delta
+      data:
+        type: content_block_delta
+        index: 0
+        delta:
+          type: text_delta
+          text: '{"city": "Pari'
+    - event: content_block_delta
+      data:
+        type: content_block_delta
+        index: 0
+        delta:
+          type: text_delta
+          text: 's", "temp_c": '
+    - event: content_block_delta
+      data:
+        type: content_block_delta
+        index: 0
+        delta:
+          type: text_delta
+          text: 18, "condition
+    - event: content_block_delta
+      data:
+        type: content_block_delta
+        index: 0
+        delta:
+          type: text_delta
+          text: 's": "sunny"}'
+    - event: content_block_stop
+      data:
+        type: content_block_stop
+        index: 0
+    - event: message_delta
+      data:
+        type: message_delta
+        delta:
+          stop_reason: end_turn
+          stop_sequence: null
+        usage:
+          input_tokens: 196
+          cache_creation_input_tokens: 0
+          cache_read_input_tokens: 0
+          output_tokens: 21
+          output_tokens_details:
+            thinking_tokens: 0
+    - event: message_stop
+      data:
+        type: message_stop
+  authored: true

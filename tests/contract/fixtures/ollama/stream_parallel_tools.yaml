@@ -1,0 +1,1457 @@
+version: 1
+provider: ollama
+scenario: stream_parallel_tools
+source: recorded
+recorded_at: '2026-11-25'
+interactions:
+- request:
+    body:
+      model: qwen3:8b
+      messages:
+      - role: system
+        content: You are a concise assistant. Use tools when they help.
+      - role: user
+        content: What's the weather in Paris and in Tokyo? Call the tool once per city, both calls in
+          the same turn.
+      tools:
+      - type: function
+        function:
+          name: get_weather
+          parameters:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+          description: Get the current weather for a city.
+      max_tokens: 1024
+    method: POST
+    url: http://127.0.0.1:11434/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      id: chatcmpl-978
+      object: chat.completion
+      created: 1795620195
+      model: qwen3:8b
+      system_fingerprint: fp_ollama
+      choices:
+      - index: 0
+        message:
+          role: assistant
+          content: ''
+          reasoning: 'Okay, the user is asking for the weather in both Paris and Tokyo. I need to call
+            the get_weather function for each city. Let me check the tool''s function definition again.
+            The function requires a city parameter as a string. So first, I''ll make a tool call for Paris.
+            Then, another tool call for Tokyo. Both calls should be in the same turn. I need to make sure
+            each tool call is properly formatted with the correct city name. No other parameters are needed.
+            Alright, that''s all I need to do here.
+
+            '
+          tool_calls:
+          - id: call_yks0wvnn
+            index: 0
+            type: function
+            function:
+              name: get_weather
+              arguments: '{"city":"Paris"}'
+          - id: call_ue2qtntz
+            index: 1
+            type: function
+            function:
+              name: get_weather
+              arguments: '{"city":"Tokyo"}'
+        finish_reason: tool_calls
+      usage:
+        prompt_tokens: 178
+        prompt_tokens_details:
+          cached_tokens: 153
+        completion_tokens: 155
+        total_tokens: 333
+    status: 200
+    headers:
+      content-type: application/json
+- request:
+    body:
+      model: qwen3:8b
+      stream: true
+      messages:
+      - role: system
+        content: You are a concise assistant. Use tools when they help.
+      - role: user
+        content: What's the weather in Paris and in Tokyo? Call the tool once per city, both calls in
+          the same turn.
+      tools:
+      - type: function
+        function:
+          name: get_weather
+          parameters:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+          description: Get the current weather for a city.
+      max_tokens: 1024
+      stream_options:
+        include_usage: true
+    method: POST
+    url: http://127.0.0.1:11434/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    status: 200
+    headers:
+      content-type: text/event-stream
+    sse:
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            role: assistant
+            content: ''
+            reasoning: Okay
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ','
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' the'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' user'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' is'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' asking'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' for'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' the'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' weather'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' in'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' Paris'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' and'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' Tokyo'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: .
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' I'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' need'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' to'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' call'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' the'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' get'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: _weather
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' function'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' for'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' each'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' city'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: .
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' Let'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' me'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' check'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' the'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' tool'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: '''s'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' structure'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: .
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' The'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' function'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' requires'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' a'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' city'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' parameter'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' as'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' a'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' string'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: .
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' So'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' first'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ','
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' I'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: '''ll'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' make'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' a'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' tool'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' call'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' for'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' Paris'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: .
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' Then'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ','
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' another'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' one'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' for'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' Tokyo'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: .
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' Both'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' calls'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' should'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' be'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' in'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' the'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' same'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' turn'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: .
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' I'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' need'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' to'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' ensure'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' each'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' tool'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' call'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' is'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' properly'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' formatted'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' with'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' the'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' city'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' name'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' in'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' the'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' arguments'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: .
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' No'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' other'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' parameters'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' are'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' needed'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: .
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' Alright'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ','
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' let'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: '''s'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' structure'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' the'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' JSON'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' for'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' each'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: '.
+
+              '
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            tool_calls:
+            - id: call_4idgdhyd
+              index: 0
+              type: function
+              function:
+                name: get_weather
+                arguments: '{"city":"Paris"}'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            tool_calls:
+            - id: call_gduzxrju
+              index: 1
+              type: function
+              function:
+                name: get_weather
+                arguments: '{"city":"Tokyo"}'
+          finish_reason: null
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta: {}
+          finish_reason: tool_calls
+    - data:
+        id: chatcmpl-702
+        object: chat.completion.chunk
+        created: 1795620195
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices: []
+        usage:
+          prompt_tokens: 178
+          prompt_tokens_details:
+            cached_tokens: 177
+          completion_tokens: 151
+          total_tokens: 329
+        timings:
+          prompt_n: 178
+          prompt_ms: 23
+          prompt_per_token_ms: 0.12921348314606743
+          prompt_per_second: 7739.130434782609
+          predicted_n: 151
+          predicted_ms: 3299
+          predicted_per_token_ms: 21.8476821192053
+          predicted_per_second: 45.77144589269476
+    - data_text: '[DONE]'

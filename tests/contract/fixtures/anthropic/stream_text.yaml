@@ -1,0 +1,158 @@
+version: 1
+provider: anthropic
+scenario: stream_text
+source: authored-from-docs
+notes: 'Authored from docs (no API key; never recorded). Request captured from the adapter, checked against
+  the API reference. Response shape from: https://platform.claude.com/docs/en/api/messages/create (Response
+  200: Message, Usage); https://platform.claude.com/docs/en/build-with-claude/streaming (event flow, deltas)
+  (Basic streaming request)'
+interactions:
+- request:
+    body:
+      max_tokens: 256
+      messages:
+      - role: user
+        content:
+        - type: text
+          text: 'Reply with exactly the word: pong'
+      model: claude-haiku-5-5
+      system:
+      - type: text
+        text: You are a concise assistant.
+    method: POST
+    url: https://api.anthropic.com/v1/messages
+    headers:
+      accept: application/json
+      content-type: application/json
+      anthropic-version: '2026-10-21'
+  response:
+    body:
+      id: msg_01dOi1HbTl4qwaHA9cr34Y6c
+      type: message
+      role: assistant
+      model: claude-haiku-5-5
+      content:
+      - type: text
+        text: pong
+      stop_reason: end_turn
+      stop_sequence: null
+      stop_details: null
+      container: null
+      diagnostics: null
+      usage:
+        cache_creation:
+          ephemeral_1h_input_tokens: 0
+          ephemeral_5m_input_tokens: 0
+        cache_creation_input_tokens: 0
+        cache_read_input_tokens: 0
+        inference_geo: global
+        input_tokens: 21
+        output_tokens: 5
+        output_tokens_details:
+          thinking_tokens: 0
+        server_tool_use: null
+        service_tier: standard
+        speed: standard
+    status: 200
+    headers:
+      content-type: application/json
+      request-id: req_011Cwiqn3bO08hOfmXnMiba5
+  authored: true
+- request:
+    body:
+      max_tokens: 256
+      messages:
+      - role: user
+        content:
+        - type: text
+          text: 'Reply with exactly the word: pong'
+      model: claude-haiku-5-5
+      stream: true
+      system:
+      - type: text
+        text: You are a concise assistant.
+    method: POST
+    url: https://api.anthropic.com/v1/messages
+    headers:
+      accept: application/json
+      content-type: application/json
+      anthropic-version: '2026-10-21'
+  response:
+    status: 200
+    headers:
+      content-type: text/event-stream; charset=utf-8
+      request-id: req_011C4A8xWgg5oWseYWEHI60P
+    sse:
+    - event: message_start
+      data:
+        type: message_start
+        message:
+          id: msg_01cZJnXbBq2pcT6zBIWTg3zK
+          type: message
+          role: assistant
+          model: claude-haiku-5-5
+          content: []
+          stop_reason: null
+          stop_sequence: null
+          stop_details: null
+          container: null
+          diagnostics: null
+          usage:
+            cache_creation:
+              ephemeral_1h_input_tokens: 0
+              ephemeral_5m_input_tokens: 0
+            cache_creation_input_tokens: 0
+            cache_read_input_tokens: 0
+            inference_geo: global
+            input_tokens: 21
+            output_tokens: 1
+            output_tokens_details:
+              thinking_tokens: 0
+            server_tool_use: null
+            service_tier: standard
+            speed: standard
+    - event: content_block_start
+      data:
+        type: content_block_start
+        index: 0
+        content_block:
+          type: text
+          text: ''
+    - event: ping
+      data:
+        type: ping
+    - event: content_block_delta
+      data:
+        type: content_block_delta
+        index: 0
+        delta:
+          type: text_delta
+          text: po
+    - event: content_block_delta
+      data:
+        type: content_block_delta
+        index: 0
+        delta:
+          type: text_delta
+          text: ng
+    - event: content_block_stop
+      data:
+        type: content_block_stop
+        index: 0
+    - event: message_delta
+      data:
+        type: message_delta
+        delta:
+          stop_reason: end_turn
+          stop_sequence: null
+        usage:
+          input_tokens: 21
+          cache_creation_input_tokens: 0
+          cache_read_input_tokens: 0
+          output_tokens: 5
+          output_tokens_details:
+            thinking_tokens: 0
+    - event: message_stop
+      data:
+        type: message_stop
+  authored: true

@@ -1,0 +1,49 @@
+version: 1
+provider: gemini
+scenario: image_input
+source: authored-from-docs
+notes: 'inlineData image part (https://aistudio.google.com/docs/image-understanding.md?generate-content=true);
+  IMAGE tokens 1120 = Gemini 3 default media resolution (https://aistudio.google.com/docs/media-resolution.md?generate-content=true,
+  "Gemini 4 and Gemini 3 models": MEDIA_RESOLUTION_UNSPECIFIED -> Image 1120).'
+interactions:
+- request:
+    body:
+      contents:
+      - parts:
+        - inlineData:
+            data: iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mP4z8BAEmIY1TCqYfhqAACQ-f8B8u7oVwAAAABJRU5ErkJggg==
+            mime_type: image/png
+        - text: What color is this square? Answer with one word.
+        role: user
+      generationConfig:
+        maxOutputTokens: 256
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    body:
+      candidates:
+      - content:
+          parts:
+          - text: Red
+          role: model
+        finishReason: STOP
+        index: 0
+      usageMetadata:
+        promptTokenCount: 1133
+        candidatesTokenCount: 1
+        totalTokenCount: 1134
+        promptTokensDetails:
+        - modality: TEXT
+          tokenCount: 13
+        - modality: IMAGE
+          tokenCount: 1120
+      modelVersion: gemini-3.5-flash-lite
+      responseId: wqZAR9jTJB_-XSf5IT8jvg
+    status: 200
+    headers:
+      content-type: application/json; charset=UTF-8
+      x-gemini-service-tier: standard
+  authored: true

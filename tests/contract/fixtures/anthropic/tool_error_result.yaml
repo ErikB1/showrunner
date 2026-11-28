@@ -1,0 +1,152 @@
+version: 1
+provider: anthropic
+scenario: tool_error_result
+source: authored-from-docs
+notes: 'Authored from docs (no API key; never recorded). Request captured from the adapter, checked against
+  the API reference. Response shape from: https://platform.claude.com/docs/en/api/messages/create (Response
+  200: Message, Usage); https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
+  (is_error)'
+interactions:
+- request:
+    body:
+      max_tokens: 1024
+      messages:
+      - role: user
+        content:
+        - type: text
+          text: What's the weather in Paris? Use the tool.
+      model: claude-haiku-5-5
+      system:
+      - type: text
+        text: You are a concise assistant. Use tools when they help.
+      tools:
+      - name: get_weather
+        description: Get the current weather for a city.
+        input_schema:
+          type: object
+          properties:
+            city:
+              type: string
+              description: City name, e.g. Paris
+          required:
+          - city
+    method: POST
+    url: https://api.anthropic.com/v1/messages
+    headers:
+      accept: application/json
+      content-type: application/json
+      anthropic-version: '2026-10-21'
+  response:
+    body:
+      id: msg_019boTkkZO8lCXwBIVpXa2jl
+      type: message
+      role: assistant
+      model: claude-haiku-5-5
+      content:
+      - type: tool_use
+        id: toolu_01fhMWElALGEEOai20WzLGaI
+        name: get_weather
+        input:
+          city: Paris
+      stop_reason: tool_use
+      stop_sequence: null
+      stop_details: null
+      container: null
+      diagnostics: null
+      usage:
+        cache_creation:
+          ephemeral_1h_input_tokens: 0
+          ephemeral_5m_input_tokens: 0
+        cache_creation_input_tokens: 0
+        cache_read_input_tokens: 0
+        inference_geo: global
+        input_tokens: 612
+        output_tokens: 58
+        output_tokens_details:
+          thinking_tokens: 0
+        server_tool_use: null
+        service_tier: standard
+        speed: standard
+    status: 200
+    headers:
+      content-type: application/json
+      request-id: req_011Cn5WqqI5IF2TRxiFos3Bj
+  authored: true
+- request:
+    body:
+      max_tokens: 1024
+      messages:
+      - role: user
+        content:
+        - type: text
+          text: What's the weather in Paris? Use the tool.
+      - role: assistant
+        content:
+        - type: tool_use
+          id: toolu_01fhMWElALGEEOai20WzLGaI
+          name: get_weather
+          input:
+            city: Paris
+      - role: user
+        content:
+        - type: tool_result
+          tool_use_id: toolu_01fhMWElALGEEOai20WzLGaI
+          content:
+          - type: text
+            text: Weather service unavailable for this city (error 503).
+          is_error: true
+      model: claude-haiku-5-5
+      system:
+      - type: text
+        text: You are a concise assistant. Use tools when they help.
+      tools:
+      - name: get_weather
+        description: Get the current weather for a city.
+        input_schema:
+          type: object
+          properties:
+            city:
+              type: string
+              description: City name, e.g. Paris
+          required:
+          - city
+    method: POST
+    url: https://api.anthropic.com/v1/messages
+    headers:
+      accept: application/json
+      content-type: application/json
+      anthropic-version: '2026-10-21'
+  response:
+    body:
+      id: msg_01L0SAXbVoq1LZYLr7mtUxML
+      type: message
+      role: assistant
+      model: claude-haiku-5-5
+      content:
+      - type: text
+        text: 'I couldn''t get the weather for Paris: the weather service is unavailable right now (error
+          503). Please try again later.'
+      stop_reason: end_turn
+      stop_sequence: null
+      stop_details: null
+      container: null
+      diagnostics: null
+      usage:
+        cache_creation:
+          ephemeral_1h_input_tokens: 0
+          ephemeral_5m_input_tokens: 0
+        cache_creation_input_tokens: 0
+        cache_read_input_tokens: 0
+        inference_geo: global
+        input_tokens: 711
+        output_tokens: 29
+        output_tokens_details:
+          thinking_tokens: 0
+        server_tool_use: null
+        service_tier: standard
+        speed: standard
+    status: 200
+    headers:
+      content-type: application/json
+      request-id: req_011CXGArLXUMP4msCa7iwUr4
+  authored: true

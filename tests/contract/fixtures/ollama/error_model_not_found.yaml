@@ -1,0 +1,32 @@
+version: 1
+provider: ollama
+scenario: error_model_not_found
+source: recorded
+recorded_at: '2026-11-25'
+notes: Recorded live; the adapter for this scenario is configured with model id qwen3:does-not-exist (the
+  canonical request is unchanged).
+interactions:
+- request:
+    body:
+      model: qwen3:does-not-exist
+      messages:
+      - role: system
+        content: You are a concise assistant.
+      - role: user
+        content: 'Reply with exactly the word: pong'
+      max_tokens: 256
+    method: POST
+    url: http://127.0.0.1:11434/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      error:
+        message: model 'qwen3:does-not-exist' not found
+        type: not_found_error
+        param: null
+        code: null
+    status: 404
+    headers:
+      content-type: application/json

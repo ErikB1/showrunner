@@ -1,0 +1,35 @@
+version: 1
+provider: gemini
+scenario: error_quota
+source: authored-from-docs
+notes: 402 RESOURCE_EXHAUSTED 'Your Prepay credit balance is depleted ... Don't retry' (https://aistudio.google.com/docs/api-errors.md?generate-content=true).
+  The exact message text is not documented. Per-day 429 quotas are unit-tested.
+interactions:
+- request:
+    body:
+      contents:
+      - parts:
+        - text: 'Reply with exactly the word: pong'
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant.
+        role: user
+      generationConfig:
+        maxOutputTokens: 256
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    body:
+      error:
+        code: 402
+        message: Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/billing
+          to manage your project and billing.
+        status: RESOURCE_EXHAUSTED
+    status: 402
+    headers:
+      content-type: application/json; charset=UTF-8
+  authored: true

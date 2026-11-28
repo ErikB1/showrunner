@@ -1,0 +1,167 @@
+version: 1
+provider: anthropic
+scenario: parallel_tools
+source: authored-from-docs
+notes: 'Authored from docs (no API key; never recorded). Request captured from the adapter, checked against
+  the API reference. Response shape from: https://platform.claude.com/docs/en/api/messages/create (Response
+  200: Message, Usage); https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls;
+  https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use'
+interactions:
+- request:
+    body:
+      max_tokens: 1024
+      messages:
+      - role: user
+        content:
+        - type: text
+          text: What's the weather in Paris and in Tokyo? Call the tool once per city, both calls in the
+            same turn.
+      model: claude-haiku-5-5
+      system:
+      - type: text
+        text: You are a concise assistant. Use tools when they help.
+      tools:
+      - name: get_weather
+        description: Get the current weather for a city.
+        input_schema:
+          type: object
+          properties:
+            city:
+              type: string
+              description: City name, e.g. Paris
+          required:
+          - city
+    method: POST
+    url: https://api.anthropic.com/v1/messages
+    headers:
+      accept: application/json
+      content-type: application/json
+      anthropic-version: '2026-10-21'
+  response:
+    body:
+      id: msg_01M6W3635Y4yRugvGX6kaJOS
+      type: message
+      role: assistant
+      model: claude-haiku-5-5
+      content:
+      - type: tool_use
+        id: toolu_01ZGyMJzGJBMJQguUHBzG81x
+        name: get_weather
+        input:
+          city: Paris
+      - type: tool_use
+        id: toolu_01jXhyzZwTMoC81x7hpbC98r
+        name: get_weather
+        input:
+          city: Tokyo
+      stop_reason: tool_use
+      stop_sequence: null
+      stop_details: null
+      container: null
+      diagnostics: null
+      usage:
+        cache_creation:
+          ephemeral_1h_input_tokens: 0
+          ephemeral_5m_input_tokens: 0
+        cache_creation_input_tokens: 0
+        cache_read_input_tokens: 0
+        inference_geo: global
+        input_tokens: 631
+        output_tokens: 101
+        output_tokens_details:
+          thinking_tokens: 0
+        server_tool_use: null
+        service_tier: standard
+        speed: standard
+    status: 200
+    headers:
+      content-type: application/json
+      request-id: req_011C2MYHQ4Ecgsdpr2wgv2AW
+  authored: true
+- request:
+    body:
+      max_tokens: 1024
+      messages:
+      - role: user
+        content:
+        - type: text
+          text: What's the weather in Paris and in Tokyo? Call the tool once per city, both calls in the
+            same turn.
+      - role: assistant
+        content:
+        - type: tool_use
+          id: toolu_01ZGyMJzGJBMJQguUHBzG81x
+          name: get_weather
+          input:
+            city: Paris
+        - type: tool_use
+          id: toolu_01jXhyzZwTMoC81x7hpbC98r
+          name: get_weather
+          input:
+            city: Tokyo
+      - role: user
+        content:
+        - type: tool_result
+          tool_use_id: toolu_01ZGyMJzGJBMJQguUHBzG81x
+          content:
+          - type: text
+            text: 18°C and sunny
+        - type: tool_result
+          tool_use_id: toolu_01jXhyzZwTMoC81x7hpbC98r
+          content:
+          - type: text
+            text: 25°C and humid
+      model: claude-haiku-5-5
+      system:
+      - type: text
+        text: You are a concise assistant. Use tools when they help.
+      tools:
+      - name: get_weather
+        description: Get the current weather for a city.
+        input_schema:
+          type: object
+          properties:
+            city:
+              type: string
+              description: City name, e.g. Paris
+          required:
+          - city
+    method: POST
+    url: https://api.anthropic.com/v1/messages
+    headers:
+      accept: application/json
+      content-type: application/json
+      anthropic-version: '2026-10-21'
+  response:
+    body:
+      id: msg_0121MrIg1mIxA02o8Fu5mogb
+      type: message
+      role: assistant
+      model: claude-haiku-5-5
+      content:
+      - type: text
+        text: 'Paris: 18°C and sunny. Tokyo: 25°C and humid.'
+      stop_reason: end_turn
+      stop_sequence: null
+      stop_details: null
+      container: null
+      diagnostics: null
+      usage:
+        cache_creation:
+          ephemeral_1h_input_tokens: 0
+          ephemeral_5m_input_tokens: 0
+        cache_creation_input_tokens: 0
+        cache_read_input_tokens: 0
+        inference_geo: global
+        input_tokens: 812
+        output_tokens: 22
+        output_tokens_details:
+          thinking_tokens: 0
+        server_tool_use: null
+        service_tier: standard
+        speed: standard
+    status: 200
+    headers:
+      content-type: application/json
+      request-id: req_011Cla8ghqnF6pClakCo0UMn
+  authored: true

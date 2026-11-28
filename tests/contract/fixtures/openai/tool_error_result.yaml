@@ -1,0 +1,162 @@
+version: 1
+provider: openai
+scenario: tool_error_result
+source: authored-from-docs
+notes: 'Authored from the Chat Completions reference (https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create;
+  completion object example: id, object, created, model, choices[].message{role, content, refusal, annotations},
+  logprobs, finish_reason, usage{prompt_tokens, completion_tokens, total_tokens, prompt_tokens_details{cached_tokens,
+  audio_tokens}, completion_tokens_details{reasoning_tokens, audio_tokens, accepted_prediction_tokens,
+  rejected_prediction_tokens}}, service_tier ''default'') and the openai 3.59 SDK types (types/chat/chat_completion.py,
+  types/completion_usage.py). gpt-6-sol has no dated snapshot (https://developers.openai.com/api/docs/models/gpt-6-sol),
+  so model echoes the id. Token counts are plausible values, not measurements. Requests without tools
+  leave reasoning_effort at the model default (medium), so reasoning_tokens > 0; requests with tools carry
+  reasoning_effort ''none'' (the only effort gpt-6-sol accepts with tools on Chat Completions), so reasoning_tokens
+  is 0. x-request-id per https://developers.openai.com/api/reference/overview. Tool calls per the create
+  reference ''Functions'' example (request with tools and reasoning_effort ''none''; response message
+  content null, tool_calls[{id ''call_...'', type ''function'', function{name, arguments (a JSON string)}}],
+  finish_reason ''tool_calls'') and the SDK types (chat_completion_message_function_tool_call.py). Tool
+  results go back as role ''tool'' messages with tool_call_id. The adapter sends is_error results as ''ERROR:
+  <text>'' (Chat Completions tool messages have no error flag). Request instructions use the developer
+  role (Chat Completions reference, system message: ''With o1 models and newer, use developer messages
+  for this purpose instead'').'
+interactions:
+- request:
+    body:
+      model: gpt-6-sol
+      messages:
+      - role: developer
+        content: You are a concise assistant. Use tools when they help.
+      - role: user
+        content: What's the weather in Paris? Use the tool.
+      tools:
+      - type: function
+        function:
+          name: get_weather
+          parameters:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+          description: Get the current weather for a city.
+      reasoning_effort: none
+      max_completion_tokens: 1024
+    method: POST
+    url: https://api.openai.com/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      id: chatcmpl-Cr1gI9j0K1l2M3n4O5p6Q7r8S9t0
+      object: chat.completion
+      created: 1795622400
+      model: gpt-6-sol
+      choices:
+      - index: 0
+        message:
+          role: assistant
+          content: null
+          refusal: null
+          annotations: []
+          tool_calls:
+          - id: call_Vw9xY5zA8bC1dE4fG7hI0jK3
+            type: function
+            function:
+              name: get_weather
+              arguments: '{"city":"Paris"}'
+        logprobs: null
+        finish_reason: tool_calls
+      usage:
+        prompt_tokens: 78
+        completion_tokens: 17
+        total_tokens: 95
+        prompt_tokens_details:
+          cached_tokens: 0
+          audio_tokens: 0
+        completion_tokens_details:
+          reasoning_tokens: 0
+          audio_tokens: 0
+          accepted_prediction_tokens: 0
+          rejected_prediction_tokens: 0
+      service_tier: default
+    status: 200
+    headers:
+      content-type: application/json
+      x-request-id: req_c9d0e1f2a3b445c6d7e8f9a0b1c2d3e4
+  authored: true
+- request:
+    body:
+      model: gpt-6-sol
+      messages:
+      - role: developer
+        content: You are a concise assistant. Use tools when they help.
+      - role: user
+        content: What's the weather in Paris? Use the tool.
+      - role: assistant
+        content: null
+        tool_calls:
+        - id: call_Vw9xY5zA8bC1dE4fG7hI0jK3
+          type: function
+          function:
+            name: get_weather
+            arguments: '{"city":"Paris"}'
+      - role: tool
+        tool_call_id: call_Vw9xY5zA8bC1dE4fG7hI0jK3
+        content: 'ERROR: Weather service unavailable for this city (error 503).'
+      tools:
+      - type: function
+        function:
+          name: get_weather
+          parameters:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+          description: Get the current weather for a city.
+      reasoning_effort: none
+      max_completion_tokens: 1024
+    method: POST
+    url: https://api.openai.com/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      id: chatcmpl-Cr1gJ0k1L2m3N4o5P6q7R8s9T0u1
+      object: chat.completion
+      created: 1795622400
+      model: gpt-6-sol
+      choices:
+      - index: 0
+        message:
+          role: assistant
+          content: Sorry, the weather service is unavailable for Paris right now (error 503). Please try
+            again later.
+          refusal: null
+          annotations: []
+        logprobs: null
+        finish_reason: stop
+      usage:
+        prompt_tokens: 124
+        completion_tokens: 24
+        total_tokens: 148
+        prompt_tokens_details:
+          cached_tokens: 0
+          audio_tokens: 0
+        completion_tokens_details:
+          reasoning_tokens: 0
+          audio_tokens: 0
+          accepted_prediction_tokens: 0
+          rejected_prediction_tokens: 0
+      service_tier: default
+    status: 200
+    headers:
+      content-type: application/json
+      x-request-id: req_d0e1f2a3b4c546d7e8f9a0b1c2d3e4f5
+  authored: true

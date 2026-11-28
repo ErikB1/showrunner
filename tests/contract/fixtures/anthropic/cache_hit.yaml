@@ -1,0 +1,2114 @@
+version: 1
+provider: anthropic
+scenario: cache_hit
+source: authored-from-docs
+notes: 'Authored from docs (no API key; never recorded). Request captured from the adapter, checked against
+  the API reference. Response shape from: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+  (usage fields, cache_creation, 1h TTL)'
+interactions:
+- request:
+    body:
+      max_tokens: 64
+      messages:
+      - role: user
+        content:
+        - type: text
+          text: 'Reply with the single word: ok'
+      model: claude-haiku-5-5
+      system:
+      - type: text
+        text: 'You are a style checker. Apply these numbered house rules.
+
+          Rule 001: when topic 1 comes up, keep the answer short, factual and polite.
+
+          Rule 002: when topic 2 comes up, keep the answer short, factual and polite.
+
+          Rule 003: when topic 3 comes up, keep the answer short, factual and polite.
+
+          Rule 004: when topic 4 comes up, keep the answer short, factual and polite.
+
+          Rule 005: when topic 5 comes up, keep the answer short, factual and polite.
+
+          Rule 006: when topic 6 comes up, keep the answer short, factual and polite.
+
+          Rule 007: when topic 7 comes up, keep the answer short, factual and polite.
+
+          Rule 008: when topic 8 comes up, keep the answer short, factual and polite.
+
+          Rule 009: when topic 9 comes up, keep the answer short, factual and polite.
+
+          Rule 010: when topic 10 comes up, keep the answer short, factual and polite.
+
+          Rule 011: when topic 11 comes up, keep the answer short, factual and polite.
+
+          Rule 012: when topic 12 comes up, keep the answer short, factual and polite.
+
+          Rule 013: when topic 13 comes up, keep the answer short, factual and polite.
+
+          Rule 014: when topic 14 comes up, keep the answer short, factual and polite.
+
+          Rule 015: when topic 15 comes up, keep the answer short, factual and polite.
+
+          Rule 016: when topic 16 comes up, keep the answer short, factual and polite.
+
+          Rule 017: when topic 17 comes up, keep the answer short, factual and polite.
+
+          Rule 018: when topic 18 comes up, keep the answer short, factual and polite.
+
+          Rule 019: when topic 19 comes up, keep the answer short, factual and polite.
+
+          Rule 020: when topic 20 comes up, keep the answer short, factual and polite.
+
+          Rule 021: when topic 21 comes up, keep the answer short, factual and polite.
+
+          Rule 022: when topic 22 comes up, keep the answer short, factual and polite.
+
+          Rule 023: when topic 23 comes up, keep the answer short, factual and polite.
+
+          Rule 024: when topic 24 comes up, keep the answer short, factual and polite.
+
+          Rule 025: when topic 25 comes up, keep the answer short, factual and polite.
+
+          Rule 026: when topic 26 comes up, keep the answer short, factual and polite.
+
+          Rule 027: when topic 27 comes up, keep the answer short, factual and polite.
+
+          Rule 028: when topic 28 comes up, keep the answer short, factual and polite.
+
+          Rule 029: when topic 29 comes up, keep the answer short, factual and polite.
+
+          Rule 030: when topic 30 comes up, keep the answer short, factual and polite.
+
+          Rule 031: when topic 31 comes up, keep the answer short, factual and polite.
+
+          Rule 032: when topic 32 comes up, keep the answer short, factual and polite.
+
+          Rule 033: when topic 33 comes up, keep the answer short, factual and polite.
+
+          Rule 034: when topic 34 comes up, keep the answer short, factual and polite.
+
+          Rule 035: when topic 35 comes up, keep the answer short, factual and polite.
+
+          Rule 036: when topic 36 comes up, keep the answer short, factual and polite.
+
+          Rule 037: when topic 37 comes up, keep the answer short, factual and polite.
+
+          Rule 038: when topic 38 comes up, keep the answer short, factual and polite.
+
+          Rule 039: when topic 39 comes up, keep the answer short, factual and polite.
+
+          Rule 040: when topic 40 comes up, keep the answer short, factual and polite.
+
+          Rule 041: when topic 41 comes up, keep the answer short, factual and polite.
+
+          Rule 042: when topic 42 comes up, keep the answer short, factual and polite.
+
+          Rule 043: when topic 43 comes up, keep the answer short, factual and polite.
+
+          Rule 044: when topic 44 comes up, keep the answer short, factual and polite.
+
+          Rule 045: when topic 45 comes up, keep the answer short, factual and polite.
+
+          Rule 046: when topic 46 comes up, keep the answer short, factual and polite.
+
+          Rule 047: when topic 47 comes up, keep the answer short, factual and polite.
+
+          Rule 048: when topic 48 comes up, keep the answer short, factual and polite.
+
+          Rule 049: when topic 49 comes up, keep the answer short, factual and polite.
+
+          Rule 050: when topic 50 comes up, keep the answer short, factual and polite.
+
+          Rule 051: when topic 51 comes up, keep the answer short, factual and polite.
+
+          Rule 052: when topic 52 comes up, keep the answer short, factual and polite.
+
+          Rule 053: when topic 53 comes up, keep the answer short, factual and polite.
+
+          Rule 054: when topic 54 comes up, keep the answer short, factual and polite.
+
+          Rule 055: when topic 55 comes up, keep the answer short, factual and polite.
+
+          Rule 056: when topic 56 comes up, keep the answer short, factual and polite.
+
+          Rule 057: when topic 57 comes up, keep the answer short, factual and polite.
+
+          Rule 058: when topic 58 comes up, keep the answer short, factual and polite.
+
+          Rule 059: when topic 59 comes up, keep the answer short, factual and polite.
+
+          Rule 060: when topic 60 comes up, keep the answer short, factual and polite.
+
+          Rule 061: when topic 61 comes up, keep the answer short, factual and polite.
+
+          Rule 062: when topic 62 comes up, keep the answer short, factual and polite.
+
+          Rule 063: when topic 63 comes up, keep the answer short, factual and polite.
+
+          Rule 064: when topic 64 comes up, keep the answer short, factual and polite.
+
+          Rule 065: when topic 65 comes up, keep the answer short, factual and polite.
+
+          Rule 066: when topic 66 comes up, keep the answer short, factual and polite.
+
+          Rule 067: when topic 67 comes up, keep the answer short, factual and polite.
+
+          Rule 068: when topic 68 comes up, keep the answer short, factual and polite.
+
+          Rule 069: when topic 69 comes up, keep the answer short, factual and polite.
+
+          Rule 070: when topic 70 comes up, keep the answer short, factual and polite.
+
+          Rule 071: when topic 71 comes up, keep the answer short, factual and polite.
+
+          Rule 072: when topic 72 comes up, keep the answer short, factual and polite.
+
+          Rule 073: when topic 73 comes up, keep the answer short, factual and polite.
+
+          Rule 074: when topic 74 comes up, keep the answer short, factual and polite.
+
+          Rule 075: when topic 75 comes up, keep the answer short, factual and polite.
+
+          Rule 076: when topic 76 comes up, keep the answer short, factual and polite.
+
+          Rule 077: when topic 77 comes up, keep the answer short, factual and polite.
+
+          Rule 078: when topic 78 comes up, keep the answer short, factual and polite.
+
+          Rule 079: when topic 79 comes up, keep the answer short, factual and polite.
+
+          Rule 080: when topic 80 comes up, keep the answer short, factual and polite.
+
+          Rule 081: when topic 81 comes up, keep the answer short, factual and polite.
+
+          Rule 082: when topic 82 comes up, keep the answer short, factual and polite.
+
+          Rule 083: when topic 83 comes up, keep the answer short, factual and polite.
+
+          Rule 084: when topic 84 comes up, keep the answer short, factual and polite.
+
+          Rule 085: when topic 85 comes up, keep the answer short, factual and polite.
+
+          Rule 086: when topic 86 comes up, keep the answer short, factual and polite.
+
+          Rule 087: when topic 87 comes up, keep the answer short, factual and polite.
+
+          Rule 088: when topic 88 comes up, keep the answer short, factual and polite.
+
+          Rule 089: when topic 89 comes up, keep the answer short, factual and polite.
+
+          Rule 090: when topic 90 comes up, keep the answer short, factual and polite.
+
+          Rule 091: when topic 91 comes up, keep the answer short, factual and polite.
+
+          Rule 092: when topic 92 comes up, keep the answer short, factual and polite.
+
+          Rule 093: when topic 93 comes up, keep the answer short, factual and polite.
+
+          Rule 094: when topic 94 comes up, keep the answer short, factual and polite.
+
+          Rule 095: when topic 95 comes up, keep the answer short, factual and polite.
+
+          Rule 096: when topic 96 comes up, keep the answer short, factual and polite.
+
+          Rule 097: when topic 97 comes up, keep the answer short, factual and polite.
+
+          Rule 098: when topic 98 comes up, keep the answer short, factual and polite.
+
+          Rule 099: when topic 99 comes up, keep the answer short, factual and polite.
+
+          Rule 100: when topic 100 comes up, keep the answer short, factual and polite.
+
+          Rule 101: when topic 101 comes up, keep the answer short, factual and polite.
+
+          Rule 102: when topic 102 comes up, keep the answer short, factual and polite.
+
+          Rule 103: when topic 103 comes up, keep the answer short, factual and polite.
+
+          Rule 104: when topic 104 comes up, keep the answer short, factual and polite.
+
+          Rule 105: when topic 105 comes up, keep the answer short, factual and polite.
+
+          Rule 106: when topic 106 comes up, keep the answer short, factual and polite.
+
+          Rule 107: when topic 107 comes up, keep the answer short, factual and polite.
+
+          Rule 108: when topic 108 comes up, keep the answer short, factual and polite.
+
+          Rule 109: when topic 109 comes up, keep the answer short, factual and polite.
+
+          Rule 110: when topic 110 comes up, keep the answer short, factual and polite.
+
+          Rule 111: when topic 111 comes up, keep the answer short, factual and polite.
+
+          Rule 112: when topic 112 comes up, keep the answer short, factual and polite.
+
+          Rule 113: when topic 113 comes up, keep the answer short, factual and polite.
+
+          Rule 114: when topic 114 comes up, keep the answer short, factual and polite.
+
+          Rule 115: when topic 115 comes up, keep the answer short, factual and polite.
+
+          Rule 116: when topic 116 comes up, keep the answer short, factual and polite.
+
+          Rule 117: when topic 117 comes up, keep the answer short, factual and polite.
+
+          Rule 118: when topic 118 comes up, keep the answer short, factual and polite.
+
+          Rule 119: when topic 119 comes up, keep the answer short, factual and polite.
+
+          Rule 120: when topic 120 comes up, keep the answer short, factual and polite.
+
+          Rule 121: when topic 121 comes up, keep the answer short, factual and polite.
+
+          Rule 122: when topic 122 comes up, keep the answer short, factual and polite.
+
+          Rule 123: when topic 123 comes up, keep the answer short, factual and polite.
+
+          Rule 124: when topic 124 comes up, keep the answer short, factual and polite.
+
+          Rule 125: when topic 125 comes up, keep the answer short, factual and polite.
+
+          Rule 126: when topic 126 comes up, keep the answer short, factual and polite.
+
+          Rule 127: when topic 127 comes up, keep the answer short, factual and polite.
+
+          Rule 128: when topic 128 comes up, keep the answer short, factual and polite.
+
+          Rule 129: when topic 129 comes up, keep the answer short, factual and polite.
+
+          Rule 130: when topic 130 comes up, keep the answer short, factual and polite.
+
+          Rule 131: when topic 131 comes up, keep the answer short, factual and polite.
+
+          Rule 132: when topic 132 comes up, keep the answer short, factual and polite.
+
+          Rule 133: when topic 133 comes up, keep the answer short, factual and polite.
+
+          Rule 134: when topic 134 comes up, keep the answer short, factual and polite.
+
+          Rule 135: when topic 135 comes up, keep the answer short, factual and polite.
+
+          Rule 136: when topic 136 comes up, keep the answer short, factual and polite.
+
+          Rule 137: when topic 137 comes up, keep the answer short, factual and polite.
+
+          Rule 138: when topic 138 comes up, keep the answer short, factual and polite.
+
+          Rule 139: when topic 139 comes up, keep the answer short, factual and polite.
+
+          Rule 140: when topic 140 comes up, keep the answer short, factual and polite.
+
+          Rule 141: when topic 141 comes up, keep the answer short, factual and polite.
+
+          Rule 142: when topic 142 comes up, keep the answer short, factual and polite.
+
+          Rule 143: when topic 143 comes up, keep the answer short, factual and polite.
+
+          Rule 144: when topic 144 comes up, keep the answer short, factual and polite.
+
+          Rule 145: when topic 145 comes up, keep the answer short, factual and polite.
+
+          Rule 146: when topic 146 comes up, keep the answer short, factual and polite.
+
+          Rule 147: when topic 147 comes up, keep the answer short, factual and polite.
+
+          Rule 148: when topic 148 comes up, keep the answer short, factual and polite.
+
+          Rule 149: when topic 149 comes up, keep the answer short, factual and polite.
+
+          Rule 150: when topic 150 comes up, keep the answer short, factual and polite.
+
+          Rule 151: when topic 151 comes up, keep the answer short, factual and polite.
+
+          Rule 152: when topic 152 comes up, keep the answer short, factual and polite.
+
+          Rule 153: when topic 153 comes up, keep the answer short, factual and polite.
+
+          Rule 154: when topic 154 comes up, keep the answer short, factual and polite.
+
+          Rule 155: when topic 155 comes up, keep the answer short, factual and polite.
+
+          Rule 156: when topic 156 comes up, keep the answer short, factual and polite.
+
+          Rule 157: when topic 157 comes up, keep the answer short, factual and polite.
+
+          Rule 158: when topic 158 comes up, keep the answer short, factual and polite.
+
+          Rule 159: when topic 159 comes up, keep the answer short, factual and polite.
+
+          Rule 160: when topic 160 comes up, keep the answer short, factual and polite.
+
+          Rule 161: when topic 161 comes up, keep the answer short, factual and polite.
+
+          Rule 162: when topic 162 comes up, keep the answer short, factual and polite.
+
+          Rule 163: when topic 163 comes up, keep the answer short, factual and polite.
+
+          Rule 164: when topic 164 comes up, keep the answer short, factual and polite.
+
+          Rule 165: when topic 165 comes up, keep the answer short, factual and polite.
+
+          Rule 166: when topic 166 comes up, keep the answer short, factual and polite.
+
+          Rule 167: when topic 167 comes up, keep the answer short, factual and polite.
+
+          Rule 168: when topic 168 comes up, keep the answer short, factual and polite.
+
+          Rule 169: when topic 169 comes up, keep the answer short, factual and polite.
+
+          Rule 170: when topic 170 comes up, keep the answer short, factual and polite.
+
+          Rule 171: when topic 171 comes up, keep the answer short, factual and polite.
+
+          Rule 172: when topic 172 comes up, keep the answer short, factual and polite.
+
+          Rule 173: when topic 173 comes up, keep the answer short, factual and polite.
+
+          Rule 174: when topic 174 comes up, keep the answer short, factual and polite.
+
+          Rule 175: when topic 175 comes up, keep the answer short, factual and polite.
+
+          Rule 176: when topic 176 comes up, keep the answer short, factual and polite.
+
+          Rule 177: when topic 177 comes up, keep the answer short, factual and polite.
+
+          Rule 178: when topic 178 comes up, keep the answer short, factual and polite.
+
+          Rule 179: when topic 179 comes up, keep the answer short, factual and polite.
+
+          Rule 180: when topic 180 comes up, keep the answer short, factual and polite.
+
+          Rule 181: when topic 181 comes up, keep the answer short, factual and polite.
+
+          Rule 182: when topic 182 comes up, keep the answer short, factual and polite.
+
+          Rule 183: when topic 183 comes up, keep the answer short, factual and polite.
+
+          Rule 184: when topic 184 comes up, keep the answer short, factual and polite.
+
+          Rule 185: when topic 185 comes up, keep the answer short, factual and polite.
+
+          Rule 186: when topic 186 comes up, keep the answer short, factual and polite.
+
+          Rule 187: when topic 187 comes up, keep the answer short, factual and polite.
+
+          Rule 188: when topic 188 comes up, keep the answer short, factual and polite.
+
+          Rule 189: when topic 189 comes up, keep the answer short, factual and polite.
+
+          Rule 190: when topic 190 comes up, keep the answer short, factual and polite.
+
+          Rule 191: when topic 191 comes up, keep the answer short, factual and polite.
+
+          Rule 192: when topic 192 comes up, keep the answer short, factual and polite.
+
+          Rule 193: when topic 193 comes up, keep the answer short, factual and polite.
+
+          Rule 194: when topic 194 comes up, keep the answer short, factual and polite.
+
+          Rule 195: when topic 195 comes up, keep the answer short, factual and polite.
+
+          Rule 196: when topic 196 comes up, keep the answer short, factual and polite.
+
+          Rule 197: when topic 197 comes up, keep the answer short, factual and polite.
+
+          Rule 198: when topic 198 comes up, keep the answer short, factual and polite.
+
+          Rule 199: when topic 199 comes up, keep the answer short, factual and polite.
+
+          Rule 200: when topic 200 comes up, keep the answer short, factual and polite.
+
+          Rule 201: when topic 201 comes up, keep the answer short, factual and polite.
+
+          Rule 202: when topic 202 comes up, keep the answer short, factual and polite.
+
+          Rule 203: when topic 203 comes up, keep the answer short, factual and polite.
+
+          Rule 204: when topic 204 comes up, keep the answer short, factual and polite.
+
+          Rule 205: when topic 205 comes up, keep the answer short, factual and polite.
+
+          Rule 206: when topic 206 comes up, keep the answer short, factual and polite.
+
+          Rule 207: when topic 207 comes up, keep the answer short, factual and polite.
+
+          Rule 208: when topic 208 comes up, keep the answer short, factual and polite.
+
+          Rule 209: when topic 209 comes up, keep the answer short, factual and polite.
+
+          Rule 210: when topic 210 comes up, keep the answer short, factual and polite.
+
+          Rule 211: when topic 211 comes up, keep the answer short, factual and polite.
+
+          Rule 212: when topic 212 comes up, keep the answer short, factual and polite.
+
+          Rule 213: when topic 213 comes up, keep the answer short, factual and polite.
+
+          Rule 214: when topic 214 comes up, keep the answer short, factual and polite.
+
+          Rule 215: when topic 215 comes up, keep the answer short, factual and polite.
+
+          Rule 216: when topic 216 comes up, keep the answer short, factual and polite.
+
+          Rule 217: when topic 217 comes up, keep the answer short, factual and polite.
+
+          Rule 218: when topic 218 comes up, keep the answer short, factual and polite.
+
+          Rule 219: when topic 219 comes up, keep the answer short, factual and polite.
+
+          Rule 220: when topic 220 comes up, keep the answer short, factual and polite.
+
+          Rule 221: when topic 221 comes up, keep the answer short, factual and polite.
+
+          Rule 222: when topic 222 comes up, keep the answer short, factual and polite.
+
+          Rule 223: when topic 223 comes up, keep the answer short, factual and polite.
+
+          Rule 224: when topic 224 comes up, keep the answer short, factual and polite.
+
+          Rule 225: when topic 225 comes up, keep the answer short, factual and polite.
+
+          Rule 226: when topic 226 comes up, keep the answer short, factual and polite.
+
+          Rule 227: when topic 227 comes up, keep the answer short, factual and polite.
+
+          Rule 228: when topic 228 comes up, keep the answer short, factual and polite.
+
+          Rule 229: when topic 229 comes up, keep the answer short, factual and polite.
+
+          Rule 230: when topic 230 comes up, keep the answer short, factual and polite.
+
+          Rule 231: when topic 231 comes up, keep the answer short, factual and polite.
+
+          Rule 232: when topic 232 comes up, keep the answer short, factual and polite.
+
+          Rule 233: when topic 233 comes up, keep the answer short, factual and polite.
+
+          Rule 234: when topic 234 comes up, keep the answer short, factual and polite.
+
+          Rule 235: when topic 235 comes up, keep the answer short, factual and polite.
+
+          Rule 236: when topic 236 comes up, keep the answer short, factual and polite.
+
+          Rule 237: when topic 237 comes up, keep the answer short, factual and polite.
+
+          Rule 238: when topic 238 comes up, keep the answer short, factual and polite.
+
+          Rule 239: when topic 239 comes up, keep the answer short, factual and polite.
+
+          Rule 240: when topic 240 comes up, keep the answer short, factual and polite.
+
+          Rule 241: when topic 241 comes up, keep the answer short, factual and polite.
+
+          Rule 242: when topic 242 comes up, keep the answer short, factual and polite.
+
+          Rule 243: when topic 243 comes up, keep the answer short, factual and polite.
+
+          Rule 244: when topic 244 comes up, keep the answer short, factual and polite.
+
+          Rule 245: when topic 245 comes up, keep the answer short, factual and polite.
+
+          Rule 246: when topic 246 comes up, keep the answer short, factual and polite.
+
+          Rule 247: when topic 247 comes up, keep the answer short, factual and polite.
+
+          Rule 248: when topic 248 comes up, keep the answer short, factual and polite.
+
+          Rule 249: when topic 249 comes up, keep the answer short, factual and polite.
+
+          Rule 250: when topic 250 comes up, keep the answer short, factual and polite.
+
+          Rule 251: when topic 251 comes up, keep the answer short, factual and polite.
+
+          Rule 252: when topic 252 comes up, keep the answer short, factual and polite.
+
+          Rule 253: when topic 253 comes up, keep the answer short, factual and polite.
+
+          Rule 254: when topic 254 comes up, keep the answer short, factual and polite.
+
+          Rule 255: when topic 255 comes up, keep the answer short, factual and polite.
+
+          Rule 256: when topic 256 comes up, keep the answer short, factual and polite.
+
+          Rule 257: when topic 257 comes up, keep the answer short, factual and polite.
+
+          Rule 258: when topic 258 comes up, keep the answer short, factual and polite.
+
+          Rule 259: when topic 259 comes up, keep the answer short, factual and polite.
+
+          Rule 260: when topic 260 comes up, keep the answer short, factual and polite.
+
+          Rule 261: when topic 261 comes up, keep the answer short, factual and polite.
+
+          Rule 262: when topic 262 comes up, keep the answer short, factual and polite.
+
+          Rule 263: when topic 263 comes up, keep the answer short, factual and polite.
+
+          Rule 264: when topic 264 comes up, keep the answer short, factual and polite.
+
+          Rule 265: when topic 265 comes up, keep the answer short, factual and polite.
+
+          Rule 266: when topic 266 comes up, keep the answer short, factual and polite.
+
+          Rule 267: when topic 267 comes up, keep the answer short, factual and polite.
+
+          Rule 268: when topic 268 comes up, keep the answer short, factual and polite.
+
+          Rule 269: when topic 269 comes up, keep the answer short, factual and polite.
+
+          Rule 270: when topic 270 comes up, keep the answer short, factual and polite.
+
+          Rule 271: when topic 271 comes up, keep the answer short, factual and polite.
+
+          Rule 272: when topic 272 comes up, keep the answer short, factual and polite.
+
+          Rule 273: when topic 273 comes up, keep the answer short, factual and polite.
+
+          Rule 274: when topic 274 comes up, keep the answer short, factual and polite.
+
+          Rule 275: when topic 275 comes up, keep the answer short, factual and polite.
+
+          Rule 276: when topic 276 comes up, keep the answer short, factual and polite.
+
+          Rule 277: when topic 277 comes up, keep the answer short, factual and polite.
+
+          Rule 278: when topic 278 comes up, keep the answer short, factual and polite.
+
+          Rule 279: when topic 279 comes up, keep the answer short, factual and polite.
+
+          Rule 280: when topic 280 comes up, keep the answer short, factual and polite.
+
+          Rule 281: when topic 281 comes up, keep the answer short, factual and polite.
+
+          Rule 282: when topic 282 comes up, keep the answer short, factual and polite.
+
+          Rule 283: when topic 283 comes up, keep the answer short, factual and polite.
+
+          Rule 284: when topic 284 comes up, keep the answer short, factual and polite.
+
+          Rule 285: when topic 285 comes up, keep the answer short, factual and polite.
+
+          Rule 286: when topic 286 comes up, keep the answer short, factual and polite.
+
+          Rule 287: when topic 287 comes up, keep the answer short, factual and polite.
+
+          Rule 288: when topic 288 comes up, keep the answer short, factual and polite.
+
+          Rule 289: when topic 289 comes up, keep the answer short, factual and polite.
+
+          Rule 290: when topic 290 comes up, keep the answer short, factual and polite.
+
+          Rule 291: when topic 291 comes up, keep the answer short, factual and polite.
+
+          Rule 292: when topic 292 comes up, keep the answer short, factual and polite.
+
+          Rule 293: when topic 293 comes up, keep the answer short, factual and polite.
+
+          Rule 294: when topic 294 comes up, keep the answer short, factual and polite.
+
+          Rule 295: when topic 295 comes up, keep the answer short, factual and polite.
+
+          Rule 296: when topic 296 comes up, keep the answer short, factual and polite.
+
+          Rule 297: when topic 297 comes up, keep the answer short, factual and polite.
+
+          Rule 298: when topic 298 comes up, keep the answer short, factual and polite.
+
+          Rule 299: when topic 299 comes up, keep the answer short, factual and polite.
+
+          Rule 300: when topic 300 comes up, keep the answer short, factual and polite.
+
+          Rule 301: when topic 301 comes up, keep the answer short, factual and polite.
+
+          Rule 302: when topic 302 comes up, keep the answer short, factual and polite.
+
+          Rule 303: when topic 303 comes up, keep the answer short, factual and polite.
+
+          Rule 304: when topic 304 comes up, keep the answer short, factual and polite.
+
+          Rule 305: when topic 305 comes up, keep the answer short, factual and polite.
+
+          Rule 306: when topic 306 comes up, keep the answer short, factual and polite.
+
+          Rule 307: when topic 307 comes up, keep the answer short, factual and polite.
+
+          Rule 308: when topic 308 comes up, keep the answer short, factual and polite.
+
+          Rule 309: when topic 309 comes up, keep the answer short, factual and polite.
+
+          Rule 310: when topic 310 comes up, keep the answer short, factual and polite.
+
+          Rule 311: when topic 311 comes up, keep the answer short, factual and polite.
+
+          Rule 312: when topic 312 comes up, keep the answer short, factual and polite.
+
+          Rule 313: when topic 313 comes up, keep the answer short, factual and polite.
+
+          Rule 314: when topic 314 comes up, keep the answer short, factual and polite.
+
+          Rule 315: when topic 315 comes up, keep the answer short, factual and polite.
+
+          Rule 316: when topic 316 comes up, keep the answer short, factual and polite.
+
+          Rule 317: when topic 317 comes up, keep the answer short, factual and polite.
+
+          Rule 318: when topic 318 comes up, keep the answer short, factual and polite.
+
+          Rule 319: when topic 319 comes up, keep the answer short, factual and polite.
+
+          Rule 320: when topic 320 comes up, keep the answer short, factual and polite.
+
+          Rule 321: when topic 321 comes up, keep the answer short, factual and polite.
+
+          Rule 322: when topic 322 comes up, keep the answer short, factual and polite.
+
+          Rule 323: when topic 323 comes up, keep the answer short, factual and polite.
+
+          Rule 324: when topic 324 comes up, keep the answer short, factual and polite.
+
+          Rule 325: when topic 325 comes up, keep the answer short, factual and polite.
+
+          Rule 326: when topic 326 comes up, keep the answer short, factual and polite.
+
+          Rule 327: when topic 327 comes up, keep the answer short, factual and polite.
+
+          Rule 328: when topic 328 comes up, keep the answer short, factual and polite.
+
+          Rule 329: when topic 329 comes up, keep the answer short, factual and polite.
+
+          Rule 330: when topic 330 comes up, keep the answer short, factual and polite.
+
+          Rule 331: when topic 331 comes up, keep the answer short, factual and polite.
+
+          Rule 332: when topic 332 comes up, keep the answer short, factual and polite.
+
+          Rule 333: when topic 333 comes up, keep the answer short, factual and polite.
+
+          Rule 334: when topic 334 comes up, keep the answer short, factual and polite.
+
+          Rule 335: when topic 335 comes up, keep the answer short, factual and polite.
+
+          Rule 336: when topic 336 comes up, keep the answer short, factual and polite.
+
+          Rule 337: when topic 337 comes up, keep the answer short, factual and polite.
+
+          Rule 338: when topic 338 comes up, keep the answer short, factual and polite.
+
+          Rule 339: when topic 339 comes up, keep the answer short, factual and polite.
+
+          Rule 340: when topic 340 comes up, keep the answer short, factual and polite.
+
+          Rule 341: when topic 341 comes up, keep the answer short, factual and polite.
+
+          Rule 342: when topic 342 comes up, keep the answer short, factual and polite.
+
+          Rule 343: when topic 343 comes up, keep the answer short, factual and polite.
+
+          Rule 344: when topic 344 comes up, keep the answer short, factual and polite.
+
+          Rule 345: when topic 345 comes up, keep the answer short, factual and polite.
+
+          Rule 346: when topic 346 comes up, keep the answer short, factual and polite.
+
+          Rule 347: when topic 347 comes up, keep the answer short, factual and polite.
+
+          Rule 348: when topic 348 comes up, keep the answer short, factual and polite.
+
+          Rule 349: when topic 349 comes up, keep the answer short, factual and polite.
+
+          Rule 350: when topic 350 comes up, keep the answer short, factual and polite.
+
+          Rule 351: when topic 351 comes up, keep the answer short, factual and polite.
+
+          Rule 352: when topic 352 comes up, keep the answer short, factual and polite.
+
+          Rule 353: when topic 353 comes up, keep the answer short, factual and polite.
+
+          Rule 354: when topic 354 comes up, keep the answer short, factual and polite.
+
+          Rule 355: when topic 355 comes up, keep the answer short, factual and polite.
+
+          Rule 356: when topic 356 comes up, keep the answer short, factual and polite.
+
+          Rule 357: when topic 357 comes up, keep the answer short, factual and polite.
+
+          Rule 358: when topic 358 comes up, keep the answer short, factual and polite.
+
+          Rule 359: when topic 359 comes up, keep the answer short, factual and polite.
+
+          Rule 360: when topic 360 comes up, keep the answer short, factual and polite.
+
+          Rule 361: when topic 361 comes up, keep the answer short, factual and polite.
+
+          Rule 362: when topic 362 comes up, keep the answer short, factual and polite.
+
+          Rule 363: when topic 363 comes up, keep the answer short, factual and polite.
+
+          Rule 364: when topic 364 comes up, keep the answer short, factual and polite.
+
+          Rule 365: when topic 365 comes up, keep the answer short, factual and polite.
+
+          Rule 366: when topic 366 comes up, keep the answer short, factual and polite.
+
+          Rule 367: when topic 367 comes up, keep the answer short, factual and polite.
+
+          Rule 368: when topic 368 comes up, keep the answer short, factual and polite.
+
+          Rule 369: when topic 369 comes up, keep the answer short, factual and polite.
+
+          Rule 370: when topic 370 comes up, keep the answer short, factual and polite.
+
+          Rule 371: when topic 371 comes up, keep the answer short, factual and polite.
+
+          Rule 372: when topic 372 comes up, keep the answer short, factual and polite.
+
+          Rule 373: when topic 373 comes up, keep the answer short, factual and polite.
+
+          Rule 374: when topic 374 comes up, keep the answer short, factual and polite.
+
+          Rule 375: when topic 375 comes up, keep the answer short, factual and polite.
+
+          Rule 376: when topic 376 comes up, keep the answer short, factual and polite.
+
+          Rule 377: when topic 377 comes up, keep the answer short, factual and polite.
+
+          Rule 378: when topic 378 comes up, keep the answer short, factual and polite.
+
+          Rule 379: when topic 379 comes up, keep the answer short, factual and polite.
+
+          Rule 380: when topic 380 comes up, keep the answer short, factual and polite.
+
+          Rule 381: when topic 381 comes up, keep the answer short, factual and polite.
+
+          Rule 382: when topic 382 comes up, keep the answer short, factual and polite.
+
+          Rule 383: when topic 383 comes up, keep the answer short, factual and polite.
+
+          Rule 384: when topic 384 comes up, keep the answer short, factual and polite.
+
+          Rule 385: when topic 385 comes up, keep the answer short, factual and polite.
+
+          Rule 386: when topic 386 comes up, keep the answer short, factual and polite.
+
+          Rule 387: when topic 387 comes up, keep the answer short, factual and polite.
+
+          Rule 388: when topic 388 comes up, keep the answer short, factual and polite.
+
+          Rule 389: when topic 389 comes up, keep the answer short, factual and polite.
+
+          Rule 390: when topic 390 comes up, keep the answer short, factual and polite.
+
+          Rule 391: when topic 391 comes up, keep the answer short, factual and polite.
+
+          Rule 392: when topic 392 comes up, keep the answer short, factual and polite.
+
+          Rule 393: when topic 393 comes up, keep the answer short, factual and polite.
+
+          Rule 394: when topic 394 comes up, keep the answer short, factual and polite.
+
+          Rule 395: when topic 395 comes up, keep the answer short, factual and polite.
+
+          Rule 396: when topic 396 comes up, keep the answer short, factual and polite.
+
+          Rule 397: when topic 397 comes up, keep the answer short, factual and polite.
+
+          Rule 398: when topic 398 comes up, keep the answer short, factual and polite.
+
+          Rule 399: when topic 399 comes up, keep the answer short, factual and polite.
+
+          Rule 400: when topic 400 comes up, keep the answer short, factual and polite.
+
+          Rule 401: when topic 401 comes up, keep the answer short, factual and polite.
+
+          Rule 402: when topic 402 comes up, keep the answer short, factual and polite.
+
+          Rule 403: when topic 403 comes up, keep the answer short, factual and polite.
+
+          Rule 404: when topic 404 comes up, keep the answer short, factual and polite.
+
+          Rule 405: when topic 405 comes up, keep the answer short, factual and polite.
+
+          Rule 406: when topic 406 comes up, keep the answer short, factual and polite.
+
+          Rule 407: when topic 407 comes up, keep the answer short, factual and polite.
+
+          Rule 408: when topic 408 comes up, keep the answer short, factual and polite.
+
+          Rule 409: when topic 409 comes up, keep the answer short, factual and polite.
+
+          Rule 410: when topic 410 comes up, keep the answer short, factual and polite.
+
+          Rule 411: when topic 411 comes up, keep the answer short, factual and polite.
+
+          Rule 412: when topic 412 comes up, keep the answer short, factual and polite.
+
+          Rule 413: when topic 413 comes up, keep the answer short, factual and polite.
+
+          Rule 414: when topic 414 comes up, keep the answer short, factual and polite.
+
+          Rule 415: when topic 415 comes up, keep the answer short, factual and polite.
+
+          Rule 416: when topic 416 comes up, keep the answer short, factual and polite.
+
+          Rule 417: when topic 417 comes up, keep the answer short, factual and polite.
+
+          Rule 418: when topic 418 comes up, keep the answer short, factual and polite.
+
+          Rule 419: when topic 419 comes up, keep the answer short, factual and polite.
+
+          Rule 420: when topic 420 comes up, keep the answer short, factual and polite.
+
+          Rule 421: when topic 421 comes up, keep the answer short, factual and polite.
+
+          Rule 422: when topic 422 comes up, keep the answer short, factual and polite.
+
+          Rule 423: when topic 423 comes up, keep the answer short, factual and polite.
+
+          Rule 424: when topic 424 comes up, keep the answer short, factual and polite.
+
+          Rule 425: when topic 425 comes up, keep the answer short, factual and polite.
+
+          Rule 426: when topic 426 comes up, keep the answer short, factual and polite.
+
+          Rule 427: when topic 427 comes up, keep the answer short, factual and polite.
+
+          Rule 428: when topic 428 comes up, keep the answer short, factual and polite.
+
+          Rule 429: when topic 429 comes up, keep the answer short, factual and polite.
+
+          Rule 430: when topic 430 comes up, keep the answer short, factual and polite.
+
+          Rule 431: when topic 431 comes up, keep the answer short, factual and polite.
+
+          Rule 432: when topic 432 comes up, keep the answer short, factual and polite.
+
+          Rule 433: when topic 433 comes up, keep the answer short, factual and polite.
+
+          Rule 434: when topic 434 comes up, keep the answer short, factual and polite.
+
+          Rule 435: when topic 435 comes up, keep the answer short, factual and polite.
+
+          Rule 436: when topic 436 comes up, keep the answer short, factual and polite.
+
+          Rule 437: when topic 437 comes up, keep the answer short, factual and polite.
+
+          Rule 438: when topic 438 comes up, keep the answer short, factual and polite.
+
+          Rule 439: when topic 439 comes up, keep the answer short, factual and polite.
+
+          Rule 440: when topic 440 comes up, keep the answer short, factual and polite.
+
+          Rule 441: when topic 441 comes up, keep the answer short, factual and polite.
+
+          Rule 442: when topic 442 comes up, keep the answer short, factual and polite.
+
+          Rule 443: when topic 443 comes up, keep the answer short, factual and polite.
+
+          Rule 444: when topic 444 comes up, keep the answer short, factual and polite.
+
+          Rule 445: when topic 445 comes up, keep the answer short, factual and polite.
+
+          Rule 446: when topic 446 comes up, keep the answer short, factual and polite.
+
+          Rule 447: when topic 447 comes up, keep the answer short, factual and polite.
+
+          Rule 448: when topic 448 comes up, keep the answer short, factual and polite.
+
+          Rule 449: when topic 449 comes up, keep the answer short, factual and polite.
+
+          Rule 450: when topic 450 comes up, keep the answer short, factual and polite.
+
+          Rule 451: when topic 451 comes up, keep the answer short, factual and polite.
+
+          Rule 452: when topic 452 comes up, keep the answer short, factual and polite.
+
+          Rule 453: when topic 453 comes up, keep the answer short, factual and polite.
+
+          Rule 454: when topic 454 comes up, keep the answer short, factual and polite.
+
+          Rule 455: when topic 455 comes up, keep the answer short, factual and polite.
+
+          Rule 456: when topic 456 comes up, keep the answer short, factual and polite.
+
+          Rule 457: when topic 457 comes up, keep the answer short, factual and polite.
+
+          Rule 458: when topic 458 comes up, keep the answer short, factual and polite.
+
+          Rule 459: when topic 459 comes up, keep the answer short, factual and polite.
+
+          Rule 460: when topic 460 comes up, keep the answer short, factual and polite.
+
+          Rule 461: when topic 461 comes up, keep the answer short, factual and polite.
+
+          Rule 462: when topic 462 comes up, keep the answer short, factual and polite.
+
+          Rule 463: when topic 463 comes up, keep the answer short, factual and polite.
+
+          Rule 464: when topic 464 comes up, keep the answer short, factual and polite.
+
+          Rule 465: when topic 465 comes up, keep the answer short, factual and polite.
+
+          Rule 466: when topic 466 comes up, keep the answer short, factual and polite.
+
+          Rule 467: when topic 467 comes up, keep the answer short, factual and polite.
+
+          Rule 468: when topic 468 comes up, keep the answer short, factual and polite.
+
+          Rule 469: when topic 469 comes up, keep the answer short, factual and polite.
+
+          Rule 470: when topic 470 comes up, keep the answer short, factual and polite.
+
+          Rule 471: when topic 471 comes up, keep the answer short, factual and polite.
+
+          Rule 472: when topic 472 comes up, keep the answer short, factual and polite.
+
+          Rule 473: when topic 473 comes up, keep the answer short, factual and polite.
+
+          Rule 474: when topic 474 comes up, keep the answer short, factual and polite.
+
+          Rule 475: when topic 475 comes up, keep the answer short, factual and polite.
+
+          Rule 476: when topic 476 comes up, keep the answer short, factual and polite.
+
+          Rule 477: when topic 477 comes up, keep the answer short, factual and polite.
+
+          Rule 478: when topic 478 comes up, keep the answer short, factual and polite.
+
+          Rule 479: when topic 479 comes up, keep the answer short, factual and polite.
+
+          Rule 480: when topic 480 comes up, keep the answer short, factual and polite.
+
+          Rule 481: when topic 481 comes up, keep the answer short, factual and polite.
+
+          Rule 482: when topic 482 comes up, keep the answer short, factual and polite.
+
+          Rule 483: when topic 483 comes up, keep the answer short, factual and polite.
+
+          Rule 484: when topic 484 comes up, keep the answer short, factual and polite.
+
+          Rule 485: when topic 485 comes up, keep the answer short, factual and polite.
+
+          Rule 486: when topic 486 comes up, keep the answer short, factual and polite.
+
+          Rule 487: when topic 487 comes up, keep the answer short, factual and polite.
+
+          Rule 488: when topic 488 comes up, keep the answer short, factual and polite.
+
+          Rule 489: when topic 489 comes up, keep the answer short, factual and polite.
+
+          Rule 490: when topic 490 comes up, keep the answer short, factual and polite.
+
+          Rule 491: when topic 491 comes up, keep the answer short, factual and polite.
+
+          Rule 492: when topic 492 comes up, keep the answer short, factual and polite.
+
+          Rule 493: when topic 493 comes up, keep the answer short, factual and polite.
+
+          Rule 494: when topic 494 comes up, keep the answer short, factual and polite.
+
+          Rule 495: when topic 495 comes up, keep the answer short, factual and polite.
+
+          Rule 496: when topic 496 comes up, keep the answer short, factual and polite.
+
+          Rule 497: when topic 497 comes up, keep the answer short, factual and polite.
+
+          Rule 498: when topic 498 comes up, keep the answer short, factual and polite.
+
+          Rule 499: when topic 499 comes up, keep the answer short, factual and polite.
+
+          Rule 500: when topic 500 comes up, keep the answer short, factual and polite.'
+        cache_control:
+          type: ephemeral
+    method: POST
+    url: https://api.anthropic.com/v1/messages
+    headers:
+      accept: application/json
+      content-type: application/json
+      anthropic-version: '2026-10-21'
+  response:
+    body:
+      id: msg_01wqNbVoydMtN1XgDBy4nA8X
+      type: message
+      role: assistant
+      model: claude-haiku-5-5
+      content:
+      - type: text
+        text: ok
+      stop_reason: end_turn
+      stop_sequence: null
+      stop_details: null
+      container: null
+      diagnostics: null
+      usage:
+        cache_creation:
+          ephemeral_1h_input_tokens: 0
+          ephemeral_5m_input_tokens: 12516
+        cache_creation_input_tokens: 12516
+        cache_read_input_tokens: 0
+        inference_geo: global
+        input_tokens: 14
+        output_tokens: 4
+        output_tokens_details:
+          thinking_tokens: 0
+        server_tool_use: null
+        service_tier: standard
+        speed: standard
+    status: 200
+    headers:
+      content-type: application/json
+      request-id: req_011CitNMGt1lbYPPQjraOrc5
+  authored: true
+- request:
+    body:
+      max_tokens: 64
+      messages:
+      - role: user
+        content:
+        - type: text
+          text: 'Reply with the single word: ok'
+      model: claude-haiku-5-5
+      system:
+      - type: text
+        text: 'You are a style checker. Apply these numbered house rules.
+
+          Rule 001: when topic 1 comes up, keep the answer short, factual and polite.
+
+          Rule 002: when topic 2 comes up, keep the answer short, factual and polite.
+
+          Rule 003: when topic 3 comes up, keep the answer short, factual and polite.
+
+          Rule 004: when topic 4 comes up, keep the answer short, factual and polite.
+
+          Rule 005: when topic 5 comes up, keep the answer short, factual and polite.
+
+          Rule 006: when topic 6 comes up, keep the answer short, factual and polite.
+
+          Rule 007: when topic 7 comes up, keep the answer short, factual and polite.
+
+          Rule 008: when topic 8 comes up, keep the answer short, factual and polite.
+
+          Rule 009: when topic 9 comes up, keep the answer short, factual and polite.
+
+          Rule 010: when topic 10 comes up, keep the answer short, factual and polite.
+
+          Rule 011: when topic 11 comes up, keep the answer short, factual and polite.
+
+          Rule 012: when topic 12 comes up, keep the answer short, factual and polite.
+
+          Rule 013: when topic 13 comes up, keep the answer short, factual and polite.
+
+          Rule 014: when topic 14 comes up, keep the answer short, factual and polite.
+
+          Rule 015: when topic 15 comes up, keep the answer short, factual and polite.
+
+          Rule 016: when topic 16 comes up, keep the answer short, factual and polite.
+
+          Rule 017: when topic 17 comes up, keep the answer short, factual and polite.
+
+          Rule 018: when topic 18 comes up, keep the answer short, factual and polite.
+
+          Rule 019: when topic 19 comes up, keep the answer short, factual and polite.
+
+          Rule 020: when topic 20 comes up, keep the answer short, factual and polite.
+
+          Rule 021: when topic 21 comes up, keep the answer short, factual and polite.
+
+          Rule 022: when topic 22 comes up, keep the answer short, factual and polite.
+
+          Rule 023: when topic 23 comes up, keep the answer short, factual and polite.
+
+          Rule 024: when topic 24 comes up, keep the answer short, factual and polite.
+
+          Rule 025: when topic 25 comes up, keep the answer short, factual and polite.
+
+          Rule 026: when topic 26 comes up, keep the answer short, factual and polite.
+
+          Rule 027: when topic 27 comes up, keep the answer short, factual and polite.
+
+          Rule 028: when topic 28 comes up, keep the answer short, factual and polite.
+
+          Rule 029: when topic 29 comes up, keep the answer short, factual and polite.
+
+          Rule 030: when topic 30 comes up, keep the answer short, factual and polite.
+
+          Rule 031: when topic 31 comes up, keep the answer short, factual and polite.
+
+          Rule 032: when topic 32 comes up, keep the answer short, factual and polite.
+
+          Rule 033: when topic 33 comes up, keep the answer short, factual and polite.
+
+          Rule 034: when topic 34 comes up, keep the answer short, factual and polite.
+
+          Rule 035: when topic 35 comes up, keep the answer short, factual and polite.
+
+          Rule 036: when topic 36 comes up, keep the answer short, factual and polite.
+
+          Rule 037: when topic 37 comes up, keep the answer short, factual and polite.
+
+          Rule 038: when topic 38 comes up, keep the answer short, factual and polite.
+
+          Rule 039: when topic 39 comes up, keep the answer short, factual and polite.
+
+          Rule 040: when topic 40 comes up, keep the answer short, factual and polite.
+
+          Rule 041: when topic 41 comes up, keep the answer short, factual and polite.
+
+          Rule 042: when topic 42 comes up, keep the answer short, factual and polite.
+
+          Rule 043: when topic 43 comes up, keep the answer short, factual and polite.
+
+          Rule 044: when topic 44 comes up, keep the answer short, factual and polite.
+
+          Rule 045: when topic 45 comes up, keep the answer short, factual and polite.
+
+          Rule 046: when topic 46 comes up, keep the answer short, factual and polite.
+
+          Rule 047: when topic 47 comes up, keep the answer short, factual and polite.
+
+          Rule 048: when topic 48 comes up, keep the answer short, factual and polite.
+
+          Rule 049: when topic 49 comes up, keep the answer short, factual and polite.
+
+          Rule 050: when topic 50 comes up, keep the answer short, factual and polite.
+
+          Rule 051: when topic 51 comes up, keep the answer short, factual and polite.
+
+          Rule 052: when topic 52 comes up, keep the answer short, factual and polite.
+
+          Rule 053: when topic 53 comes up, keep the answer short, factual and polite.
+
+          Rule 054: when topic 54 comes up, keep the answer short, factual and polite.
+
+          Rule 055: when topic 55 comes up, keep the answer short, factual and polite.
+
+          Rule 056: when topic 56 comes up, keep the answer short, factual and polite.
+
+          Rule 057: when topic 57 comes up, keep the answer short, factual and polite.
+
+          Rule 058: when topic 58 comes up, keep the answer short, factual and polite.
+
+          Rule 059: when topic 59 comes up, keep the answer short, factual and polite.
+
+          Rule 060: when topic 60 comes up, keep the answer short, factual and polite.
+
+          Rule 061: when topic 61 comes up, keep the answer short, factual and polite.
+
+          Rule 062: when topic 62 comes up, keep the answer short, factual and polite.
+
+          Rule 063: when topic 63 comes up, keep the answer short, factual and polite.
+
+          Rule 064: when topic 64 comes up, keep the answer short, factual and polite.
+
+          Rule 065: when topic 65 comes up, keep the answer short, factual and polite.
+
+          Rule 066: when topic 66 comes up, keep the answer short, factual and polite.
+
+          Rule 067: when topic 67 comes up, keep the answer short, factual and polite.
+
+          Rule 068: when topic 68 comes up, keep the answer short, factual and polite.
+
+          Rule 069: when topic 69 comes up, keep the answer short, factual and polite.
+
+          Rule 070: when topic 70 comes up, keep the answer short, factual and polite.
+
+          Rule 071: when topic 71 comes up, keep the answer short, factual and polite.
+
+          Rule 072: when topic 72 comes up, keep the answer short, factual and polite.
+
+          Rule 073: when topic 73 comes up, keep the answer short, factual and polite.
+
+          Rule 074: when topic 74 comes up, keep the answer short, factual and polite.
+
+          Rule 075: when topic 75 comes up, keep the answer short, factual and polite.
+
+          Rule 076: when topic 76 comes up, keep the answer short, factual and polite.
+
+          Rule 077: when topic 77 comes up, keep the answer short, factual and polite.
+
+          Rule 078: when topic 78 comes up, keep the answer short, factual and polite.
+
+          Rule 079: when topic 79 comes up, keep the answer short, factual and polite.
+
+          Rule 080: when topic 80 comes up, keep the answer short, factual and polite.
+
+          Rule 081: when topic 81 comes up, keep the answer short, factual and polite.
+
+          Rule 082: when topic 82 comes up, keep the answer short, factual and polite.
+
+          Rule 083: when topic 83 comes up, keep the answer short, factual and polite.
+
+          Rule 084: when topic 84 comes up, keep the answer short, factual and polite.
+
+          Rule 085: when topic 85 comes up, keep the answer short, factual and polite.
+
+          Rule 086: when topic 86 comes up, keep the answer short, factual and polite.
+
+          Rule 087: when topic 87 comes up, keep the answer short, factual and polite.
+
+          Rule 088: when topic 88 comes up, keep the answer short, factual and polite.
+
+          Rule 089: when topic 89 comes up, keep the answer short, factual and polite.
+
+          Rule 090: when topic 90 comes up, keep the answer short, factual and polite.
+
+          Rule 091: when topic 91 comes up, keep the answer short, factual and polite.
+
+          Rule 092: when topic 92 comes up, keep the answer short, factual and polite.
+
+          Rule 093: when topic 93 comes up, keep the answer short, factual and polite.
+
+          Rule 094: when topic 94 comes up, keep the answer short, factual and polite.
+
+          Rule 095: when topic 95 comes up, keep the answer short, factual and polite.
+
+          Rule 096: when topic 96 comes up, keep the answer short, factual and polite.
+
+          Rule 097: when topic 97 comes up, keep the answer short, factual and polite.
+
+          Rule 098: when topic 98 comes up, keep the answer short, factual and polite.
+
+          Rule 099: when topic 99 comes up, keep the answer short, factual and polite.
+
+          Rule 100: when topic 100 comes up, keep the answer short, factual and polite.
+
+          Rule 101: when topic 101 comes up, keep the answer short, factual and polite.
+
+          Rule 102: when topic 102 comes up, keep the answer short, factual and polite.
+
+          Rule 103: when topic 103 comes up, keep the answer short, factual and polite.
+
+          Rule 104: when topic 104 comes up, keep the answer short, factual and polite.
+
+          Rule 105: when topic 105 comes up, keep the answer short, factual and polite.
+
+          Rule 106: when topic 106 comes up, keep the answer short, factual and polite.
+
+          Rule 107: when topic 107 comes up, keep the answer short, factual and polite.
+
+          Rule 108: when topic 108 comes up, keep the answer short, factual and polite.
+
+          Rule 109: when topic 109 comes up, keep the answer short, factual and polite.
+
+          Rule 110: when topic 110 comes up, keep the answer short, factual and polite.
+
+          Rule 111: when topic 111 comes up, keep the answer short, factual and polite.
+
+          Rule 112: when topic 112 comes up, keep the answer short, factual and polite.
+
+          Rule 113: when topic 113 comes up, keep the answer short, factual and polite.
+
+          Rule 114: when topic 114 comes up, keep the answer short, factual and polite.
+
+          Rule 115: when topic 115 comes up, keep the answer short, factual and polite.
+
+          Rule 116: when topic 116 comes up, keep the answer short, factual and polite.
+
+          Rule 117: when topic 117 comes up, keep the answer short, factual and polite.
+
+          Rule 118: when topic 118 comes up, keep the answer short, factual and polite.
+
+          Rule 119: when topic 119 comes up, keep the answer short, factual and polite.
+
+          Rule 120: when topic 120 comes up, keep the answer short, factual and polite.
+
+          Rule 121: when topic 121 comes up, keep the answer short, factual and polite.
+
+          Rule 122: when topic 122 comes up, keep the answer short, factual and polite.
+
+          Rule 123: when topic 123 comes up, keep the answer short, factual and polite.
+
+          Rule 124: when topic 124 comes up, keep the answer short, factual and polite.
+
+          Rule 125: when topic 125 comes up, keep the answer short, factual and polite.
+
+          Rule 126: when topic 126 comes up, keep the answer short, factual and polite.
+
+          Rule 127: when topic 127 comes up, keep the answer short, factual and polite.
+
+          Rule 128: when topic 128 comes up, keep the answer short, factual and polite.
+
+          Rule 129: when topic 129 comes up, keep the answer short, factual and polite.
+
+          Rule 130: when topic 130 comes up, keep the answer short, factual and polite.
+
+          Rule 131: when topic 131 comes up, keep the answer short, factual and polite.
+
+          Rule 132: when topic 132 comes up, keep the answer short, factual and polite.
+
+          Rule 133: when topic 133 comes up, keep the answer short, factual and polite.
+
+          Rule 134: when topic 134 comes up, keep the answer short, factual and polite.
+
+          Rule 135: when topic 135 comes up, keep the answer short, factual and polite.
+
+          Rule 136: when topic 136 comes up, keep the answer short, factual and polite.
+
+          Rule 137: when topic 137 comes up, keep the answer short, factual and polite.
+
+          Rule 138: when topic 138 comes up, keep the answer short, factual and polite.
+
+          Rule 139: when topic 139 comes up, keep the answer short, factual and polite.
+
+          Rule 140: when topic 140 comes up, keep the answer short, factual and polite.
+
+          Rule 141: when topic 141 comes up, keep the answer short, factual and polite.
+
+          Rule 142: when topic 142 comes up, keep the answer short, factual and polite.
+
+          Rule 143: when topic 143 comes up, keep the answer short, factual and polite.
+
+          Rule 144: when topic 144 comes up, keep the answer short, factual and polite.
+
+          Rule 145: when topic 145 comes up, keep the answer short, factual and polite.
+
+          Rule 146: when topic 146 comes up, keep the answer short, factual and polite.
+
+          Rule 147: when topic 147 comes up, keep the answer short, factual and polite.
+
+          Rule 148: when topic 148 comes up, keep the answer short, factual and polite.
+
+          Rule 149: when topic 149 comes up, keep the answer short, factual and polite.
+
+          Rule 150: when topic 150 comes up, keep the answer short, factual and polite.
+
+          Rule 151: when topic 151 comes up, keep the answer short, factual and polite.
+
+          Rule 152: when topic 152 comes up, keep the answer short, factual and polite.
+
+          Rule 153: when topic 153 comes up, keep the answer short, factual and polite.
+
+          Rule 154: when topic 154 comes up, keep the answer short, factual and polite.
+
+          Rule 155: when topic 155 comes up, keep the answer short, factual and polite.
+
+          Rule 156: when topic 156 comes up, keep the answer short, factual and polite.
+
+          Rule 157: when topic 157 comes up, keep the answer short, factual and polite.
+
+          Rule 158: when topic 158 comes up, keep the answer short, factual and polite.
+
+          Rule 159: when topic 159 comes up, keep the answer short, factual and polite.
+
+          Rule 160: when topic 160 comes up, keep the answer short, factual and polite.
+
+          Rule 161: when topic 161 comes up, keep the answer short, factual and polite.
+
+          Rule 162: when topic 162 comes up, keep the answer short, factual and polite.
+
+          Rule 163: when topic 163 comes up, keep the answer short, factual and polite.
+
+          Rule 164: when topic 164 comes up, keep the answer short, factual and polite.
+
+          Rule 165: when topic 165 comes up, keep the answer short, factual and polite.
+
+          Rule 166: when topic 166 comes up, keep the answer short, factual and polite.
+
+          Rule 167: when topic 167 comes up, keep the answer short, factual and polite.
+
+          Rule 168: when topic 168 comes up, keep the answer short, factual and polite.
+
+          Rule 169: when topic 169 comes up, keep the answer short, factual and polite.
+
+          Rule 170: when topic 170 comes up, keep the answer short, factual and polite.
+
+          Rule 171: when topic 171 comes up, keep the answer short, factual and polite.
+
+          Rule 172: when topic 172 comes up, keep the answer short, factual and polite.
+
+          Rule 173: when topic 173 comes up, keep the answer short, factual and polite.
+
+          Rule 174: when topic 174 comes up, keep the answer short, factual and polite.
+
+          Rule 175: when topic 175 comes up, keep the answer short, factual and polite.
+
+          Rule 176: when topic 176 comes up, keep the answer short, factual and polite.
+
+          Rule 177: when topic 177 comes up, keep the answer short, factual and polite.
+
+          Rule 178: when topic 178 comes up, keep the answer short, factual and polite.
+
+          Rule 179: when topic 179 comes up, keep the answer short, factual and polite.
+
+          Rule 180: when topic 180 comes up, keep the answer short, factual and polite.
+
+          Rule 181: when topic 181 comes up, keep the answer short, factual and polite.
+
+          Rule 182: when topic 182 comes up, keep the answer short, factual and polite.
+
+          Rule 183: when topic 183 comes up, keep the answer short, factual and polite.
+
+          Rule 184: when topic 184 comes up, keep the answer short, factual and polite.
+
+          Rule 185: when topic 185 comes up, keep the answer short, factual and polite.
+
+          Rule 186: when topic 186 comes up, keep the answer short, factual and polite.
+
+          Rule 187: when topic 187 comes up, keep the answer short, factual and polite.
+
+          Rule 188: when topic 188 comes up, keep the answer short, factual and polite.
+
+          Rule 189: when topic 189 comes up, keep the answer short, factual and polite.
+
+          Rule 190: when topic 190 comes up, keep the answer short, factual and polite.
+
+          Rule 191: when topic 191 comes up, keep the answer short, factual and polite.
+
+          Rule 192: when topic 192 comes up, keep the answer short, factual and polite.
+
+          Rule 193: when topic 193 comes up, keep the answer short, factual and polite.
+
+          Rule 194: when topic 194 comes up, keep the answer short, factual and polite.
+
+          Rule 195: when topic 195 comes up, keep the answer short, factual and polite.
+
+          Rule 196: when topic 196 comes up, keep the answer short, factual and polite.
+
+          Rule 197: when topic 197 comes up, keep the answer short, factual and polite.
+
+          Rule 198: when topic 198 comes up, keep the answer short, factual and polite.
+
+          Rule 199: when topic 199 comes up, keep the answer short, factual and polite.
+
+          Rule 200: when topic 200 comes up, keep the answer short, factual and polite.
+
+          Rule 201: when topic 201 comes up, keep the answer short, factual and polite.
+
+          Rule 202: when topic 202 comes up, keep the answer short, factual and polite.
+
+          Rule 203: when topic 203 comes up, keep the answer short, factual and polite.
+
+          Rule 204: when topic 204 comes up, keep the answer short, factual and polite.
+
+          Rule 205: when topic 205 comes up, keep the answer short, factual and polite.
+
+          Rule 206: when topic 206 comes up, keep the answer short, factual and polite.
+
+          Rule 207: when topic 207 comes up, keep the answer short, factual and polite.
+
+          Rule 208: when topic 208 comes up, keep the answer short, factual and polite.
+
+          Rule 209: when topic 209 comes up, keep the answer short, factual and polite.
+
+          Rule 210: when topic 210 comes up, keep the answer short, factual and polite.
+
+          Rule 211: when topic 211 comes up, keep the answer short, factual and polite.
+
+          Rule 212: when topic 212 comes up, keep the answer short, factual and polite.
+
+          Rule 213: when topic 213 comes up, keep the answer short, factual and polite.
+
+          Rule 214: when topic 214 comes up, keep the answer short, factual and polite.
+
+          Rule 215: when topic 215 comes up, keep the answer short, factual and polite.
+
+          Rule 216: when topic 216 comes up, keep the answer short, factual and polite.
+
+          Rule 217: when topic 217 comes up, keep the answer short, factual and polite.
+
+          Rule 218: when topic 218 comes up, keep the answer short, factual and polite.
+
+          Rule 219: when topic 219 comes up, keep the answer short, factual and polite.
+
+          Rule 220: when topic 220 comes up, keep the answer short, factual and polite.
+
+          Rule 221: when topic 221 comes up, keep the answer short, factual and polite.
+
+          Rule 222: when topic 222 comes up, keep the answer short, factual and polite.
+
+          Rule 223: when topic 223 comes up, keep the answer short, factual and polite.
+
+          Rule 224: when topic 224 comes up, keep the answer short, factual and polite.
+
+          Rule 225: when topic 225 comes up, keep the answer short, factual and polite.
+
+          Rule 226: when topic 226 comes up, keep the answer short, factual and polite.
+
+          Rule 227: when topic 227 comes up, keep the answer short, factual and polite.
+
+          Rule 228: when topic 228 comes up, keep the answer short, factual and polite.
+
+          Rule 229: when topic 229 comes up, keep the answer short, factual and polite.
+
+          Rule 230: when topic 230 comes up, keep the answer short, factual and polite.
+
+          Rule 231: when topic 231 comes up, keep the answer short, factual and polite.
+
+          Rule 232: when topic 232 comes up, keep the answer short, factual and polite.
+
+          Rule 233: when topic 233 comes up, keep the answer short, factual and polite.
+
+          Rule 234: when topic 234 comes up, keep the answer short, factual and polite.
+
+          Rule 235: when topic 235 comes up, keep the answer short, factual and polite.
+
+          Rule 236: when topic 236 comes up, keep the answer short, factual and polite.
+
+          Rule 237: when topic 237 comes up, keep the answer short, factual and polite.
+
+          Rule 238: when topic 238 comes up, keep the answer short, factual and polite.
+
+          Rule 239: when topic 239 comes up, keep the answer short, factual and polite.
+
+          Rule 240: when topic 240 comes up, keep the answer short, factual and polite.
+
+          Rule 241: when topic 241 comes up, keep the answer short, factual and polite.
+
+          Rule 242: when topic 242 comes up, keep the answer short, factual and polite.
+
+          Rule 243: when topic 243 comes up, keep the answer short, factual and polite.
+
+          Rule 244: when topic 244 comes up, keep the answer short, factual and polite.
+
+          Rule 245: when topic 245 comes up, keep the answer short, factual and polite.
+
+          Rule 246: when topic 246 comes up, keep the answer short, factual and polite.
+
+          Rule 247: when topic 247 comes up, keep the answer short, factual and polite.
+
+          Rule 248: when topic 248 comes up, keep the answer short, factual and polite.
+
+          Rule 249: when topic 249 comes up, keep the answer short, factual and polite.
+
+          Rule 250: when topic 250 comes up, keep the answer short, factual and polite.
+
+          Rule 251: when topic 251 comes up, keep the answer short, factual and polite.
+
+          Rule 252: when topic 252 comes up, keep the answer short, factual and polite.
+
+          Rule 253: when topic 253 comes up, keep the answer short, factual and polite.
+
+          Rule 254: when topic 254 comes up, keep the answer short, factual and polite.
+
+          Rule 255: when topic 255 comes up, keep the answer short, factual and polite.
+
+          Rule 256: when topic 256 comes up, keep the answer short, factual and polite.
+
+          Rule 257: when topic 257 comes up, keep the answer short, factual and polite.
+
+          Rule 258: when topic 258 comes up, keep the answer short, factual and polite.
+
+          Rule 259: when topic 259 comes up, keep the answer short, factual and polite.
+
+          Rule 260: when topic 260 comes up, keep the answer short, factual and polite.
+
+          Rule 261: when topic 261 comes up, keep the answer short, factual and polite.
+
+          Rule 262: when topic 262 comes up, keep the answer short, factual and polite.
+
+          Rule 263: when topic 263 comes up, keep the answer short, factual and polite.
+
+          Rule 264: when topic 264 comes up, keep the answer short, factual and polite.
+
+          Rule 265: when topic 265 comes up, keep the answer short, factual and polite.
+
+          Rule 266: when topic 266 comes up, keep the answer short, factual and polite.
+
+          Rule 267: when topic 267 comes up, keep the answer short, factual and polite.
+
+          Rule 268: when topic 268 comes up, keep the answer short, factual and polite.
+
+          Rule 269: when topic 269 comes up, keep the answer short, factual and polite.
+
+          Rule 270: when topic 270 comes up, keep the answer short, factual and polite.
+
+          Rule 271: when topic 271 comes up, keep the answer short, factual and polite.
+
+          Rule 272: when topic 272 comes up, keep the answer short, factual and polite.
+
+          Rule 273: when topic 273 comes up, keep the answer short, factual and polite.
+
+          Rule 274: when topic 274 comes up, keep the answer short, factual and polite.
+
+          Rule 275: when topic 275 comes up, keep the answer short, factual and polite.
+
+          Rule 276: when topic 276 comes up, keep the answer short, factual and polite.
+
+          Rule 277: when topic 277 comes up, keep the answer short, factual and polite.
+
+          Rule 278: when topic 278 comes up, keep the answer short, factual and polite.
+
+          Rule 279: when topic 279 comes up, keep the answer short, factual and polite.
+
+          Rule 280: when topic 280 comes up, keep the answer short, factual and polite.
+
+          Rule 281: when topic 281 comes up, keep the answer short, factual and polite.
+
+          Rule 282: when topic 282 comes up, keep the answer short, factual and polite.
+
+          Rule 283: when topic 283 comes up, keep the answer short, factual and polite.
+
+          Rule 284: when topic 284 comes up, keep the answer short, factual and polite.
+
+          Rule 285: when topic 285 comes up, keep the answer short, factual and polite.
+
+          Rule 286: when topic 286 comes up, keep the answer short, factual and polite.
+
+          Rule 287: when topic 287 comes up, keep the answer short, factual and polite.
+
+          Rule 288: when topic 288 comes up, keep the answer short, factual and polite.
+
+          Rule 289: when topic 289 comes up, keep the answer short, factual and polite.
+
+          Rule 290: when topic 290 comes up, keep the answer short, factual and polite.
+
+          Rule 291: when topic 291 comes up, keep the answer short, factual and polite.
+
+          Rule 292: when topic 292 comes up, keep the answer short, factual and polite.
+
+          Rule 293: when topic 293 comes up, keep the answer short, factual and polite.
+
+          Rule 294: when topic 294 comes up, keep the answer short, factual and polite.
+
+          Rule 295: when topic 295 comes up, keep the answer short, factual and polite.
+
+          Rule 296: when topic 296 comes up, keep the answer short, factual and polite.
+
+          Rule 297: when topic 297 comes up, keep the answer short, factual and polite.
+
+          Rule 298: when topic 298 comes up, keep the answer short, factual and polite.
+
+          Rule 299: when topic 299 comes up, keep the answer short, factual and polite.
+
+          Rule 300: when topic 300 comes up, keep the answer short, factual and polite.
+
+          Rule 301: when topic 301 comes up, keep the answer short, factual and polite.
+
+          Rule 302: when topic 302 comes up, keep the answer short, factual and polite.
+
+          Rule 303: when topic 303 comes up, keep the answer short, factual and polite.
+
+          Rule 304: when topic 304 comes up, keep the answer short, factual and polite.
+
+          Rule 305: when topic 305 comes up, keep the answer short, factual and polite.
+
+          Rule 306: when topic 306 comes up, keep the answer short, factual and polite.
+
+          Rule 307: when topic 307 comes up, keep the answer short, factual and polite.
+
+          Rule 308: when topic 308 comes up, keep the answer short, factual and polite.
+
+          Rule 309: when topic 309 comes up, keep the answer short, factual and polite.
+
+          Rule 310: when topic 310 comes up, keep the answer short, factual and polite.
+
+          Rule 311: when topic 311 comes up, keep the answer short, factual and polite.
+
+          Rule 312: when topic 312 comes up, keep the answer short, factual and polite.
+
+          Rule 313: when topic 313 comes up, keep the answer short, factual and polite.
+
+          Rule 314: when topic 314 comes up, keep the answer short, factual and polite.
+
+          Rule 315: when topic 315 comes up, keep the answer short, factual and polite.
+
+          Rule 316: when topic 316 comes up, keep the answer short, factual and polite.
+
+          Rule 317: when topic 317 comes up, keep the answer short, factual and polite.
+
+          Rule 318: when topic 318 comes up, keep the answer short, factual and polite.
+
+          Rule 319: when topic 319 comes up, keep the answer short, factual and polite.
+
+          Rule 320: when topic 320 comes up, keep the answer short, factual and polite.
+
+          Rule 321: when topic 321 comes up, keep the answer short, factual and polite.
+
+          Rule 322: when topic 322 comes up, keep the answer short, factual and polite.
+
+          Rule 323: when topic 323 comes up, keep the answer short, factual and polite.
+
+          Rule 324: when topic 324 comes up, keep the answer short, factual and polite.
+
+          Rule 325: when topic 325 comes up, keep the answer short, factual and polite.
+
+          Rule 326: when topic 326 comes up, keep the answer short, factual and polite.
+
+          Rule 327: when topic 327 comes up, keep the answer short, factual and polite.
+
+          Rule 328: when topic 328 comes up, keep the answer short, factual and polite.
+
+          Rule 329: when topic 329 comes up, keep the answer short, factual and polite.
+
+          Rule 330: when topic 330 comes up, keep the answer short, factual and polite.
+
+          Rule 331: when topic 331 comes up, keep the answer short, factual and polite.
+
+          Rule 332: when topic 332 comes up, keep the answer short, factual and polite.
+
+          Rule 333: when topic 333 comes up, keep the answer short, factual and polite.
+
+          Rule 334: when topic 334 comes up, keep the answer short, factual and polite.
+
+          Rule 335: when topic 335 comes up, keep the answer short, factual and polite.
+
+          Rule 336: when topic 336 comes up, keep the answer short, factual and polite.
+
+          Rule 337: when topic 337 comes up, keep the answer short, factual and polite.
+
+          Rule 338: when topic 338 comes up, keep the answer short, factual and polite.
+
+          Rule 339: when topic 339 comes up, keep the answer short, factual and polite.
+
+          Rule 340: when topic 340 comes up, keep the answer short, factual and polite.
+
+          Rule 341: when topic 341 comes up, keep the answer short, factual and polite.
+
+          Rule 342: when topic 342 comes up, keep the answer short, factual and polite.
+
+          Rule 343: when topic 343 comes up, keep the answer short, factual and polite.
+
+          Rule 344: when topic 344 comes up, keep the answer short, factual and polite.
+
+          Rule 345: when topic 345 comes up, keep the answer short, factual and polite.
+
+          Rule 346: when topic 346 comes up, keep the answer short, factual and polite.
+
+          Rule 347: when topic 347 comes up, keep the answer short, factual and polite.
+
+          Rule 348: when topic 348 comes up, keep the answer short, factual and polite.
+
+          Rule 349: when topic 349 comes up, keep the answer short, factual and polite.
+
+          Rule 350: when topic 350 comes up, keep the answer short, factual and polite.
+
+          Rule 351: when topic 351 comes up, keep the answer short, factual and polite.
+
+          Rule 352: when topic 352 comes up, keep the answer short, factual and polite.
+
+          Rule 353: when topic 353 comes up, keep the answer short, factual and polite.
+
+          Rule 354: when topic 354 comes up, keep the answer short, factual and polite.
+
+          Rule 355: when topic 355 comes up, keep the answer short, factual and polite.
+
+          Rule 356: when topic 356 comes up, keep the answer short, factual and polite.
+
+          Rule 357: when topic 357 comes up, keep the answer short, factual and polite.
+
+          Rule 358: when topic 358 comes up, keep the answer short, factual and polite.
+
+          Rule 359: when topic 359 comes up, keep the answer short, factual and polite.
+
+          Rule 360: when topic 360 comes up, keep the answer short, factual and polite.
+
+          Rule 361: when topic 361 comes up, keep the answer short, factual and polite.
+
+          Rule 362: when topic 362 comes up, keep the answer short, factual and polite.
+
+          Rule 363: when topic 363 comes up, keep the answer short, factual and polite.
+
+          Rule 364: when topic 364 comes up, keep the answer short, factual and polite.
+
+          Rule 365: when topic 365 comes up, keep the answer short, factual and polite.
+
+          Rule 366: when topic 366 comes up, keep the answer short, factual and polite.
+
+          Rule 367: when topic 367 comes up, keep the answer short, factual and polite.
+
+          Rule 368: when topic 368 comes up, keep the answer short, factual and polite.
+
+          Rule 369: when topic 369 comes up, keep the answer short, factual and polite.
+
+          Rule 370: when topic 370 comes up, keep the answer short, factual and polite.
+
+          Rule 371: when topic 371 comes up, keep the answer short, factual and polite.
+
+          Rule 372: when topic 372 comes up, keep the answer short, factual and polite.
+
+          Rule 373: when topic 373 comes up, keep the answer short, factual and polite.
+
+          Rule 374: when topic 374 comes up, keep the answer short, factual and polite.
+
+          Rule 375: when topic 375 comes up, keep the answer short, factual and polite.
+
+          Rule 376: when topic 376 comes up, keep the answer short, factual and polite.
+
+          Rule 377: when topic 377 comes up, keep the answer short, factual and polite.
+
+          Rule 378: when topic 378 comes up, keep the answer short, factual and polite.
+
+          Rule 379: when topic 379 comes up, keep the answer short, factual and polite.
+
+          Rule 380: when topic 380 comes up, keep the answer short, factual and polite.
+
+          Rule 381: when topic 381 comes up, keep the answer short, factual and polite.
+
+          Rule 382: when topic 382 comes up, keep the answer short, factual and polite.
+
+          Rule 383: when topic 383 comes up, keep the answer short, factual and polite.
+
+          Rule 384: when topic 384 comes up, keep the answer short, factual and polite.
+
+          Rule 385: when topic 385 comes up, keep the answer short, factual and polite.
+
+          Rule 386: when topic 386 comes up, keep the answer short, factual and polite.
+
+          Rule 387: when topic 387 comes up, keep the answer short, factual and polite.
+
+          Rule 388: when topic 388 comes up, keep the answer short, factual and polite.
+
+          Rule 389: when topic 389 comes up, keep the answer short, factual and polite.
+
+          Rule 390: when topic 390 comes up, keep the answer short, factual and polite.
+
+          Rule 391: when topic 391 comes up, keep the answer short, factual and polite.
+
+          Rule 392: when topic 392 comes up, keep the answer short, factual and polite.
+
+          Rule 393: when topic 393 comes up, keep the answer short, factual and polite.
+
+          Rule 394: when topic 394 comes up, keep the answer short, factual and polite.
+
+          Rule 395: when topic 395 comes up, keep the answer short, factual and polite.
+
+          Rule 396: when topic 396 comes up, keep the answer short, factual and polite.
+
+          Rule 397: when topic 397 comes up, keep the answer short, factual and polite.
+
+          Rule 398: when topic 398 comes up, keep the answer short, factual and polite.
+
+          Rule 399: when topic 399 comes up, keep the answer short, factual and polite.
+
+          Rule 400: when topic 400 comes up, keep the answer short, factual and polite.
+
+          Rule 401: when topic 401 comes up, keep the answer short, factual and polite.
+
+          Rule 402: when topic 402 comes up, keep the answer short, factual and polite.
+
+          Rule 403: when topic 403 comes up, keep the answer short, factual and polite.
+
+          Rule 404: when topic 404 comes up, keep the answer short, factual and polite.
+
+          Rule 405: when topic 405 comes up, keep the answer short, factual and polite.
+
+          Rule 406: when topic 406 comes up, keep the answer short, factual and polite.
+
+          Rule 407: when topic 407 comes up, keep the answer short, factual and polite.
+
+          Rule 408: when topic 408 comes up, keep the answer short, factual and polite.
+
+          Rule 409: when topic 409 comes up, keep the answer short, factual and polite.
+
+          Rule 410: when topic 410 comes up, keep the answer short, factual and polite.
+
+          Rule 411: when topic 411 comes up, keep the answer short, factual and polite.
+
+          Rule 412: when topic 412 comes up, keep the answer short, factual and polite.
+
+          Rule 413: when topic 413 comes up, keep the answer short, factual and polite.
+
+          Rule 414: when topic 414 comes up, keep the answer short, factual and polite.
+
+          Rule 415: when topic 415 comes up, keep the answer short, factual and polite.
+
+          Rule 416: when topic 416 comes up, keep the answer short, factual and polite.
+
+          Rule 417: when topic 417 comes up, keep the answer short, factual and polite.
+
+          Rule 418: when topic 418 comes up, keep the answer short, factual and polite.
+
+          Rule 419: when topic 419 comes up, keep the answer short, factual and polite.
+
+          Rule 420: when topic 420 comes up, keep the answer short, factual and polite.
+
+          Rule 421: when topic 421 comes up, keep the answer short, factual and polite.
+
+          Rule 422: when topic 422 comes up, keep the answer short, factual and polite.
+
+          Rule 423: when topic 423 comes up, keep the answer short, factual and polite.
+
+          Rule 424: when topic 424 comes up, keep the answer short, factual and polite.
+
+          Rule 425: when topic 425 comes up, keep the answer short, factual and polite.
+
+          Rule 426: when topic 426 comes up, keep the answer short, factual and polite.
+
+          Rule 427: when topic 427 comes up, keep the answer short, factual and polite.
+
+          Rule 428: when topic 428 comes up, keep the answer short, factual and polite.
+
+          Rule 429: when topic 429 comes up, keep the answer short, factual and polite.
+
+          Rule 430: when topic 430 comes up, keep the answer short, factual and polite.
+
+          Rule 431: when topic 431 comes up, keep the answer short, factual and polite.
+
+          Rule 432: when topic 432 comes up, keep the answer short, factual and polite.
+
+          Rule 433: when topic 433 comes up, keep the answer short, factual and polite.
+
+          Rule 434: when topic 434 comes up, keep the answer short, factual and polite.
+
+          Rule 435: when topic 435 comes up, keep the answer short, factual and polite.
+
+          Rule 436: when topic 436 comes up, keep the answer short, factual and polite.
+
+          Rule 437: when topic 437 comes up, keep the answer short, factual and polite.
+
+          Rule 438: when topic 438 comes up, keep the answer short, factual and polite.
+
+          Rule 439: when topic 439 comes up, keep the answer short, factual and polite.
+
+          Rule 440: when topic 440 comes up, keep the answer short, factual and polite.
+
+          Rule 441: when topic 441 comes up, keep the answer short, factual and polite.
+
+          Rule 442: when topic 442 comes up, keep the answer short, factual and polite.
+
+          Rule 443: when topic 443 comes up, keep the answer short, factual and polite.
+
+          Rule 444: when topic 444 comes up, keep the answer short, factual and polite.
+
+          Rule 445: when topic 445 comes up, keep the answer short, factual and polite.
+
+          Rule 446: when topic 446 comes up, keep the answer short, factual and polite.
+
+          Rule 447: when topic 447 comes up, keep the answer short, factual and polite.
+
+          Rule 448: when topic 448 comes up, keep the answer short, factual and polite.
+
+          Rule 449: when topic 449 comes up, keep the answer short, factual and polite.
+
+          Rule 450: when topic 450 comes up, keep the answer short, factual and polite.
+
+          Rule 451: when topic 451 comes up, keep the answer short, factual and polite.
+
+          Rule 452: when topic 452 comes up, keep the answer short, factual and polite.
+
+          Rule 453: when topic 453 comes up, keep the answer short, factual and polite.
+
+          Rule 454: when topic 454 comes up, keep the answer short, factual and polite.
+
+          Rule 455: when topic 455 comes up, keep the answer short, factual and polite.
+
+          Rule 456: when topic 456 comes up, keep the answer short, factual and polite.
+
+          Rule 457: when topic 457 comes up, keep the answer short, factual and polite.
+
+          Rule 458: when topic 458 comes up, keep the answer short, factual and polite.
+
+          Rule 459: when topic 459 comes up, keep the answer short, factual and polite.
+
+          Rule 460: when topic 460 comes up, keep the answer short, factual and polite.
+
+          Rule 461: when topic 461 comes up, keep the answer short, factual and polite.
+
+          Rule 462: when topic 462 comes up, keep the answer short, factual and polite.
+
+          Rule 463: when topic 463 comes up, keep the answer short, factual and polite.
+
+          Rule 464: when topic 464 comes up, keep the answer short, factual and polite.
+
+          Rule 465: when topic 465 comes up, keep the answer short, factual and polite.
+
+          Rule 466: when topic 466 comes up, keep the answer short, factual and polite.
+
+          Rule 467: when topic 467 comes up, keep the answer short, factual and polite.
+
+          Rule 468: when topic 468 comes up, keep the answer short, factual and polite.
+
+          Rule 469: when topic 469 comes up, keep the answer short, factual and polite.
+
+          Rule 470: when topic 470 comes up, keep the answer short, factual and polite.
+
+          Rule 471: when topic 471 comes up, keep the answer short, factual and polite.
+
+          Rule 472: when topic 472 comes up, keep the answer short, factual and polite.
+
+          Rule 473: when topic 473 comes up, keep the answer short, factual and polite.
+
+          Rule 474: when topic 474 comes up, keep the answer short, factual and polite.
+
+          Rule 475: when topic 475 comes up, keep the answer short, factual and polite.
+
+          Rule 476: when topic 476 comes up, keep the answer short, factual and polite.
+
+          Rule 477: when topic 477 comes up, keep the answer short, factual and polite.
+
+          Rule 478: when topic 478 comes up, keep the answer short, factual and polite.
+
+          Rule 479: when topic 479 comes up, keep the answer short, factual and polite.
+
+          Rule 480: when topic 480 comes up, keep the answer short, factual and polite.
+
+          Rule 481: when topic 481 comes up, keep the answer short, factual and polite.
+
+          Rule 482: when topic 482 comes up, keep the answer short, factual and polite.
+
+          Rule 483: when topic 483 comes up, keep the answer short, factual and polite.
+
+          Rule 484: when topic 484 comes up, keep the answer short, factual and polite.
+
+          Rule 485: when topic 485 comes up, keep the answer short, factual and polite.
+
+          Rule 486: when topic 486 comes up, keep the answer short, factual and polite.
+
+          Rule 487: when topic 487 comes up, keep the answer short, factual and polite.
+
+          Rule 488: when topic 488 comes up, keep the answer short, factual and polite.
+
+          Rule 489: when topic 489 comes up, keep the answer short, factual and polite.
+
+          Rule 490: when topic 490 comes up, keep the answer short, factual and polite.
+
+          Rule 491: when topic 491 comes up, keep the answer short, factual and polite.
+
+          Rule 492: when topic 492 comes up, keep the answer short, factual and polite.
+
+          Rule 493: when topic 493 comes up, keep the answer short, factual and polite.
+
+          Rule 494: when topic 494 comes up, keep the answer short, factual and polite.
+
+          Rule 495: when topic 495 comes up, keep the answer short, factual and polite.
+
+          Rule 496: when topic 496 comes up, keep the answer short, factual and polite.
+
+          Rule 497: when topic 497 comes up, keep the answer short, factual and polite.
+
+          Rule 498: when topic 498 comes up, keep the answer short, factual and polite.
+
+          Rule 499: when topic 499 comes up, keep the answer short, factual and polite.
+
+          Rule 500: when topic 500 comes up, keep the answer short, factual and polite.'
+        cache_control:
+          type: ephemeral
+    method: POST
+    url: https://api.anthropic.com/v1/messages
+    headers:
+      accept: application/json
+      content-type: application/json
+      anthropic-version: '2026-10-21'
+  response:
+    body:
+      id: msg_01q6zacxvAhmu8moaKgx37XW
+      type: message
+      role: assistant
+      model: claude-haiku-5-5
+      content:
+      - type: text
+        text: ok
+      stop_reason: end_turn
+      stop_sequence: null
+      stop_details: null
+      container: null
+      diagnostics: null
+      usage:
+        cache_creation:
+          ephemeral_1h_input_tokens: 0
+          ephemeral_5m_input_tokens: 0
+        cache_creation_input_tokens: 0
+        cache_read_input_tokens: 12516
+        inference_geo: global
+        input_tokens: 14
+        output_tokens: 4
+        output_tokens_details:
+          thinking_tokens: 0
+        server_tool_use: null
+        service_tier: standard
+        speed: standard
+    status: 200
+    headers:
+      content-type: application/json
+      request-id: req_011CvhiRyofMaTIb1nWIa2Hg
+  authored: true

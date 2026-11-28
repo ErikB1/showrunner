@@ -1,0 +1,71 @@
+version: 1
+provider: gemini
+scenario: tool_choice_none
+source: authored-from-docs
+notes: 'functionCallingConfig mode NONE: ''same as when not passing any function declarations'' (https://aistudio.google.com/api-reference/generate-content).'
+interactions:
+- request:
+    body:
+      contents:
+      - parts:
+        - text: What's the weather in Paris? Answer briefly.
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant. Use tools when they help.
+        role: user
+      tools:
+      - functionDeclarations:
+        - description: Get the current weather for a city.
+          name: get_weather
+          parameters_json_schema:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+        - description: Return a photo of the named paint swatch.
+          name: get_swatch
+          parameters_json_schema:
+            type: object
+            properties:
+              name:
+                type: string
+                description: Swatch name
+            required:
+            - name
+      toolConfig:
+        functionCallingConfig:
+          mode: NONE
+      generationConfig:
+        maxOutputTokens: 512
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    body:
+      candidates:
+      - content:
+          parts:
+          - text: I can't look up live weather right now, but Paris is usually mild this time of year.
+          role: model
+        finishReason: STOP
+        index: 0
+      usageMetadata:
+        promptTokenCount: 80
+        candidatesTokenCount: 20
+        totalTokenCount: 100
+        promptTokensDetails:
+        - modality: TEXT
+          tokenCount: 80
+      modelVersion: gemini-3.5-flash-lite
+      responseId: pYswfRTPo9T3H_44-pduGA
+    status: 200
+    headers:
+      content-type: application/json; charset=UTF-8
+      x-gemini-service-tier: standard
+  authored: true

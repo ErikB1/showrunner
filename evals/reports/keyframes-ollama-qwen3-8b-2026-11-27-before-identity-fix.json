@@ -1,0 +1,3847 @@
+{
+  "eval": "keyframes",
+  "stamp": {
+    "date": "2026-11-27 15:54 UTC",
+    "dataset": "interview-briefs@v2 (7 of 21 cases, chosen as: by id, briefs of at most 60 s, the first 1 per brief duration)",
+    "storyboards": "evals/reports/storyboard-ollama-qwen3-8b-2026-11-27.json (sha256:57ea86de9e08)",
+    "image model": "flux.2-klein-4b bfl@e7b7dc27f91d+gguf-q6_k@a09d5bb51ac4+te-nf4",
+    "scorers": [
+      "alignment: google/siglip2-base-patch16-384@f775b65a79762255128c981547af89addcfe0f88",
+      "identity: facebook/dinov2-base@f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+      "aesthetic: laion-aesthetic-v2-linearMSE@21dd590f3ccd+openai/clip-vit-large-patch14@32bd64288804d66eefd0ccbe215aa642df71cc41",
+      "detector: google/owlv2-base-patch16-ensemble@cfd3195ba4ea9592eec887ded089f4c08eff231d",
+      "style: yuxi-liu-wired/CSD@cd2dac3ad9398e42906127bc44988a6de47abe68"
+    ],
+    "revision model": "ollama/qwen3:8b",
+    "prompts": "keyframes/revise, keyframes/subject",
+    "gate": "{\"min_alignment\": 0.1, \"min_character_ratio\": 0.6, \"min_style_ratio\": 0.55, \"require_detection\": false, \"weights\": {\"alignment\": 1.0, \"consistency\": 1.0, \"style\": 0.5, \"aesthetic\": 0.5}, \"calibrated\": false}",
+    "config": "{\"candidates\": 2, \"max_attempts\": 2, \"references_per_character\": 3, \"long_side\": 768}",
+    "job table": "Postgres schema 'media' (SHOWRUNNER_DATABASE_URL)",
+    "code": "sha256:fa92e6e494f0 over studio/stages/keyframes.py, studio/prompts/keyframes/*.j2, studio/scoring/*.py, studio/media/*.py"
+  },
+  "summary": {
+    "shots": 50,
+    "storyboards": 7,
+    "passed_first": 27,
+    "passed_final": 30,
+    "failed_first": 23,
+    "retried": 23,
+    "fixed_by_revision": 3,
+    "best_failing": 20,
+    "no_keyframe": 0,
+    "failure_kinds_first": {
+      "alignment": 25,
+      "character": 33,
+      "style": 1
+    },
+    "first_candidates": 100,
+    "generated": 38,
+    "revision_calls": 23,
+    "seconds_per_image_median": 6.923181176500293,
+    "wall_s": 470.5724350549972,
+    "phases_s": {
+      "references": 20.330606704003003,
+      "generate": 299.41728918399895,
+      "score": 116.98364350400152,
+      "revise": 33.84078216800117
+    },
+    "trajectory_held": {
+      "scored_before_accepted": 7
+    },
+    "cases": [
+      "b01-vague-fox",
+      "b02-vague-bakery",
+      "b03-vague-saving",
+      "b04-vague-music-video",
+      "b09-budget-app",
+      "b25-jewellery-loop",
+      "b26-startup-recruiting"
+    ],
+    "excluded": {
+      "b05-vague-birthday": "60 s: 1 case(s) of that length already chosen",
+      "b07-halloween-kids": "30 s: 1 case(s) of that length already chosen",
+      "b10-pancakes": "30 s: 1 case(s) of that length already chosen",
+      "b11-running-shoe": "15 s: 1 case(s) of that length already chosen",
+      "b13-yoga-studio": "45 s: 1 case(s) of that length already chosen",
+      "b15-robot-gardener": "60 s: 1 case(s) of that length already chosen",
+      "b16-wedding-teaser": "30 s: 1 case(s) of that length already chosen",
+      "b19-coffee-shop": "20 s: 1 case(s) of that length already chosen",
+      "b20-photosynthesis": "45 s: 1 case(s) of that length already chosen",
+      "b21-charity-trees": "60 s: 1 case(s) of that length already chosen",
+      "b22-fantasy-trailer": "30 s: 1 case(s) of that length already chosen",
+      "b23-horror-podcast": "15 s: 1 case(s) of that length already chosen",
+      "b27-complete-fox": "30 s: 1 case(s) of that length already chosen",
+      "b29-funny-printer": "30 s: 1 case(s) of that length already chosen"
+    }
+  },
+  "cases": [
+    {
+      "id": "b01-vague-fox",
+      "run_id": "eval-keyframes-b01-vague-fox-bf4c098a50e34347",
+      "aspect_ratio": "16:9",
+      "size": "768x432",
+      "characters": [
+        "Pip"
+      ],
+      "references": {
+        "Pip": [
+          "ed752eb17a430b53c6269298d97759f0e03249062c76c1879f52d563ed5cc441",
+          "2f8992b5bcd0ef7290ae644abb31c4152b33a188125aa8e3a4045541cd4f25ab",
+          "a8c9183cf7bb2405036cd89df389c5fe25e3cb4a4f6a0658dc42b738f4e8db4e"
+        ]
+      },
+      "shots": [
+        {
+          "id": "sc01-sh01",
+          "characters": [
+            "Pip"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "A small red fox with a blue scarf walks through a snowy forest, surrounded by soft pastel trees and magical light. The scene is warm and whimsical, with light snowflakes falling gently around Pip."
+          ],
+          "accepted": "53c27e3b239d7c97d1bd7e6af70c203a9702445183d65f475ff64dfee423ab01",
+          "scores": {
+            "artifact": "53c27e3b239d7c97d1bd7e6af70c203a9702445183d65f475ff64dfee423ab01",
+            "prompt": "A small red fox with a blue scarf walks through a snowy forest, surrounded by soft pastel trees and magical light. The scene is warm and whimsical, with light snowflakes falling gently around Pip.",
+            "alignment": 0.9990600943565369,
+            "aesthetic": 6.381624698638916,
+            "characters": [
+              {
+                "name": "Pip",
+                "similarity": 0.888267800584374,
+                "ratio": 0.9275372435022526,
+                "reference_mean": 0.957662678029399,
+                "detected": true,
+                "query": "red fox",
+                "box": {
+                  "x0": 228,
+                  "y0": 99,
+                  "x1": 481,
+                  "y1": 392,
+                  "score": 0.8445372581481934
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.8874671733380766,
+              "ratio": 0.9152441527352415,
+              "reference_mean": 0.969650743668613
+            }
+          }
+        },
+        {
+          "id": "sc01-sh02",
+          "characters": [
+            "Pip"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "A close-up of Pip's round, expressive eyes, filled with curiosity, as he pauses in the snow. Soft pastel light glows around him, reflecting the magical atmosphere of the forest."
+          ],
+          "accepted": "255425f51ad916e325fc506c53f58bf990fb36cb48f23bd2465abb888f5f9f4b",
+          "scores": {
+            "artifact": "255425f51ad916e325fc506c53f58bf990fb36cb48f23bd2465abb888f5f9f4b",
+            "prompt": "A close-up of Pip's round, expressive eyes, filled with curiosity, as he pauses in the snow. Soft pastel light glows around him, reflecting the magical atmosphere of the forest.",
+            "alignment": 0.7772998809814453,
+            "aesthetic": 6.722672462463379,
+            "characters": [
+              {
+                "name": "Pip",
+                "similarity": 0.8994587247962488,
+                "ratio": 0.9392229074302889,
+                "reference_mean": 0.957662678029399,
+                "detected": true,
+                "query": "red fox",
+                "box": {
+                  "x0": 76,
+                  "y0": 0,
+                  "x1": 662,
+                  "y1": 432,
+                  "score": 0.8469578623771667
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.9044686908631753,
+              "ratio": 0.9327778035225079,
+              "reference_mean": 0.969650743668613
+            }
+          }
+        },
+        {
+          "id": "sc02-sh01",
+          "characters": [
+            "Pip"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "A small red fox with a blue scarf looks towards a glowing wrapped present in the snow, soft pastel lighting, snowflakes in the air, magical sparkle effect"
+          ],
+          "accepted": "e8497e7a9559884f3020fa144bc1afd6e5ee752e2e387c3a4dabb414153c3896",
+          "scores": {
+            "artifact": "e8497e7a9559884f3020fa144bc1afd6e5ee752e2e387c3a4dabb414153c3896",
+            "prompt": "A small red fox with a blue scarf looks towards a glowing wrapped present in the snow, soft pastel lighting, snowflakes in the air, magical sparkle effect",
+            "alignment": 0.9637799859046936,
+            "aesthetic": 6.230154037475586,
+            "characters": [
+              {
+                "name": "Pip",
+                "similarity": 0.917473536210051,
+                "ratio": 0.9580341358796127,
+                "reference_mean": 0.957662678029399,
+                "detected": true,
+                "query": "red fox",
+                "box": {
+                  "x0": 71,
+                  "y0": 47,
+                  "x1": 366,
+                  "y1": 378,
+                  "score": 0.7009971737861633
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.8797245149240505,
+              "ratio": 0.9072591555962384,
+              "reference_mean": 0.969650743668613
+            }
+          }
+        },
+        {
+          "id": "sc02-sh02",
+          "characters": [
+            "Pip"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 1,
+          "first_failures": [
+            "alignment"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "A close-up of Pip's wide eyes as snowflakes fall around him, soft light reflecting on the snow, pastel tones, magical shimmer effect"
+          ],
+          "accepted": "f503ddff24d52f01d4189f2e1d16f64966230d36f9e17557728bb21ab7a40e60",
+          "scores": {
+            "artifact": "f503ddff24d52f01d4189f2e1d16f64966230d36f9e17557728bb21ab7a40e60",
+            "prompt": "A close-up of Pip's wide eyes as snowflakes fall around him, soft light reflecting on the snow, pastel tones, magical shimmer effect",
+            "alignment": 0.10158944875001907,
+            "aesthetic": 6.6219940185546875,
+            "characters": [
+              {
+                "name": "Pip",
+                "similarity": 0.8184652223114978,
+                "ratio": 0.8546487621253754,
+                "reference_mean": 0.957662678029399,
+                "detected": true,
+                "query": "red fox",
+                "box": {
+                  "x0": 5,
+                  "y0": 0,
+                  "x1": 760,
+                  "y1": 432,
+                  "score": 0.30600830912590027
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.8897072906233952,
+              "ratio": 0.917554383815809,
+              "reference_mean": 0.969650743668613
+            }
+          }
+        },
+        {
+          "id": "sc03-sh01",
+          "characters": [
+            "Pip"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "A small red fox with a blue scarf approaches a wrapped present in a snowy forest, soft pastel lighting, snowflakes swirling around, magical sparkle effect"
+          ],
+          "accepted": "34831dff66085cf4a9d2eb86b556ae4cc2699f9ac9ac6d745e17295175039f49",
+          "scores": {
+            "artifact": "34831dff66085cf4a9d2eb86b556ae4cc2699f9ac9ac6d745e17295175039f49",
+            "prompt": "A small red fox with a blue scarf approaches a wrapped present in a snowy forest, soft pastel lighting, snowflakes swirling around, magical sparkle effect",
+            "alignment": 0.7057850360870361,
+            "aesthetic": 6.731357574462891,
+            "characters": [
+              {
+                "name": "Pip",
+                "similarity": 0.898449412495365,
+                "ratio": 0.9381689744285763,
+                "reference_mean": 0.957662678029399,
+                "detected": true,
+                "query": "red fox",
+                "box": {
+                  "x0": 412,
+                  "y0": 123,
+                  "x1": 646,
+                  "y1": 356,
+                  "score": 0.58486407995224
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.8488852533750262,
+              "ratio": 0.8754546509842521,
+              "reference_mean": 0.969650743668613
+            }
+          }
+        },
+        {
+          "id": "sc03-sh02",
+          "characters": [
+            "Pip"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "Pip tosses a snowball into the air in a magical snowy forest, the snowflakes scatter with a warm glow, pastel colors, soft lighting, whimsical atmosphere"
+          ],
+          "accepted": "fa3d2f10dd4464bf40a39b5be52906c44d8edc2bc36987da59c16ba06b27fd99",
+          "scores": {
+            "artifact": "fa3d2f10dd4464bf40a39b5be52906c44d8edc2bc36987da59c16ba06b27fd99",
+            "prompt": "Pip tosses a snowball into the air in a magical snowy forest, the snowflakes scatter with a warm glow, pastel colors, soft lighting, whimsical atmosphere",
+            "alignment": 0.531209409236908,
+            "aesthetic": 6.731253147125244,
+            "characters": [
+              {
+                "name": "Pip",
+                "similarity": 0.8446048338862546,
+                "ratio": 0.8819439801331868,
+                "reference_mean": 0.957662678029399,
+                "detected": true,
+                "query": "red fox",
+                "box": {
+                  "x0": 277,
+                  "y0": 68,
+                  "x1": 569,
+                  "y1": 401,
+                  "score": 0.8100284934043884
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.8887215375356119,
+              "ratio": 0.916537777481807,
+              "reference_mean": 0.969650743668613
+            }
+          }
+        }
+      ],
+      "generated": 0,
+      "cache_hits": 15,
+      "revision_calls": 0,
+      "subject_calls": 1,
+      "queries": {
+        "Pip": "red fox"
+      },
+      "image_seconds": [],
+      "trajectory": {
+        "scored_before_accepted": []
+      }
+    },
+    {
+      "id": "b02-vague-bakery",
+      "run_id": "eval-keyframes-b02-vague-bakery-f3c07b70c8c34fd9",
+      "aspect_ratio": "1:1",
+      "size": "576x576",
+      "characters": [
+        "Baker",
+        "Customer"
+      ],
+      "references": {
+        "Baker": [
+          "5cdb250320b8c8d66840aad5f8c9c4a8e99a1eaaf6cbcb42c1e5dddc1011df5f",
+          "c0dcda4209184d2902d60221281ed93e1e855355ef961babcc67cfeee9794f91",
+          "435ca7d75a7c25ac3e88a4d3d40035aa559f0182787f96a4fd2333d46f788e38"
+        ],
+        "Customer": [
+          "f126b76296149027a18c7b41747160f14aa0d2fcf7bab7cb0a6f678654409093",
+          "b6fae3445108292d7aca5412b098b27c81a17005241a0fbe9031b475dcce50c5",
+          "5ae75a4a197a0272327f6cf05552c5c798c8b3993e6aef86a459edb5235ac21c"
+        ]
+      },
+      "shots": [
+        {
+          "id": "sc01-sh01",
+          "characters": [
+            "Baker"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "Soft morning light spills through a blue front door, casting warm pastel shadows on a wooden floor in a symmetrical composition. The baker is in the background, balancing a tray of pastries with a warm expression."
+          ],
+          "accepted": "4e3ae673186fc6fb18706dccbf4cf13b51bebeebfd11cd3075a9d6a77040bf5e",
+          "scores": {
+            "artifact": "4e3ae673186fc6fb18706dccbf4cf13b51bebeebfd11cd3075a9d6a77040bf5e",
+            "prompt": "Soft morning light spills through a blue front door, casting warm pastel shadows on a wooden floor in a symmetrical composition. The baker is in the background, balancing a tray of pastries with a warm expression.",
+            "alignment": 0.9998260140419006,
+            "aesthetic": 5.995538234710693,
+            "characters": [
+              {
+                "name": "Baker",
+                "similarity": 0.6921305933813879,
+                "ratio": 0.7303754541997122,
+                "reference_mean": 0.9476367112306233,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 290,
+                  "y0": 110,
+                  "x1": 429,
+                  "y1": 506,
+                  "score": 0.42919009923934937
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.44620014908271577,
+              "ratio": 0.6382154767369516,
+              "reference_mean": 0.6991371493590757
+            }
+          }
+        },
+        {
+          "id": "sc02-sh01",
+          "characters": [
+            "Baker",
+            "Customer"
+          ],
+          "extras": [],
+          "status": "failed",
+          "attempts": 2,
+          "accepted_attempt": 2,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "alignment",
+            "character"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "character",
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            }
+          ],
+          "prompts": [
+            "A wide shot of a rustic wooden table with a tray of golden croissants, flaky layers visible through a slice, symmetrical composition, warm pastel lighting, customer entering through a blue door, baker pausing at the counter",
+            "Wide shot of a baker placing a tray of golden croissants on a rustic table, symmetrical composition. Customer enters through a door. Baker pauses, balancing a tray of warm pastries. Characters: Baker, Customer."
+          ],
+          "accepted": "d65912428ca79b62ad977a662501188aba9e4f40604686ed814eb5cad905953c",
+          "scores": {
+            "artifact": "d65912428ca79b62ad977a662501188aba9e4f40604686ed814eb5cad905953c",
+            "prompt": "Wide shot of a baker placing a tray of golden croissants on a rustic table, symmetrical composition. Customer enters through a door. Baker pauses, balancing a tray of warm pastries. Characters: Baker, Customer.",
+            "alignment": 0.39606815576553345,
+            "aesthetic": 6.403968334197998,
+            "characters": [
+              {
+                "name": "Baker",
+                "similarity": 0.6146081448397829,
+                "ratio": 0.6485693700507216,
+                "reference_mean": 0.9476367112306233,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 92,
+                  "y0": 89,
+                  "x1": 332,
+                  "y1": 443,
+                  "score": 0.24544657766819
+                }
+              },
+              {
+                "name": "Customer",
+                "similarity": 0.07077874249106966,
+                "ratio": 0.07379349974225052,
+                "reference_mean": 0.9591460323509395,
+                "detected": true,
+                "query": "man",
+                "box": {
+                  "x0": 92,
+                  "y0": 89,
+                  "x1": 332,
+                  "y1": 443,
+                  "score": 0.37536293268203735
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.47366830240751057,
+              "ratio": 0.6775041246795989,
+              "reference_mean": 0.6991371493590757
+            }
+          }
+        },
+        {
+          "id": "sc03-sh01",
+          "characters": [
+            "Baker",
+            "Customer"
+          ],
+          "extras": [],
+          "status": "failed",
+          "attempts": 2,
+          "accepted_attempt": 2,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "character"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character",
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "character",
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "character",
+                "character"
+              ]
+            }
+          ],
+          "prompts": [
+            "A close-up of the baker handing a golden croissant to the customer, symmetrical framing, pastel lighting, warm tones, soft shadows, bakery setting",
+            "Close-up of a baker handing a warm croissant to a customer in a pastel-lit bakery. Baker: Late 30s, chestnut hair, apron, collared shirt. Customer: Early 40s, wavy hair, sweater, khaki pants."
+          ],
+          "accepted": "ad145f0307ac2c118b24d0958472b9d34f3b505bbb635f72338982d39ebd584e",
+          "scores": {
+            "artifact": "ad145f0307ac2c118b24d0958472b9d34f3b505bbb635f72338982d39ebd584e",
+            "prompt": "Close-up of a baker handing a warm croissant to a customer in a pastel-lit bakery. Baker: Late 30s, chestnut hair, apron, collared shirt. Customer: Early 40s, wavy hair, sweater, khaki pants.",
+            "alignment": 0.7279754281044006,
+            "aesthetic": 6.458624839782715,
+            "characters": [
+              {
+                "name": "Baker",
+                "similarity": 0.5625679976022935,
+                "ratio": 0.5936536553883919,
+                "reference_mean": 0.9476367112306233,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 17,
+                  "y0": 30,
+                  "x1": 323,
+                  "y1": 576,
+                  "score": 0.2503625452518463
+                }
+              },
+              {
+                "name": "Customer",
+                "similarity": 0.0215239677587852,
+                "ratio": 0.022440761920297293,
+                "reference_mean": 0.9591460323509395,
+                "detected": true,
+                "query": "man",
+                "box": {
+                  "x0": 17,
+                  "y0": 30,
+                  "x1": 323,
+                  "y1": 576,
+                  "score": 0.4256052076816559
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.47951668260071945,
+              "ratio": 0.6858692647648744,
+              "reference_mean": 0.6991371493590757
+            }
+          }
+        }
+      ],
+      "generated": 4,
+      "cache_hits": 12,
+      "revision_calls": 2,
+      "subject_calls": 2,
+      "queries": {
+        "Baker": "woman",
+        "Customer": "man"
+      },
+      "image_seconds": [
+        20.52104273099758,
+        9.156566343001032,
+        9.097831259998202,
+        9.092249700999673
+      ],
+      "trajectory": {
+        "scored_before_accepted": []
+      }
+    },
+    {
+      "id": "b03-vague-saving",
+      "run_id": "eval-keyframes-b03-vague-saving-5bf1a4580ded431c",
+      "aspect_ratio": "9:16",
+      "size": "432x768",
+      "characters": [
+        "Penny"
+      ],
+      "references": {
+        "Penny": [
+          "5594009060b165a0f64cc9f71558862ae58b662edddcd043d33bfcf398082b3b",
+          "e141cb407a5570af44ac9010bde9563499c081238da6a6e60f93e9dd206cac99",
+          "ceed619a408ae4b41218d3d8b4a925824d62e3d22a62a17f6b1292d117663c7d"
+        ]
+      },
+      "shots": [
+        {
+          "id": "sc01-sh01",
+          "characters": [
+            "Penny"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "A cartoon piggy bank named Penny sits on a cluttered table in a messy room. Coins and small items are scattered around it. Bright, playful lighting with soft shadows."
+          ],
+          "accepted": "07205e3289cfe5fa673a3153e28253d02b3ad355d369463c467f676744374aa0",
+          "scores": {
+            "artifact": "07205e3289cfe5fa673a3153e28253d02b3ad355d369463c467f676744374aa0",
+            "prompt": "A cartoon piggy bank named Penny sits on a cluttered table in a messy room. Coins and small items are scattered around it. Bright, playful lighting with soft shadows.",
+            "alignment": 0.9997468590736389,
+            "aesthetic": 5.939789772033691,
+            "characters": [
+              {
+                "name": "Penny",
+                "similarity": 0.8850132076000006,
+                "ratio": 0.9220611441611982,
+                "reference_mean": 0.9598205208019038,
+                "detected": true,
+                "query": "yellow piggy bank",
+                "box": {
+                  "x0": 98,
+                  "y0": 224,
+                  "x1": 343,
+                  "y1": 538,
+                  "score": 0.5437416434288025
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.6551725279430836,
+              "ratio": 0.6969065770603444,
+              "reference_mean": 0.9401152887761495
+            }
+          }
+        },
+        {
+          "id": "sc01-sh02",
+          "characters": [
+            "Penny"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "Close-up of Penny's face, showing its annoyed expression. The camera slowly zooms in from a medium shot. Playful lighting with vibrant colors."
+          ],
+          "accepted": "944833e4f530b83edf9a0dbbce35b1e69fcda631de6a0be2a10d1dfb2d0f82fe",
+          "scores": {
+            "artifact": "944833e4f530b83edf9a0dbbce35b1e69fcda631de6a0be2a10d1dfb2d0f82fe",
+            "prompt": "Close-up of Penny's face, showing its annoyed expression. The camera slowly zooms in from a medium shot. Playful lighting with vibrant colors.",
+            "alignment": 0.6757646203041077,
+            "aesthetic": 5.414188861846924,
+            "characters": [
+              {
+                "name": "Penny",
+                "similarity": 0.8703778618981756,
+                "ratio": 0.9068131416600664,
+                "reference_mean": 0.9598205208019038,
+                "detected": true,
+                "query": "yellow piggy bank",
+                "box": {
+                  "x0": 0,
+                  "y0": 35,
+                  "x1": 431,
+                  "y1": 768,
+                  "score": 0.6153768301010132
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.8139944128597321,
+              "ratio": 0.8658453091635148,
+              "reference_mean": 0.9401152887761495
+            }
+          }
+        },
+        {
+          "id": "sc01-sh03",
+          "characters": [
+            "Penny"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "Close-up of Penny's mouth, slightly open with a rolling eye. Background is a cluttered table. Bright, vibrant lighting."
+          ],
+          "accepted": "0a44513f26ba2d5e39bc14830c87b4765abb0c8216c3961378c380ab7a44f5db",
+          "scores": {
+            "artifact": "0a44513f26ba2d5e39bc14830c87b4765abb0c8216c3961378c380ab7a44f5db",
+            "prompt": "Close-up of Penny's mouth, slightly open with a rolling eye. Background is a cluttered table. Bright, vibrant lighting.",
+            "alignment": 0.23934932053089142,
+            "aesthetic": 5.562625885009766,
+            "characters": [
+              {
+                "name": "Penny",
+                "similarity": 0.9017296305928797,
+                "ratio": 0.9394773408673418,
+                "reference_mean": 0.9598205208019038,
+                "detected": true,
+                "query": "yellow piggy bank",
+                "box": {
+                  "x0": 27,
+                  "y0": 140,
+                  "x1": 408,
+                  "y1": 630,
+                  "score": 0.4797321557998657
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.7723227387109688,
+              "ratio": 0.8215191774153418,
+              "reference_mean": 0.9401152887761495
+            }
+          }
+        },
+        {
+          "id": "sc02-sh01",
+          "characters": [
+            "Penny"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "A cartoon piggy bank named Penny with a red roof and black eyes sits on a cluttered room floor. Coins fall into its mouth, bouncing with playful sound effects. Bright yellow body, dynamic motion."
+          ],
+          "accepted": "ff1c611e5aea2f4e1f3e4bf73e4ca7d4e9c3ee0d3705f0253a9a77d1baaa0aab",
+          "scores": {
+            "artifact": "ff1c611e5aea2f4e1f3e4bf73e4ca7d4e9c3ee0d3705f0253a9a77d1baaa0aab",
+            "prompt": "A cartoon piggy bank named Penny with a red roof and black eyes sits on a cluttered room floor. Coins fall into its mouth, bouncing with playful sound effects. Bright yellow body, dynamic motion.",
+            "alignment": 0.9879462122917175,
+            "aesthetic": 5.740457534790039,
+            "characters": [
+              {
+                "name": "Penny",
+                "similarity": 0.8085599336743494,
+                "ratio": 0.8424074252953246,
+                "reference_mean": 0.9598205208019038,
+                "detected": true,
+                "query": "yellow piggy bank",
+                "box": {
+                  "x0": 61,
+                  "y0": 237,
+                  "x1": 381,
+                  "y1": 628,
+                  "score": 0.43374162912368774
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.6872352601088698,
+              "ratio": 0.7310116836877728,
+              "reference_mean": 0.9401152887761495
+            }
+          }
+        },
+        {
+          "id": "sc02-sh02",
+          "characters": [
+            "Penny"
+          ],
+          "extras": [],
+          "status": "failed",
+          "attempts": 2,
+          "accepted_attempt": 2,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "alignment"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            }
+          ],
+          "prompts": [
+            "Close-up of Penny\u2019s mouth with coins inside, a progress bar filling from left to right. Bright, playful colors, smooth motion graphics.",
+            "Close-up of Penny's mouth with coins inside, a progress bar filling from left to right. Penny is a cartoon piggy bank with a rounded, friendly shape."
+          ],
+          "accepted": "e993e5fc718ace19a60c7d5435b618d8ffe2d047c28d7416fe86a7a6226bbee0",
+          "scores": {
+            "artifact": "e993e5fc718ace19a60c7d5435b618d8ffe2d047c28d7416fe86a7a6226bbee0",
+            "prompt": "Close-up of Penny's mouth with coins inside, a progress bar filling from left to right. Penny is a cartoon piggy bank with a rounded, friendly shape.",
+            "alignment": 0.06608537584543228,
+            "aesthetic": 5.432751178741455,
+            "characters": [
+              {
+                "name": "Penny",
+                "similarity": 0.8412370212735818,
+                "ratio": 0.876452423178816,
+                "reference_mean": 0.9598205208019038,
+                "detected": true,
+                "query": "yellow piggy bank",
+                "box": {
+                  "x0": 18,
+                  "y0": 134,
+                  "x1": 416,
+                  "y1": 648,
+                  "score": 0.7884203195571899
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.8298774025645925,
+              "ratio": 0.8827400346237687,
+              "reference_mean": 0.9401152887761495
+            }
+          }
+        },
+        {
+          "id": "sc02-sh03",
+          "characters": [
+            "Penny"
+          ],
+          "extras": [],
+          "status": "failed",
+          "attempts": 2,
+          "accepted_attempt": 1,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "alignment"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            }
+          ],
+          "prompts": [
+            "Penny bounces back upright after being knocked over, coins falling into its mouth. Bright and dynamic, with motion blur and playful sound cues.",
+            "Penny bounces back upright after being knocked over, coins falling around. Medium shot, eye-level. Room with Penny and coins. Bold motion graphics, bright and playful."
+          ],
+          "accepted": "ff794351aca31f9f05159c25dbda28191bd84dde33f7011d5b41b141b886f455",
+          "scores": {
+            "artifact": "ff794351aca31f9f05159c25dbda28191bd84dde33f7011d5b41b141b886f455",
+            "prompt": "Penny bounces back upright after being knocked over, coins falling into its mouth. Bright and dynamic, with motion blur and playful sound cues.",
+            "alignment": 0.024423090741038322,
+            "aesthetic": 5.183884143829346,
+            "characters": [
+              {
+                "name": "Penny",
+                "similarity": 0.7897280629107527,
+                "ratio": 0.8227872251063735,
+                "reference_mean": 0.9598205208019038,
+                "detected": true,
+                "query": "yellow piggy bank",
+                "box": {
+                  "x0": 32,
+                  "y0": 96,
+                  "x1": 410,
+                  "y1": 638,
+                  "score": 0.43968719244003296
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.8181082438433832,
+              "ratio": 0.8702211884123318,
+              "reference_mean": 0.9401152887761495
+            }
+          }
+        },
+        {
+          "id": "sc03-sh01",
+          "characters": [
+            "Penny"
+          ],
+          "extras": [],
+          "status": "failed",
+          "attempts": 2,
+          "accepted_attempt": 1,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "alignment"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            }
+          ],
+          "prompts": [
+            "A cartoon piggy bank (Penny) is knocked over by a small toy, but bounces back to a standing position on a colorful, playful floor with light bouncing effect",
+            "Penny, a cartoon piggy bank, is knocked over by a small toy but bounces back upright on a playful, colorful floor with dynamic motion"
+          ],
+          "accepted": "fe592919e487d27c52c61b5ad03f4101d7575297e204a0fa181e65a8fac7696f",
+          "scores": {
+            "artifact": "fe592919e487d27c52c61b5ad03f4101d7575297e204a0fa181e65a8fac7696f",
+            "prompt": "A cartoon piggy bank (Penny) is knocked over by a small toy, but bounces back to a standing position on a colorful, playful floor with light bouncing effect",
+            "alignment": 0.005301894154399633,
+            "aesthetic": 5.6536478996276855,
+            "characters": [
+              {
+                "name": "Penny",
+                "similarity": 0.9049973434690965,
+                "ratio": 0.9428818449442985,
+                "reference_mean": 0.9598205208019038,
+                "detected": true,
+                "query": "yellow piggy bank",
+                "box": {
+                  "x0": 59,
+                  "y0": 188,
+                  "x1": 376,
+                  "y1": 596,
+                  "score": 0.38716885447502136
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.7435171797004646,
+              "ratio": 0.7908787236812008,
+              "reference_mean": 0.9401152887761495
+            }
+          }
+        },
+        {
+          "id": "sc03-sh02",
+          "characters": [
+            "Penny"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "Coins fall into Penny's mouth while she stands upright, surrounded by playful confetti and bouncing coins in the air"
+          ],
+          "accepted": "13e992415810a71b7a575c20685b9d647e10199988d30d72cfcf8d7759076dd2",
+          "scores": {
+            "artifact": "13e992415810a71b7a575c20685b9d647e10199988d30d72cfcf8d7759076dd2",
+            "prompt": "Coins fall into Penny's mouth while she stands upright, surrounded by playful confetti and bouncing coins in the air",
+            "alignment": 0.4649015963077545,
+            "aesthetic": 5.456684112548828,
+            "characters": [
+              {
+                "name": "Penny",
+                "similarity": 0.8627724881347664,
+                "ratio": 0.8988893959195032,
+                "reference_mean": 0.9598205208019038,
+                "detected": true,
+                "query": "yellow piggy bank",
+                "box": {
+                  "x0": 20,
+                  "y0": 123,
+                  "x1": 415,
+                  "y1": 638,
+                  "score": 0.29037681221961975
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.7843170225265015,
+              "ratio": 0.8342774890381077,
+              "reference_mean": 0.9401152887761495
+            }
+          }
+        },
+        {
+          "id": "sc03-sh03",
+          "characters": [
+            "Penny"
+          ],
+          "extras": [],
+          "status": "failed",
+          "attempts": 2,
+          "accepted_attempt": 2,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "alignment"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            }
+          ],
+          "prompts": [
+            "Close-up of Penny's determined face and shiny body, with a small celebratory sound effect visual",
+            "Close-up of Penny's determined face, cartoon piggy bank, in a playful animated environment. Slow zoom-out with celebratory sound effect visual."
+          ],
+          "accepted": "019d0d2f31ef88707407e10c5c58697b5878da681037d293d16312d06716ea91",
+          "scores": {
+            "artifact": "019d0d2f31ef88707407e10c5c58697b5878da681037d293d16312d06716ea91",
+            "prompt": "Close-up of Penny's determined face, cartoon piggy bank, in a playful animated environment. Slow zoom-out with celebratory sound effect visual.",
+            "alignment": 0.0022872276604175568,
+            "aesthetic": 5.47788143157959,
+            "characters": [
+              {
+                "name": "Penny",
+                "similarity": 0.8982019600445517,
+                "ratio": 0.9358019969130567,
+                "reference_mean": 0.9598205208019038,
+                "detected": true,
+                "query": "yellow piggy bank",
+                "box": {
+                  "x0": 20,
+                  "y0": 137,
+                  "x1": 410,
+                  "y1": 648,
+                  "score": 0.2186693549156189
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.7218846431186596,
+              "ratio": 0.7678682090772245,
+              "reference_mean": 0.9401152887761495
+            }
+          }
+        },
+        {
+          "id": "sc04-sh01",
+          "characters": [
+            "Penny"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "A bright yellow piggy bank with a red roof stands proudly in a sunny room, coins falling into its mouth and piling up around its base. Playful, bold colors with dynamic motion lines."
+          ],
+          "accepted": "449ccce7bf439a45d78ddde28baf98c89858472babc424c3f7fe09a8599c2372",
+          "scores": {
+            "artifact": "449ccce7bf439a45d78ddde28baf98c89858472babc424c3f7fe09a8599c2372",
+            "prompt": "A bright yellow piggy bank with a red roof stands proudly in a sunny room, coins falling into its mouth and piling up around its base. Playful, bold colors with dynamic motion lines.",
+            "alignment": 0.2465333193540573,
+            "aesthetic": 5.421525478363037,
+            "characters": [
+              {
+                "name": "Penny",
+                "similarity": 0.8793208152661791,
+                "ratio": 0.9161304600276003,
+                "reference_mean": 0.9598205208019038,
+                "detected": true,
+                "query": "yellow piggy bank",
+                "box": {
+                  "x0": 45,
+                  "y0": 200,
+                  "x1": 390,
+                  "y1": 630,
+                  "score": 0.44788289070129395
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.7407033508401076,
+              "ratio": 0.7878856558160668,
+              "reference_mean": 0.9401152887761495
+            }
+          }
+        },
+        {
+          "id": "sc04-sh02",
+          "characters": [
+            "Penny"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 2,
+          "accepted_attempt": 2,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "alignment"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 2,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "A progress bar fills from left to right across the frame as a cheerful sound effect plays, with the piggy bank at center, coins spilling out in a celebratory motion.",
+            "A medium shot of Penny, a cartoon piggy bank, in a room. A progress bar fills from left to right with a celebratory sound effect."
+          ],
+          "accepted": "2f7a57fe804264db96e391d92d9f89770763b5a5b2bf8c8d8a50e0feb6851263",
+          "scores": {
+            "artifact": "2f7a57fe804264db96e391d92d9f89770763b5a5b2bf8c8d8a50e0feb6851263",
+            "prompt": "A medium shot of Penny, a cartoon piggy bank, in a room. A progress bar fills from left to right with a celebratory sound effect.",
+            "alignment": 0.24077458679676056,
+            "aesthetic": 5.665791034698486,
+            "characters": [
+              {
+                "name": "Penny",
+                "similarity": 0.8045431604152247,
+                "ratio": 0.8382225040813368,
+                "reference_mean": 0.9598205208019038,
+                "detected": true,
+                "query": "yellow piggy bank",
+                "box": {
+                  "x0": 32,
+                  "y0": 204,
+                  "x1": 404,
+                  "y1": 631,
+                  "score": 0.1625128984451294
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.672474607383438,
+              "ratio": 0.7153107873172359,
+              "reference_mean": 0.9401152887761495
+            }
+          }
+        },
+        {
+          "id": "sc04-sh03",
+          "characters": [
+            "Penny"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 2,
+          "accepted_attempt": 2,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "alignment"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 2,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "A close-up of the piggy bank's face, showing a satisfied expression, with coins forming a small pile at its base. Bright, playful lighting and animated motion lines.",
+            "Penny, a cartoon piggy bank, beams with satisfaction in a close-up shot with slow zoom out. Coins form a small pile at her base. Same room setting, focused on Penny."
+          ],
+          "accepted": "91008bbf3fa7b947de77b9908f38c101e1f53aa07fc9772539435beca07cc8f9",
+          "scores": {
+            "artifact": "91008bbf3fa7b947de77b9908f38c101e1f53aa07fc9772539435beca07cc8f9",
+            "prompt": "Penny, a cartoon piggy bank, beams with satisfaction in a close-up shot with slow zoom out. Coins form a small pile at her base. Same room setting, focused on Penny.",
+            "alignment": 0.36296918988227844,
+            "aesthetic": 5.603973388671875,
+            "characters": [
+              {
+                "name": "Penny",
+                "similarity": 0.8998006871709008,
+                "ratio": 0.9374676490758312,
+                "reference_mean": 0.9598205208019038,
+                "detected": true,
+                "query": "yellow piggy bank",
+                "box": {
+                  "x0": 30,
+                  "y0": 182,
+                  "x1": 405,
+                  "y1": 636,
+                  "score": 0.6578682065010071
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.8137118849816892,
+              "ratio": 0.8655447844497739,
+              "reference_mean": 0.9401152887761495
+            }
+          }
+        }
+      ],
+      "generated": 8,
+      "cache_hits": 31,
+      "revision_calls": 6,
+      "subject_calls": 1,
+      "queries": {
+        "Penny": "yellow piggy bank"
+      },
+      "image_seconds": [
+        6.921269122998638,
+        6.9306946720025735,
+        6.96359802599909,
+        6.943982716999017,
+        6.905840845000057,
+        6.972223284003121,
+        6.947459702998458,
+        6.8998150620027445
+      ],
+      "trajectory": {
+        "scored_before_accepted": []
+      }
+    },
+    {
+      "id": "b04-vague-music-video",
+      "run_id": "eval-keyframes-b04-vague-music-video-bfd182dd919a4492",
+      "aspect_ratio": "16:9",
+      "size": "768x432",
+      "characters": [
+        "Mara"
+      ],
+      "references": {
+        "Mara": [
+          "abc7491d4a5ff7f8e312e6d813d99a5807f5b300da53988e89318c653c6a7ac2",
+          "adf5764835c3740bdc55bcb70989c6d8591c834b3f2fe7f34cf4e6311485e8cf",
+          "ebdaf5f2fa5f8a2ea396be742e502e149debb463d750f5a008d77013c55f2550"
+        ]
+      },
+      "shots": [
+        {
+          "id": "sc01-sh01",
+          "characters": [
+            "Mara"
+          ],
+          "extras": [],
+          "status": "failed",
+          "attempts": 2,
+          "accepted_attempt": 2,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "character"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            }
+          ],
+          "prompts": [
+            "Mara in a yellow raincoat pedals down a long, empty road at dusk, the sky tinged with purple and orange, grainy 16mm film style, soft lighting, desaturated palette",
+            "Mara pedals down a long, empty road at dusk, wide shot, low angle, slight tilt-up, yellow raincoat, fair skin, wavy chestnut hair in a loose bun, white turtleneck, black ankle boots"
+          ],
+          "accepted": "120476f48fa29908489cc4e2494edfb55ee1f2daf866618f92b5b257b401609a",
+          "scores": {
+            "artifact": "120476f48fa29908489cc4e2494edfb55ee1f2daf866618f92b5b257b401609a",
+            "prompt": "Mara pedals down a long, empty road at dusk, wide shot, low angle, slight tilt-up, yellow raincoat, fair skin, wavy chestnut hair in a loose bun, white turtleneck, black ankle boots",
+            "alignment": 0.034100424498319626,
+            "aesthetic": 5.739375591278076,
+            "characters": [
+              {
+                "name": "Mara",
+                "similarity": 0.269239769329213,
+                "ratio": 0.3087528109822006,
+                "reference_mean": 0.8720237023031816,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 316,
+                  "y0": 40,
+                  "x1": 458,
+                  "y1": 380,
+                  "score": 0.3854903280735016
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.6000292252573396,
+              "ratio": 0.7606143998796369,
+              "reference_mean": 0.788874395951866
+            }
+          }
+        },
+        {
+          "id": "sc01-sh02",
+          "characters": [
+            "Mara"
+          ],
+          "extras": [],
+          "status": "failed",
+          "attempts": 2,
+          "accepted_attempt": 1,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "character"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            }
+          ],
+          "prompts": [
+            "Close-up of Mara's face through her yellow raincoat collar, wind tugging at the fabric, soft lighting, desaturated tones, grainy 16mm film texture",
+            "Close-up of Mara's face through yellow raincoat collar, wind tugging fabric, slow pull-back, same road at dusk"
+          ],
+          "accepted": "92cca0a82e4f1142a894a6d046123bbeb72b875dae879d23f87d7afc97ab681c",
+          "scores": {
+            "artifact": "92cca0a82e4f1142a894a6d046123bbeb72b875dae879d23f87d7afc97ab681c",
+            "prompt": "Close-up of Mara's face through her yellow raincoat collar, wind tugging at the fabric, soft lighting, desaturated tones, grainy 16mm film texture",
+            "alignment": 0.9597620368003845,
+            "aesthetic": 6.0043511390686035,
+            "characters": [
+              {
+                "name": "Mara",
+                "similarity": 0.47231082107567923,
+                "ratio": 0.5416261276249899,
+                "reference_mean": 0.8720237023031816,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 118,
+                  "y0": 1,
+                  "x1": 640,
+                  "y1": 432,
+                  "score": 0.35164499282836914
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.7778173418438106,
+              "ratio": 0.9859837584223863,
+              "reference_mean": 0.788874395951866
+            }
+          }
+        },
+        {
+          "id": "sc02-sh01",
+          "characters": [
+            "Mara"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "Mara in a yellow raincoat stands at a quiet crossroads, twilight lighting her from the side, her head turning left then right, the road stretching into the distance with soft shadows and grainy texture"
+          ],
+          "accepted": "c98a62ec189630952ec8fd1b438698f3cd2cb58ad43f1658941b284f7f048e23",
+          "scores": {
+            "artifact": "c98a62ec189630952ec8fd1b438698f3cd2cb58ad43f1658941b284f7f048e23",
+            "prompt": "Mara in a yellow raincoat stands at a quiet crossroads, twilight lighting her from the side, her head turning left then right, the road stretching into the distance with soft shadows and grainy texture",
+            "alignment": 0.9989836812019348,
+            "aesthetic": 5.785028457641602,
+            "characters": [
+              {
+                "name": "Mara",
+                "similarity": 0.5624706370081193,
+                "ratio": 0.645017601611661,
+                "reference_mean": 0.8720237023031816,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 347,
+                  "y0": 36,
+                  "x1": 443,
+                  "y1": 430,
+                  "score": 0.35667070746421814
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.6271219099689793,
+              "ratio": 0.7949578705901412,
+              "reference_mean": 0.788874395951866
+            }
+          }
+        },
+        {
+          "id": "sc02-sh02",
+          "characters": [
+            "Mara"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "Mara in a yellow raincoat stands motionless at a crossroads, wind gently lifting her coat, the fading light casting soft shadows across the desolate road and darkening sky, grainy texture and low contrast"
+          ],
+          "accepted": "a63d12ef8d68478bfa445e141b5c2ebe26c0caf72d0a7cf155b6ee2c7a259c3b",
+          "scores": {
+            "artifact": "a63d12ef8d68478bfa445e141b5c2ebe26c0caf72d0a7cf155b6ee2c7a259c3b",
+            "prompt": "Mara in a yellow raincoat stands motionless at a crossroads, wind gently lifting her coat, the fading light casting soft shadows across the desolate road and darkening sky, grainy texture and low contrast",
+            "alignment": 0.9989995360374451,
+            "aesthetic": 5.5126237869262695,
+            "characters": [
+              {
+                "name": "Mara",
+                "similarity": 0.7151817066950239,
+                "ratio": 0.8201402150034363,
+                "reference_mean": 0.8720237023031816,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 320,
+                  "y0": 27,
+                  "x1": 464,
+                  "y1": 428,
+                  "score": 0.3849699795246124
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.697686624270506,
+              "ratio": 0.8844077432994492,
+              "reference_mean": 0.788874395951866
+            }
+          }
+        },
+        {
+          "id": "sc03-sh01",
+          "characters": [
+            "Mara"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "Mara walking on an empty road at dusk, her yellow raincoat glowing faintly, the sky transitioning to night, soft shadows and muted colors"
+          ],
+          "accepted": "476e3c3de9da960d6ab69eeb2992e59dd0766fcc1d78a714583326659a6a25a3",
+          "scores": {
+            "artifact": "476e3c3de9da960d6ab69eeb2992e59dd0766fcc1d78a714583326659a6a25a3",
+            "prompt": "Mara walking on an empty road at dusk, her yellow raincoat glowing faintly, the sky transitioning to night, soft shadows and muted colors",
+            "alignment": 0.9939963817596436,
+            "aesthetic": 5.675793170928955,
+            "characters": [
+              {
+                "name": "Mara",
+                "similarity": 0.6979347684471724,
+                "ratio": 0.8003621536935212,
+                "reference_mean": 0.8720237023031816,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 326,
+                  "y0": 16,
+                  "x1": 454,
+                  "y1": 430,
+                  "score": 0.3591393828392029
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.7418147937743632,
+              "ratio": 0.9403458872299688,
+              "reference_mean": 0.788874395951866
+            }
+          }
+        },
+        {
+          "id": "sc03-sh02",
+          "characters": [
+            "Mara"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "Mara walking on an endless, desolate road under a darkening sky, her figure small against the horizon, soft lighting and atmospheric depth"
+          ],
+          "accepted": "17a6db11d67c96c097170cc9e9a70a583cd7e11fc77ac721db46f0dd2059a69b",
+          "scores": {
+            "artifact": "17a6db11d67c96c097170cc9e9a70a583cd7e11fc77ac721db46f0dd2059a69b",
+            "prompt": "Mara walking on an endless, desolate road under a darkening sky, her figure small against the horizon, soft lighting and atmospheric depth",
+            "alignment": 0.8577680587768555,
+            "aesthetic": 5.86405086517334,
+            "characters": [
+              {
+                "name": "Mara",
+                "similarity": 0.6366250899866233,
+                "ratio": 0.730054800466059,
+                "reference_mean": 0.8720237023031816,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 340,
+                  "y0": 137,
+                  "x1": 426,
+                  "y1": 402,
+                  "score": 0.42793452739715576
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.6829292240876905,
+              "ratio": 0.8657008360166885,
+              "reference_mean": 0.788874395951866
+            }
+          }
+        },
+        {
+          "id": "sc04-sh01",
+          "characters": [
+            "Mara"
+          ],
+          "extras": [],
+          "status": "failed",
+          "attempts": 2,
+          "accepted_attempt": 2,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "alignment",
+            "character"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            }
+          ],
+          "prompts": [
+            "A lone figure on a bicycle travels down an empty road at sunset, the sky transitioning from golden hues to deep blues, soft shadows falling across the landscape, muted tones with subtle yellow highlights",
+            "Mara, late teens, rides her bike slowly down an empty road at fading daylight, low angle wide shot with slow pull back, desolate landscape, horizon stretching behind her"
+          ],
+          "accepted": "ee65fe19aa0bff779a1b9b43508767d19f439c6075f3fc10791eced84c87d8b5",
+          "scores": {
+            "artifact": "ee65fe19aa0bff779a1b9b43508767d19f439c6075f3fc10791eced84c87d8b5",
+            "prompt": "Mara, late teens, rides her bike slowly down an empty road at fading daylight, low angle wide shot with slow pull back, desolate landscape, horizon stretching behind her",
+            "alignment": 0.015663648024201393,
+            "aesthetic": 5.7694501876831055,
+            "characters": [
+              {
+                "name": "Mara",
+                "similarity": 0.31296605228092284,
+                "ratio": 0.358896267904553,
+                "reference_mean": 0.8720237023031816,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 318,
+                  "y0": 71,
+                  "x1": 454,
+                  "y1": 341,
+                  "score": 0.43362167477607727
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.5860902072824273,
+              "ratio": 0.7429448975527255,
+              "reference_mean": 0.788874395951866
+            }
+          }
+        },
+        {
+          "id": "sc04-sh02",
+          "characters": [
+            "Mara"
+          ],
+          "extras": [],
+          "status": "failed",
+          "attempts": 2,
+          "accepted_attempt": 2,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "character",
+            "style"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character",
+                "style"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            }
+          ],
+          "prompts": [
+            "Mara's silhouette is seen from above as she stops cycling, the sky darkening with approaching storm clouds, soft light casting long shadows, grainy texture and atmospheric haze",
+            "Mara, late teens, slender, fair skin, wavy chestnut hair in a loose bun, yellow raincoat, white turtleneck, black ankle boots, stops cycling in a medium high-angle slow zoom out shot. Dusk, desolate landscape, darkening sky with storm clouds, wind, distant thunder, muted tones with yellow pops, grainy 16mm film, melancholic, desaturated, atmospheric."
+          ],
+          "accepted": "3a4f26a54ae79ce4d77862526514caf4e38c56cdb5c0da3083d174d4aafa8016",
+          "scores": {
+            "artifact": "3a4f26a54ae79ce4d77862526514caf4e38c56cdb5c0da3083d174d4aafa8016",
+            "prompt": "Mara, late teens, slender, fair skin, wavy chestnut hair in a loose bun, yellow raincoat, white turtleneck, black ankle boots, stops cycling in a medium high-angle slow zoom out shot. Dusk, desolate landscape, darkening sky with storm clouds, wind, distant thunder, muted tones with yellow pops, grainy 16mm film, melancholic, desaturated, atmospheric.",
+            "alignment": 0.015306354500353336,
+            "aesthetic": 5.955175876617432,
+            "characters": [
+              {
+                "name": "Mara",
+                "similarity": 0.2706528856484789,
+                "ratio": 0.31037331317214517,
+                "reference_mean": 0.8720237023031816,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 340,
+                  "y0": 149,
+                  "x1": 453,
+                  "y1": 370,
+                  "score": 0.4430882930755615
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.4639700836351185,
+              "ratio": 0.5881418968799034,
+              "reference_mean": 0.788874395951866
+            }
+          }
+        },
+        {
+          "id": "sc05-sh01",
+          "characters": [
+            "Mara"
+          ],
+          "extras": [],
+          "status": "failed",
+          "attempts": 2,
+          "accepted_attempt": 2,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "alignment"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            }
+          ],
+          "prompts": [
+            "Wide shot of an empty road at dusk, the camera slowly pulling back to reveal the horizon, the sky shifting to dark blues, long shadows from the setting sun, grainy texture",
+            "Wide shot of Mara on an empty road at dusk, camera slowly pulling back to reveal the horizon, darkening sky, long shadows, grainy texture"
+          ],
+          "accepted": "50c396b566ef2ac47ef288d2feb21f9892834ae561f3f3a3371f666df0de46bd",
+          "scores": {
+            "artifact": "50c396b566ef2ac47ef288d2feb21f9892834ae561f3f3a3371f666df0de46bd",
+            "prompt": "Wide shot of Mara on an empty road at dusk, camera slowly pulling back to reveal the horizon, darkening sky, long shadows, grainy texture",
+            "alignment": 0.0004655269149225205,
+            "aesthetic": 5.531710624694824,
+            "characters": [
+              {
+                "name": "Mara",
+                "similarity": 0.789898946482255,
+                "ratio": 0.9058227940318372,
+                "reference_mean": 0.8720237023031816,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 338,
+                  "y0": 91,
+                  "x1": 436,
+                  "y1": 398,
+                  "score": 0.41525450348854065
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.654473433005394,
+              "ratio": 0.8296294522472083,
+              "reference_mean": 0.788874395951866
+            }
+          }
+        },
+        {
+          "id": "sc05-sh02",
+          "characters": [
+            "Mara"
+          ],
+          "extras": [],
+          "status": "failed",
+          "attempts": 2,
+          "accepted_attempt": 1,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "character"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            }
+          ],
+          "prompts": [
+            "Close-up of Mara\u2019s yellow raincoat fluttering in slow motion as she sits on her bike, the last light of dusk casting soft shadows, shallow depth of field, grainy film texture, distant thunder audible",
+            "Close-up of Mara on her bike, slow motion, shallow depth of field, open road at dusk, yellow raincoat fluttering, faint smile, sky visible, screen fades to black, distant thunder, grainy film texture"
+          ],
+          "accepted": "3d36bff7815393eab6bbcd150c61f673ab92104a5080c233107498bad1c4c8aa",
+          "scores": {
+            "artifact": "3d36bff7815393eab6bbcd150c61f673ab92104a5080c233107498bad1c4c8aa",
+            "prompt": "Close-up of Mara\u2019s yellow raincoat fluttering in slow motion as she sits on her bike, the last light of dusk casting soft shadows, shallow depth of field, grainy film texture, distant thunder audible",
+            "alignment": 0.9911527037620544,
+            "aesthetic": 5.953103065490723,
+            "characters": [
+              {
+                "name": "Mara",
+                "similarity": 0.2577545353059276,
+                "ratio": 0.2955820290493808,
+                "reference_mean": 0.8720237023031816,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 187,
+                  "y0": 9,
+                  "x1": 592,
+                  "y1": 432,
+                  "score": 0.3916385769844055
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.6159453868725979,
+              "ratio": 0.7807901866676636,
+              "reference_mean": 0.788874395951866
+            }
+          }
+        },
+        {
+          "id": "sc06-sh01",
+          "characters": [
+            "Mara"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "Mara in a yellow raincoat standing in a vast, overgrown field, wind causing her coat to flutter, soft lighting, desaturated tones with yellow accents"
+          ],
+          "accepted": "93b1bf9085bac875d3579066f271049d521a0d18af6f2e71867d2b0ca787aeba",
+          "scores": {
+            "artifact": "93b1bf9085bac875d3579066f271049d521a0d18af6f2e71867d2b0ca787aeba",
+            "prompt": "Mara in a yellow raincoat standing in a vast, overgrown field, wind causing her coat to flutter, soft lighting, desaturated tones with yellow accents",
+            "alignment": 0.9958011507987976,
+            "aesthetic": 5.960447311401367,
+            "characters": [
+              {
+                "name": "Mara",
+                "similarity": 0.640052056867235,
+                "ratio": 0.7339847015359042,
+                "reference_mean": 0.8720237023031816,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 311,
+                  "y0": 39,
+                  "x1": 451,
+                  "y1": 428,
+                  "score": 0.418756365776062
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.6966795934661829,
+              "ratio": 0.8831312019267152,
+              "reference_mean": 0.788874395951866
+            }
+          }
+        },
+        {
+          "id": "sc06-sh02",
+          "characters": [
+            "Mara"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 2,
+          "accepted_attempt": 2,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "alignment",
+            "character"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            }
+          ],
+          "prompts": [
+            "Close-up of Mara's yellow raincoat caught in the wind, slow motion, grainy texture, soft lighting, desaturated with yellow highlights",
+            "Close-up of Mara in a yellow raincoat, slow push-in, grainy texture, same field, distant trees, fading light, wind tugging at the fabric"
+          ],
+          "accepted": "9853b0e4a090fc25068e238ecdbfb4439343545e96e2db72ef7e705181cac74e",
+          "scores": {
+            "artifact": "9853b0e4a090fc25068e238ecdbfb4439343545e96e2db72ef7e705181cac74e",
+            "prompt": "Close-up of Mara in a yellow raincoat, slow push-in, grainy texture, same field, distant trees, fading light, wind tugging at the fabric",
+            "alignment": 0.23091977834701538,
+            "aesthetic": 5.812758445739746,
+            "characters": [
+              {
+                "name": "Mara",
+                "similarity": 0.5652734859270471,
+                "ratio": 0.6482317905282293,
+                "reference_mean": 0.8720237023031816,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 151,
+                  "y0": 2,
+                  "x1": 632,
+                  "y1": 430,
+                  "score": 0.3655698895454407
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.762640889532516,
+              "ratio": 0.9667456485418108,
+              "reference_mean": 0.788874395951866
+            }
+          }
+        }
+      ],
+      "generated": 12,
+      "cache_hits": 29,
+      "revision_calls": 7,
+      "subject_calls": 1,
+      "queries": {
+        "Mara": "woman"
+      },
+      "image_seconds": [
+        6.8978580179973505,
+        6.91523517600217,
+        6.919218202998309,
+        6.960934696002369,
+        6.883322950998263,
+        6.843829073000961,
+        6.922569005000696,
+        6.909817763000319,
+        6.92379334799989,
+        6.933145258000877,
+        6.917714688999695,
+        6.912011026000982
+      ],
+      "trajectory": {
+        "scored_before_accepted": []
+      }
+    },
+    {
+      "id": "b09-budget-app",
+      "run_id": "eval-keyframes-b09-budget-app-57c17effa4054251",
+      "aspect_ratio": "1:1",
+      "size": "576x576",
+      "characters": [
+        "Priya"
+      ],
+      "references": {
+        "Priya": [
+          "6d1550723c118cb6ccb001766f4d772fe8d94c6862195b28ba8366bb680a0340",
+          "69e659fd3e96ab3cbfabdeaf2732b4ac820c6a1ca895c9fbd9fe96188ce96339",
+          "4b6458d7121924984d8ecd7d0eb7514823bbbf701277855070d3d61681690247"
+        ]
+      },
+      "shots": [
+        {
+          "id": "sc01-sh01",
+          "characters": [
+            "Priya"
+          ],
+          "extras": [],
+          "status": "failed",
+          "attempts": 2,
+          "accepted_attempt": 1,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "alignment",
+            "character"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            }
+          ],
+          "prompts": [
+            "Priya, early 20s Asian woman, sits at a cluttered desk in a modern apartment bedroom. Bills and receipts are scattered around her. Her phone shows a low bank balance. Bright pastel lighting, soft shadows, flat 2D style",
+            "Priya, early 20s Asian woman, sits at a cluttered desk in a modern apartment bedroom. Bills and receipts are scattered around her. Her phone shows a low bank balance. Wide shot, eye level"
+          ],
+          "accepted": "a61f7e005849c398332a75d06f13787edb2a52bf98689e5d6383f53ade7df05f",
+          "scores": {
+            "artifact": "a61f7e005849c398332a75d06f13787edb2a52bf98689e5d6383f53ade7df05f",
+            "prompt": "Priya, early 20s Asian woman, sits at a cluttered desk in a modern apartment bedroom. Bills and receipts are scattered around her. Her phone shows a low bank balance. Bright pastel lighting, soft shadows, flat 2D style",
+            "alignment": 0.02048855647444725,
+            "aesthetic": 6.450153350830078,
+            "characters": [
+              {
+                "name": "Priya",
+                "similarity": 0.5226219543351173,
+                "ratio": 0.5350397612549688,
+                "reference_mean": 0.9767908708490659,
+                "detected": true,
+                "query": "young woman",
+                "box": {
+                  "x0": 170,
+                  "y0": 137,
+                  "x1": 421,
+                  "y1": 456,
+                  "score": 0.5700321793556213
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.5882538885248649,
+              "ratio": 0.6503988498564354,
+              "reference_mean": 0.9044509974990148
+            }
+          }
+        },
+        {
+          "id": "sc01-sh02",
+          "characters": [
+            "Priya"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "Close-up of Priya's face, showing stress and worry. Her frown and furrowed brows are visible. Soft pastel lighting, flat 2D style"
+          ],
+          "accepted": "c2244ab907cf83bd4f7f9346f5ef9a6b93fc35e31aeefb5102253c45b48070b4",
+          "scores": {
+            "artifact": "c2244ab907cf83bd4f7f9346f5ef9a6b93fc35e31aeefb5102253c45b48070b4",
+            "prompt": "Close-up of Priya's face, showing stress and worry. Her frown and furrowed brows are visible. Soft pastel lighting, flat 2D style",
+            "alignment": 0.8438951373100281,
+            "aesthetic": 5.963027000427246,
+            "characters": [
+              {
+                "name": "Priya",
+                "similarity": 0.6044489219695184,
+                "ratio": 0.6188109860651206,
+                "reference_mean": 0.9767908708490659,
+                "detected": true,
+                "query": "young woman",
+                "box": {
+                  "x0": 46,
+                  "y0": 17,
+                  "x1": 530,
+                  "y1": 576,
+                  "score": 0.30996283888816833
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.7661891779950003,
+              "ratio": 0.8471317739862794,
+              "reference_mean": 0.9044509974990148
+            }
+          }
+        },
+        {
+          "id": "sc02-sh01",
+          "characters": [
+            "Priya"
+          ],
+          "extras": [],
+          "status": "failed",
+          "attempts": 2,
+          "accepted_attempt": 1,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "character"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            }
+          ],
+          "prompts": [
+            "Priya sits at her desk, smiling as she opens a budgeting app on her phone. A vibrant 2D interface shows colorful charts and icons, with soft pastel lighting. Flat illustration style.",
+            "Priya opens the budgeting app on her phone. A vibrant 2D interface displays colorful charts and icons. Medium shot, eye-level, smooth zoom in."
+          ],
+          "accepted": "5a21546d4420b65a93347e3e3ef9c3bf3def5936be727e4df81485d9442e8393",
+          "scores": {
+            "artifact": "5a21546d4420b65a93347e3e3ef9c3bf3def5936be727e4df81485d9442e8393",
+            "prompt": "Priya sits at her desk, smiling as she opens a budgeting app on her phone. A vibrant 2D interface shows colorful charts and icons, with soft pastel lighting. Flat illustration style.",
+            "alignment": 0.998793363571167,
+            "aesthetic": 6.367184638977051,
+            "characters": [
+              {
+                "name": "Priya",
+                "similarity": 0.45268303227927864,
+                "ratio": 0.4634390490216072,
+                "reference_mean": 0.9767908708490659,
+                "detected": true,
+                "query": "young woman",
+                "box": {
+                  "x0": 117,
+                  "y0": 65,
+                  "x1": 464,
+                  "y1": 576,
+                  "score": 0.5293698310852051
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.6223791992282676,
+              "ratio": 0.6881292639946981,
+              "reference_mean": 0.9044509974990148
+            }
+          }
+        },
+        {
+          "id": "sc02-sh02",
+          "characters": [
+            "Priya"
+          ],
+          "extras": [],
+          "status": "failed",
+          "attempts": 2,
+          "accepted_attempt": 2,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "character"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            }
+          ],
+          "prompts": [
+            "Close-up of Priya's fingers tapping on her phone. The screen shows a flat 2D interface with interactive financial goals and spending categories. Soft pastel colors and lighting. Friendly, clean design.",
+            "Close-up of Priya tapping her phone. Screen displays a flat 2D financial app interface with goals and spending categories. Friendly, clean design."
+          ],
+          "accepted": "01f59a77886d2f600b5e5cc0efb775128736a9809c9e681019788db470fb3ae8",
+          "scores": {
+            "artifact": "01f59a77886d2f600b5e5cc0efb775128736a9809c9e681019788db470fb3ae8",
+            "prompt": "Close-up of Priya tapping her phone. Screen displays a flat 2D financial app interface with goals and spending categories. Friendly, clean design.",
+            "alignment": 0.9863631129264832,
+            "aesthetic": 6.06840705871582,
+            "characters": [
+              {
+                "name": "Priya",
+                "similarity": 0.24573243051941107,
+                "ratio": 0.2515711784916771,
+                "reference_mean": 0.9767908708490659,
+                "detected": true,
+                "query": "young woman",
+                "box": {
+                  "x0": 84,
+                  "y0": 5,
+                  "x1": 576,
+                  "y1": 576,
+                  "score": 0.3089194595813751
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.6473363361449715,
+              "ratio": 0.7157229500934645,
+              "reference_mean": 0.9044509974990148
+            }
+          }
+        },
+        {
+          "id": "sc03-sh01",
+          "characters": [
+            "Priya"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "Priya stands in her living room with a phone in her hand, smiling at the screen showing a colorful budgeting app interface. Soft pastel lighting illuminates her face. Flat 2D style with bright colors."
+          ],
+          "accepted": "402578e87b1e54d41fe138e0689cc8659a5d0ac58082c0c0dda4dcb771c7e73f",
+          "scores": {
+            "artifact": "402578e87b1e54d41fe138e0689cc8659a5d0ac58082c0c0dda4dcb771c7e73f",
+            "prompt": "Priya stands in her living room with a phone in her hand, smiling at the screen showing a colorful budgeting app interface. Soft pastel lighting illuminates her face. Flat 2D style with bright colors.",
+            "alignment": 0.9998910427093506,
+            "aesthetic": 6.348424911499023,
+            "characters": [
+              {
+                "name": "Priya",
+                "similarity": 0.6493605109303033,
+                "ratio": 0.6647897009580496,
+                "reference_mean": 0.9767908708490659,
+                "detected": true,
+                "query": "young woman",
+                "box": {
+                  "x0": 184,
+                  "y0": 35,
+                  "x1": 414,
+                  "y1": 576,
+                  "score": 0.5477060079574585
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.643601985997569,
+              "ratio": 0.7115940916392987,
+              "reference_mean": 0.9044509974990148
+            }
+          }
+        },
+        {
+          "id": "sc03-sh02",
+          "characters": [
+            "Priya"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 1,
+          "first_failures": [
+            "character"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            }
+          ],
+          "prompts": [
+            "Close-up of the app logo appearing on screen while Priya continues smiling. Bright, pastel-colored design with soft lighting. Flat 2D style."
+          ],
+          "accepted": "1a772e0e17cef613c4333711e24b4628253288bb10d63efd5563878f76ee5711",
+          "scores": {
+            "artifact": "1a772e0e17cef613c4333711e24b4628253288bb10d63efd5563878f76ee5711",
+            "prompt": "Close-up of the app logo appearing on screen while Priya continues smiling. Bright, pastel-colored design with soft lighting. Flat 2D style.",
+            "alignment": 0.9969245791435242,
+            "aesthetic": 5.051873207092285,
+            "characters": [
+              {
+                "name": "Priya",
+                "similarity": 0.8985400385206914,
+                "ratio": 0.9198898815870835,
+                "reference_mean": 0.9767908708490659,
+                "detected": true,
+                "query": "young woman",
+                "box": {
+                  "x0": 319,
+                  "y0": 78,
+                  "x1": 520,
+                  "y1": 576,
+                  "score": 0.4618054926395416
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.6394444336702098,
+              "ratio": 0.7069973226171452,
+              "reference_mean": 0.9044509974990148
+            }
+          }
+        }
+      ],
+      "generated": 4,
+      "cache_hits": 17,
+      "revision_calls": 3,
+      "subject_calls": 1,
+      "queries": {
+        "Priya": "young woman"
+      },
+      "image_seconds": [
+        6.89424984300058,
+        6.941194762002851,
+        6.8458478130014555,
+        6.851196751002135
+      ],
+      "trajectory": {
+        "scored_before_accepted": []
+      }
+    },
+    {
+      "id": "b25-jewellery-loop",
+      "run_id": "eval-keyframes-b25-jewellery-loop-d034e23e3330425c",
+      "aspect_ratio": "1:1",
+      "size": "576x576",
+      "characters": [
+        "Silver Necklace",
+        "Velvet Pillow"
+      ],
+      "references": {
+        "Silver Necklace": [
+          "ee4d8068a1d8edfba64890fffac6201f22f402f242f3458513db3e72a4e64caa",
+          "c36d3a491a1f8727b7b62dc24583f08c2bcdbfe6a2ebc19aea2ba431ee392b53",
+          "53663f5d18eec6076825704602a2fe6697cd3386561a2f72f7878d5dac8a4859"
+        ],
+        "Velvet Pillow": [
+          "e9dd9d90cbd267b799bad673918813e59b11bdbd318720998404d4001813b1bf",
+          "81158aaee7a24f592009c25e1275d9940a830b797d3efe16044a7e2df7b9f894",
+          "1b2d7fea4212c201acde4f96ad819a993828c0591939cbceac760f61a2c0d7f4"
+        ]
+      },
+      "shots": [
+        {
+          "id": "sc01-sh01",
+          "characters": [
+            "Silver Necklace",
+            "Velvet Pillow"
+          ],
+          "extras": [],
+          "status": "failed",
+          "attempts": 2,
+          "accepted_attempt": 2,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "character"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            }
+          ],
+          "prompts": [
+            "A minimalist white studio with soft even lighting. A sleek silver necklace with delicate filigree is placed on a deep black velvet pillow. The composition is centered and minimalist with clean lines and neutral tones.",
+            "Silver Necklace centered on a white background, minimalist white studio, soft even lighting. Velvet Pillow in deep black, textured, matte finish."
+          ],
+          "accepted": "689e7fed5f45b544d79f56295b21db60443969981ef20749474837bec8b02ff5",
+          "scores": {
+            "artifact": "689e7fed5f45b544d79f56295b21db60443969981ef20749474837bec8b02ff5",
+            "prompt": "Silver Necklace centered on a white background, minimalist white studio, soft even lighting. Velvet Pillow in deep black, textured, matte finish.",
+            "alignment": 0.9822876453399658,
+            "aesthetic": 4.872267723083496,
+            "characters": [
+              {
+                "name": "Silver Necklace",
+                "similarity": 0.11547642546986261,
+                "ratio": 0.14141412143430812,
+                "reference_mean": 0.8165834097658027,
+                "detected": true,
+                "query": "silver necklace",
+                "box": {
+                  "x0": 225,
+                  "y0": 177,
+                  "x1": 338,
+                  "y1": 304,
+                  "score": 0.5798763036727905
+                }
+              },
+              {
+                "name": "Velvet Pillow",
+                "similarity": 0.7624350322444886,
+                "ratio": 0.834782249547716,
+                "reference_mean": 0.9133340253192674,
+                "detected": true,
+                "query": "velvet pillow",
+                "box": {
+                  "x0": 140,
+                  "y0": 161,
+                  "x1": 441,
+                  "y1": 496,
+                  "score": 0.5967268943786621
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.6780717798016,
+              "ratio": 0.9638323555045071,
+              "reference_mean": 0.7035163075083437
+            }
+          }
+        },
+        {
+          "id": "sc02-sh01",
+          "characters": [
+            "Silver Necklace",
+            "Velvet Pillow"
+          ],
+          "extras": [],
+          "status": "failed",
+          "attempts": 2,
+          "accepted_attempt": 1,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "character"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            }
+          ],
+          "prompts": [
+            "A minimalist white studio with soft lighting. A deep black velvet pillow is centered. A sleek silver necklace rests on the pillow, rotating slowly, catching light and highlighting its delicate filigree.",
+            "Silver Necklace rotates slowly on a deep black velvet pillow in a minimalist white studio. Soft light highlights its delicate filigree."
+          ],
+          "accepted": "c3e336d55eb61add169372b4022a7db549c328c5466a7e4341641fc26a790c6c",
+          "scores": {
+            "artifact": "c3e336d55eb61add169372b4022a7db549c328c5466a7e4341641fc26a790c6c",
+            "prompt": "A minimalist white studio with soft lighting. A deep black velvet pillow is centered. A sleek silver necklace rests on the pillow, rotating slowly, catching light and highlighting its delicate filigree.",
+            "alignment": 0.9994966983795166,
+            "aesthetic": 4.793389797210693,
+            "characters": [
+              {
+                "name": "Silver Necklace",
+                "similarity": 0.10383030532744697,
+                "ratio": 0.12715211218560718,
+                "reference_mean": 0.8165834097658027,
+                "detected": true,
+                "query": "silver necklace",
+                "box": {
+                  "x0": 229,
+                  "y0": 176,
+                  "x1": 361,
+                  "y1": 343,
+                  "score": 0.6780072450637817
+                }
+              },
+              {
+                "name": "Velvet Pillow",
+                "similarity": 0.7289740552086037,
+                "ratio": 0.7981461710613285,
+                "reference_mean": 0.9133340253192674,
+                "detected": true,
+                "query": "velvet pillow",
+                "box": {
+                  "x0": 141,
+                  "y0": 160,
+                  "x1": 441,
+                  "y1": 496,
+                  "score": 0.527255654335022
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.6641277933447021,
+              "ratio": 0.9440119386810739,
+              "reference_mean": 0.7035163075083437
+            }
+          }
+        },
+        {
+          "id": "sc03-sh01",
+          "characters": [
+            "Silver Necklace",
+            "Velvet Pillow"
+          ],
+          "extras": [],
+          "status": "failed",
+          "attempts": 2,
+          "accepted_attempt": 2,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "character"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            }
+          ],
+          "prompts": [
+            "A sleek silver necklace with delicate filigree sits on a centered black velvet pillow in a clean white studio. Soft, even lighting highlights the smooth finish and subtle reflections of the necklace, creating a minimalist and elegant composition.",
+            "Silver Necklace centered on black velvet pillow in minimalist white studio. Slow pull-out shot. Soft lighting highlights sleek silver and delicate filigree."
+          ],
+          "accepted": "1f72a9fb892cff9c4b0b1a15fe03d6b85eb2bc6b0e9a479490b07253ceae5188",
+          "scores": {
+            "artifact": "1f72a9fb892cff9c4b0b1a15fe03d6b85eb2bc6b0e9a479490b07253ceae5188",
+            "prompt": "Silver Necklace centered on black velvet pillow in minimalist white studio. Slow pull-out shot. Soft lighting highlights sleek silver and delicate filigree.",
+            "alignment": 0.9956685304641724,
+            "aesthetic": 4.792092800140381,
+            "characters": [
+              {
+                "name": "Silver Necklace",
+                "similarity": 0.10663133708897539,
+                "ratio": 0.13058229669343566,
+                "reference_mean": 0.8165834097658027,
+                "detected": true,
+                "query": "silver necklace",
+                "box": {
+                  "x0": 229,
+                  "y0": 176,
+                  "x1": 346,
+                  "y1": 314,
+                  "score": 0.5851604342460632
+                }
+              },
+              {
+                "name": "Velvet Pillow",
+                "similarity": 0.7230211897853899,
+                "ratio": 0.791628440134647,
+                "reference_mean": 0.9133340253192674,
+                "detected": true,
+                "query": "velvet pillow",
+                "box": {
+                  "x0": 141,
+                  "y0": 161,
+                  "x1": 441,
+                  "y1": 496,
+                  "score": 0.585397481918335
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.6589138918887164,
+              "ratio": 0.936600736694226,
+              "reference_mean": 0.7035163075083437
+            }
+          }
+        }
+      ],
+      "generated": 6,
+      "cache_hits": 12,
+      "revision_calls": 3,
+      "subject_calls": 2,
+      "queries": {
+        "Silver Necklace": "silver necklace",
+        "Velvet Pillow": "velvet pillow"
+      },
+      "image_seconds": [
+        9.104607864999707,
+        9.097006446001615,
+        9.37259451400314,
+        9.422549117000017,
+        9.358729228999437,
+        9.127569514999777
+      ],
+      "trajectory": {
+        "scored_before_accepted": []
+      }
+    },
+    {
+      "id": "b26-startup-recruiting",
+      "run_id": "eval-keyframes-b26-startup-recruiting-d6711ada20c9496a",
+      "aspect_ratio": "9:16",
+      "size": "432x768",
+      "characters": [
+        "Dana"
+      ],
+      "references": {
+        "Dana": [
+          "b897ef8b5aa8a022bfb5602c9e22ce6214964072f5674e14ca784f8b188f2a6f",
+          "0b3e940a32e305af777faccc438069920d6168380497ed1aace832cba2db9e88",
+          "98a7060b482f16a9a7ddf63ac198c47e8c78905e3d03d9e6410f4a97cf5b5729"
+        ]
+      },
+      "shots": [
+        {
+          "id": "sc01-sh01",
+          "characters": [
+            "Dana"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "Dana, CTO, walking down a sunlit modern office hallway with vibrant pastel tones in the background, natural lighting highlights her glasses and grey hair"
+          ],
+          "accepted": "9492cb90d72321f48f5402d33ba7219a07f4cc7e079686842e8b8e89ba32b091",
+          "scores": {
+            "artifact": "9492cb90d72321f48f5402d33ba7219a07f4cc7e079686842e8b8e89ba32b091",
+            "prompt": "Dana, CTO, walking down a sunlit modern office hallway with vibrant pastel tones in the background, natural lighting highlights her glasses and grey hair",
+            "alignment": 0.9808759689331055,
+            "aesthetic": 5.728070259094238,
+            "characters": [
+              {
+                "name": "Dana",
+                "similarity": 0.9230007103028124,
+                "ratio": 1.0294000865902941,
+                "reference_mean": 0.8966394333228485,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 82,
+                  "y0": 70,
+                  "x1": 350,
+                  "y1": 764,
+                  "score": 0.3555510938167572
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.9015318888431709,
+              "ratio": 1.0388837127570165,
+              "reference_mean": 0.8677890294869117
+            }
+          }
+        },
+        {
+          "id": "sc01-sh02",
+          "characters": [
+            "Dana"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "Dana, facing the camera in a modern office, standing in a sunlit corner with pastel tones and vibrant lighting, smiling warmly"
+          ],
+          "accepted": "4bf04256498e76e51eb158ca7102d7ca90b21e35f9d9e0697dbc6934e604210a",
+          "scores": {
+            "artifact": "4bf04256498e76e51eb158ca7102d7ca90b21e35f9d9e0697dbc6934e604210a",
+            "prompt": "Dana, facing the camera in a modern office, standing in a sunlit corner with pastel tones and vibrant lighting, smiling warmly",
+            "alignment": 0.957912266254425,
+            "aesthetic": 5.4145660400390625,
+            "characters": [
+              {
+                "name": "Dana",
+                "similarity": 0.9031004940311027,
+                "ratio": 1.007205862767278,
+                "reference_mean": 0.8966394333228485,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 80,
+                  "y0": 66,
+                  "x1": 356,
+                  "y1": 766,
+                  "score": 0.35711899399757385
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.8412087055470985,
+              "ratio": 0.9693700622655611,
+              "reference_mean": 0.8677890294869117
+            }
+          }
+        },
+        {
+          "id": "sc02-sh01",
+          "characters": [
+            "Dana"
+          ],
+          "extras": [
+            "team"
+          ],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "A bright, sunny open-plan office with a team of colleagues laughing and eating at a shared table. Dana walks in, smiling, with natural light highlighting the vibrant pastel tones. Table has colorful plates and drinks."
+          ],
+          "accepted": "f20de666467934b061866603cd8f020ea0050f07f0c8e5eca9b0cf1776d9442c",
+          "scores": {
+            "artifact": "f20de666467934b061866603cd8f020ea0050f07f0c8e5eca9b0cf1776d9442c",
+            "prompt": "A bright, sunny open-plan office with a team of colleagues laughing and eating at a shared table. Dana walks in, smiling, with natural light highlighting the vibrant pastel tones. Table has colorful plates and drinks.",
+            "alignment": 0.562176525592804,
+            "aesthetic": 6.322614669799805,
+            "characters": [
+              {
+                "name": "Dana",
+                "similarity": 0.8185996125503239,
+                "ratio": 0.912964099199477,
+                "reference_mean": 0.8966394333228485,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 150,
+                  "y0": 214,
+                  "x1": 298,
+                  "y1": 760,
+                  "score": 0.29992473125457764
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.7478905713242765,
+              "ratio": 0.8618345541501875,
+              "reference_mean": 0.8677890294869117
+            }
+          }
+        },
+        {
+          "id": "sc02-sh02",
+          "characters": [
+            "Dana"
+          ],
+          "extras": [
+            "team"
+          ],
+          "status": "failed",
+          "attempts": 2,
+          "accepted_attempt": 2,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "character"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            }
+          ],
+          "prompts": [
+            "Dana sits at a table with her team, laughing and talking over food. Bright pastel tones in the background, natural lighting. Her glasses reflect the light, and the atmosphere is lively and collaborative.",
+            "Dana, late 40s, short grey hair, rectangular glasses, sits at a table with her team in an open-plan office. She laughs, glasses catch light, natural lighting, vibrant pastel tones, lively collaborative atmosphere."
+          ],
+          "accepted": "a66e51e82801e65f16efa7f2add7891644f6bb79aa3c610d37bd05f1d23bae10",
+          "scores": {
+            "artifact": "a66e51e82801e65f16efa7f2add7891644f6bb79aa3c610d37bd05f1d23bae10",
+            "prompt": "Dana, late 40s, short grey hair, rectangular glasses, sits at a table with her team in an open-plan office. She laughs, glasses catch light, natural lighting, vibrant pastel tones, lively collaborative atmosphere.",
+            "alignment": 0.011687257327139378,
+            "aesthetic": 6.107320785522461,
+            "characters": [
+              {
+                "name": "Dana",
+                "similarity": 0.5457138713463697,
+                "ratio": 0.6086213153976658,
+                "reference_mean": 0.8966394333228485,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 39,
+                  "y0": 195,
+                  "x1": 359,
+                  "y1": 560,
+                  "score": 0.2768860161304474
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.744862487314222,
+              "ratio": 0.8583451299846794,
+              "reference_mean": 0.8677890294869117
+            }
+          }
+        },
+        {
+          "id": "sc03-sh01",
+          "characters": [
+            "Dana"
+          ],
+          "extras": [],
+          "status": "failed",
+          "attempts": 2,
+          "accepted_attempt": 1,
+          "passed_first": false,
+          "first_candidates": 2,
+          "first_passing": 0,
+          "first_failures": [
+            "alignment",
+            "character"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "kinds": [
+                "alignment",
+                "character"
+              ]
+            }
+          ],
+          "prompts": [
+            "A wide shot of a sunny open-plan office with Dana at a table, smiling and laughing as the team interacts; pastel tones, natural light, vibrant and energetic atmosphere",
+            "Dana, late 40s, smiling and laughing at a table with a team in a bright, modern open-plan office; wide shot, high angle; vibrant pastel tones, natural light"
+          ],
+          "accepted": "718835707bd7e1921d107cbd37762cca29721934e55966156b5b97bbf3f9af2c",
+          "scores": {
+            "artifact": "718835707bd7e1921d107cbd37762cca29721934e55966156b5b97bbf3f9af2c",
+            "prompt": "A wide shot of a sunny open-plan office with Dana at a table, smiling and laughing as the team interacts; pastel tones, natural light, vibrant and energetic atmosphere",
+            "alignment": 0.0792103186249733,
+            "aesthetic": 5.90672492980957,
+            "characters": [
+              {
+                "name": "Dana",
+                "similarity": 0.5150809320391945,
+                "ratio": 0.5744571484329665,
+                "reference_mean": 0.8966394333228485,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 132,
+                  "y0": 327,
+                  "x1": 309,
+                  "y1": 530,
+                  "score": 0.14475227892398834
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.7754421486985263,
+              "ratio": 0.8935837194865366,
+              "reference_mean": 0.8677890294869117
+            }
+          }
+        },
+        {
+          "id": "sc03-sh02",
+          "characters": [
+            "Dana"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 1,
+          "first_failures": [
+            "alignment"
+          ],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "kinds": [
+                "alignment"
+              ]
+            }
+          ],
+          "prompts": [
+            "A medium shot of Dana in a modern office, gesturing with excitement as the team interacts around her; pastel tones, natural light, vibrant and energetic atmosphere"
+          ],
+          "accepted": "9968f5dc4baa2eb771b85c5d756d03258a6a94dec1434b49b66b1fecbcd5a06a",
+          "scores": {
+            "artifact": "9968f5dc4baa2eb771b85c5d756d03258a6a94dec1434b49b66b1fecbcd5a06a",
+            "prompt": "A medium shot of Dana in a modern office, gesturing with excitement as the team interacts around her; pastel tones, natural light, vibrant and energetic atmosphere",
+            "alignment": 0.16238002479076385,
+            "aesthetic": 5.687211036682129,
+            "characters": [
+              {
+                "name": "Dana",
+                "similarity": 0.705386777590743,
+                "ratio": 0.7867005971136649,
+                "reference_mean": 0.8966394333228485,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 71,
+                  "y0": 179,
+                  "x1": 354,
+                  "y1": 763,
+                  "score": 0.4562280774116516
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.8101929112743076,
+              "ratio": 0.9336288933651784,
+              "reference_mean": 0.8677890294869117
+            }
+          }
+        },
+        {
+          "id": "sc04-sh01",
+          "characters": [
+            "Dana"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "Dana, late 40s, in a modern office, raising a coffee cup with a confident smile, pastel tones, bright lighting, clean lines, vibrant atmosphere"
+          ],
+          "accepted": "bfaa29b5f31a1f7c430205049d217c3a6a799ed54b4b208fabd053435cec19db",
+          "scores": {
+            "artifact": "bfaa29b5f31a1f7c430205049d217c3a6a799ed54b4b208fabd053435cec19db",
+            "prompt": "Dana, late 40s, in a modern office, raising a coffee cup with a confident smile, pastel tones, bright lighting, clean lines, vibrant atmosphere",
+            "alignment": 0.5698526501655579,
+            "aesthetic": 6.039005279541016,
+            "characters": [
+              {
+                "name": "Dana",
+                "similarity": 0.8693809190541586,
+                "ratio": 0.9695992466362172,
+                "reference_mean": 0.8966394333228485,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 81,
+                  "y0": 86,
+                  "x1": 369,
+                  "y1": 764,
+                  "score": 0.39940160512924194
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.8390082569742247,
+              "ratio": 0.9668343669547148,
+              "reference_mean": 0.8677890294869117
+            }
+          }
+        },
+        {
+          "id": "sc04-sh02",
+          "characters": [
+            "Dana"
+          ],
+          "extras": [],
+          "status": "passed",
+          "attempts": 1,
+          "accepted_attempt": 1,
+          "passed_first": true,
+          "first_candidates": 2,
+          "first_passing": 2,
+          "first_failures": [],
+          "candidates": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            },
+            {
+              "attempt": 1,
+              "passed": true,
+              "kinds": []
+            }
+          ],
+          "prompts": [
+            "Close-up of Dana's face with a wide smile, background showing a modern office with pastel tones and natural light, clean and vibrant"
+          ],
+          "accepted": "5f31430b47d6566fbb842b3eb83e3572f3f98e2c35e1d2b061556cf158320468",
+          "scores": {
+            "artifact": "5f31430b47d6566fbb842b3eb83e3572f3f98e2c35e1d2b061556cf158320468",
+            "prompt": "Close-up of Dana's face with a wide smile, background showing a modern office with pastel tones and natural light, clean and vibrant",
+            "alignment": 0.8438951373100281,
+            "aesthetic": 6.0592474937438965,
+            "characters": [
+              {
+                "name": "Dana",
+                "similarity": 0.6156720942508855,
+                "ratio": 0.6866440080259146,
+                "reference_mean": 0.8966394333228485,
+                "detected": true,
+                "query": "woman",
+                "box": {
+                  "x0": 0,
+                  "y0": 52,
+                  "x1": 431,
+                  "y1": 768,
+                  "score": 0.3181672990322113
+                }
+              }
+            ],
+            "style": {
+              "similarity": 0.8135339496195704,
+              "ratio": 0.9374789516532375,
+              "reference_mean": 0.8677890294869117
+            }
+          }
+        }
+      ],
+      "generated": 4,
+      "cache_hits": 19,
+      "revision_calls": 2,
+      "subject_calls": 1,
+      "queries": {
+        "Dana": "woman"
+      },
+      "image_seconds": [
+        6.906581800998538,
+        6.894992869001726,
+        6.8524301260003995,
+        6.855528100997617
+      ],
+      "trajectory": {
+        "scored_before_accepted": []
+      }
+    }
+  ],
+  "notes": [
+    "The gate's thresholds are uncalibrated defaults and the scorers are models judging another model's images; nothing here is a human judgement (that needs the hand labels).",
+    "Storyboards come from the storyboard eval report (qwen3:8b), including ones whose continuity check did not pass; shots name characters loosely, and names without a bible entry are extras: neither conditioned on nor scored.",
+    "Identity is scored against two reference portraits the candidate was not conditioned on (the first portrait is the FLUX.2 reference image).",
+    "Run note (added by hand after the run): this run follows the detector-query fix (an LLM-named subject per character as the OWLv2 query; boxes under 2% of the frame not taken for the character). Its first-attempt requests are those of the earlier run (same seeds), so those images came from the job table (135 of 173); the rescoring is new, and the revised prompts are new LLM answers, so attempt 2 differs from the earlier run. The earlier run's report is keyframes-ollama-qwen3-8b-2026-11-27-before-query-fix.md (compared in the table above)."
+  ]
+}

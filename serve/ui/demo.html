@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Showrunner: recorded run</title>
+  <link rel="stylesheet" href="/ui/style.css">
+  <link rel="stylesheet" href="/ui/demo.css">
+</head>
+<body>
+<header>
+  <h1>Showrunner</h1>
+  <span class="badge recording">RECORDING</span>
+  <span class="muted">a replay of a real run, not a live one</span>
+</header>
+<main>
+  <section class="card notice" role="note" aria-live="polite">
+    <p id="notice"><b>This is a recording.</b> The page replays the event log of a real,
+      finished run. Nothing here is running: no model is called and nothing is spent.</p>
+    <ul id="notes" class="muted"></ul>
+    <p id="load-error" class="error" hidden></p>
+  </section>
+
+  <section class="card">
+    <div class="run-head">
+      <h2 id="title">Recorded run</h2>
+      <span id="rec-id" class="muted mono"></span>
+      <select id="picker" aria-label="Recording" hidden></select>
+    </div>
+    <p id="request" class="request"></p>
+    <dl id="facts" class="facts"></dl>
+    <div class="row">
+      <button type="button" id="play">Replay from the start</button>
+      <button type="button" id="skip" class="secondary">Show everything</button>
+      <span id="progress" class="muted"></span>
+    </div>
+    <ol id="stages" class="stages"></ol>
+  </section>
+
+  <section id="interview-box" class="card" hidden>
+    <h3>Interview <span class="muted">(the questions the agent asked, and the answers)</span></h3>
+    <ol id="interview" class="qa"></ol>
+  </section>
+
+  <section id="script-box" class="card" hidden>
+    <h3>Plot and script</h3>
+    <p id="logline"></p>
+    <div id="script"></div>
+  </section>
+
+  <section id="storyboard-box" class="card" hidden>
+    <h3>Storyboard</h3>
+    <p id="style" class="muted"></p>
+    <ul id="characters"></ul>
+    <div id="shots"></div>
+  </section>
+
+  <section id="keyframes-box" class="card" hidden>
+    <h3>Keyframes <span class="muted">(each shot's accepted image and its gate scores)</span></h3>
+    <p id="gate" class="muted"></p>
+    <div id="keyframes" class="grid"></div>
+  </section>
+
+  <section id="video-box" class="card" hidden>
+    <h3>Finished video <span class="badge recording">RECORDING</span></h3>
+    <video id="video" controls preload="metadata"></video>
+    <p id="video-facts" class="muted"></p>
+    <h3>Cost ledger</h3>
+    <table id="cost" class="cost"></table>
+    <p id="cost-note" class="muted"></p>
+  </section>
+
+  <section class="card">
+    <h3>Replayed events <span id="stream-state" class="muted"></span></h3>
+    <ol id="events" class="events"></ol>
+  </section>
+</main>
+<script src="/ui/demo.js"></script>
+</body>
+</html>

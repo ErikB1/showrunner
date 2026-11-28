@@ -1,0 +1,364 @@
+version: 1
+provider: openai
+scenario: agent_demo
+source: authored-from-docs
+notes: 'AUTHORED FROM DOCS, never recorded (no API key). The demo agent''s full run (examples/agent_demo.py,
+  default task) on gpt-6-luna: two parallel lookup_item calls, one convert_units call, a final answer.
+  Requests captured from the adapter (capture mode; reasoning_effort ''none'' because gpt-6-luna takes
+  function tools on Chat Completions only at effort none, https://developers.openai.com/api/docs/models/gpt-6-luna).
+  Responses per the Chat Completions reference https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create
+  (completion object, ''Functions'' example: content null, tool_calls with JSON-string arguments, finish_reason
+  ''tool_calls''), https://developers.openai.com/api/docs/guides/function-calling (parallel calls) and
+  the openai SDK types (types/chat/chat_completion.py, types/completion_usage.py), in the same shape as
+  tests/contract/fixtures/openai/{parallel_tools,tool_round_trip}.yaml. gpt-6-luna has no dated snapshot,
+  so `model` echoes the id. Token counts are plausible hand-chosen values, not measurements; reasoning_tokens
+  is 0 at effort none.'
+interactions:
+- request:
+    body:
+      model: gpt-6-luna
+      messages:
+      - role: developer
+        content: You are a shop assistant for an outdoor-gear shop. Use the tools for every fact and every
+          unit conversion; never guess a number. When several lookups are independent, request them together
+          in one turn. Finish with one short sentence that states the final number.
+      - role: user
+        content: What is the combined weight, in pounds, of catalogue items A-100 and B-200? Round to
+          two decimals.
+      tools:
+      - type: function
+        function:
+          name: convert_units
+          parameters:
+            additionalProperties: false
+            properties:
+              value:
+                description: The amount to convert
+                type: number
+              from_unit:
+                enum:
+                - kg
+                - g
+                - lb
+                - oz
+                type: string
+              to_unit:
+                enum:
+                - kg
+                - g
+                - lb
+                - oz
+                type: string
+            required:
+            - value
+            - from_unit
+            - to_unit
+            type: object
+          description: Convert a mass between kg, g, lb and oz (result rounded to two decimals).
+      - type: function
+        function:
+          name: lookup_item
+          parameters:
+            additionalProperties: false
+            properties:
+              sku:
+                description: Catalogue SKU, e.g. 'A-100'
+                type: string
+            required:
+            - sku
+            type: object
+          description: 'Look up one catalogue item by SKU: its name, price and weight.'
+      reasoning_effort: none
+      max_completion_tokens: 16000
+    method: POST
+    url: https://api.openai.com/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      id: chatcmpl-Dt7cE4f5G6h7I8j9K0l1M2n3O4p5
+      object: chat.completion
+      created: 1795622400
+      model: gpt-6-luna
+      choices:
+      - index: 0
+        message:
+          role: assistant
+          content: null
+          refusal: null
+          annotations: []
+          tool_calls:
+          - id: call_Qw3eR5tY7uI9oP1aS3dF5gH7
+            type: function
+            function:
+              name: lookup_item
+              arguments: '{"sku":"A-100"}'
+          - id: call_Zx2cV4bN6mL8kJ0hG2fD4sA6
+            type: function
+            function:
+              name: lookup_item
+              arguments: '{"sku":"B-200"}'
+        logprobs: null
+        finish_reason: tool_calls
+      usage:
+        prompt_tokens: 211
+        completion_tokens: 46
+        total_tokens: 257
+        prompt_tokens_details:
+          cached_tokens: 0
+          audio_tokens: 0
+        completion_tokens_details:
+          reasoning_tokens: 0
+          audio_tokens: 0
+          accepted_prediction_tokens: 0
+          rejected_prediction_tokens: 0
+      service_tier: default
+    status: 200
+    headers:
+      content-type: application/json
+      x-request-id: req_e5f6a7b8c9d041e2f3a4b5c6d7e8f9a0
+  authored: true
+- request:
+    body:
+      model: gpt-6-luna
+      messages:
+      - role: developer
+        content: You are a shop assistant for an outdoor-gear shop. Use the tools for every fact and every
+          unit conversion; never guess a number. When several lookups are independent, request them together
+          in one turn. Finish with one short sentence that states the final number.
+      - role: user
+        content: What is the combined weight, in pounds, of catalogue items A-100 and B-200? Round to
+          two decimals.
+      - role: assistant
+        content: null
+        tool_calls:
+        - id: call_Qw3eR5tY7uI9oP1aS3dF5gH7
+          type: function
+          function:
+            name: lookup_item
+            arguments: '{"sku":"A-100"}'
+        - id: call_Zx2cV4bN6mL8kJ0hG2fD4sA6
+          type: function
+          function:
+            name: lookup_item
+            arguments: '{"sku":"B-200"}'
+      - role: tool
+        tool_call_id: call_Qw3eR5tY7uI9oP1aS3dF5gH7
+        content: 'A-100: Trail backpack 30 L, price EUR 89.00, weight 1.25 kg'
+      - role: tool
+        tool_call_id: call_Zx2cV4bN6mL8kJ0hG2fD4sA6
+        content: 'B-200: Two-burner camping stove, price EUR 64.50, weight 2.75 kg'
+      tools:
+      - type: function
+        function:
+          name: convert_units
+          parameters:
+            additionalProperties: false
+            properties:
+              value:
+                description: The amount to convert
+                type: number
+              from_unit:
+                enum:
+                - kg
+                - g
+                - lb
+                - oz
+                type: string
+              to_unit:
+                enum:
+                - kg
+                - g
+                - lb
+                - oz
+                type: string
+            required:
+            - value
+            - from_unit
+            - to_unit
+            type: object
+          description: Convert a mass between kg, g, lb and oz (result rounded to two decimals).
+      - type: function
+        function:
+          name: lookup_item
+          parameters:
+            additionalProperties: false
+            properties:
+              sku:
+                description: Catalogue SKU, e.g. 'A-100'
+                type: string
+            required:
+            - sku
+            type: object
+          description: 'Look up one catalogue item by SKU: its name, price and weight.'
+      reasoning_effort: none
+      max_completion_tokens: 16000
+    method: POST
+    url: https://api.openai.com/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      id: chatcmpl-Dt7cF5g6H7i8J9k0L1m2N3o4P5q6
+      object: chat.completion
+      created: 1795622400
+      model: gpt-6-luna
+      choices:
+      - index: 0
+        message:
+          role: assistant
+          content: null
+          refusal: null
+          annotations: []
+          tool_calls:
+          - id: call_Pl9oK7iJ5uH3yG1tF9rD7eS5
+            type: function
+            function:
+              name: convert_units
+              arguments: '{"value":4.0,"from_unit":"kg","to_unit":"lb"}'
+        logprobs: null
+        finish_reason: tool_calls
+      usage:
+        prompt_tokens: 301
+        completion_tokens: 22
+        total_tokens: 323
+        prompt_tokens_details:
+          cached_tokens: 0
+          audio_tokens: 0
+        completion_tokens_details:
+          reasoning_tokens: 0
+          audio_tokens: 0
+          accepted_prediction_tokens: 0
+          rejected_prediction_tokens: 0
+      service_tier: default
+    status: 200
+    headers:
+      content-type: application/json
+      x-request-id: req_f6a7b8c9d0e142f3a4b5c6d7e8f9a0b1
+  authored: true
+- request:
+    body:
+      model: gpt-6-luna
+      messages:
+      - role: developer
+        content: You are a shop assistant for an outdoor-gear shop. Use the tools for every fact and every
+          unit conversion; never guess a number. When several lookups are independent, request them together
+          in one turn. Finish with one short sentence that states the final number.
+      - role: user
+        content: What is the combined weight, in pounds, of catalogue items A-100 and B-200? Round to
+          two decimals.
+      - role: assistant
+        content: null
+        tool_calls:
+        - id: call_Qw3eR5tY7uI9oP1aS3dF5gH7
+          type: function
+          function:
+            name: lookup_item
+            arguments: '{"sku":"A-100"}'
+        - id: call_Zx2cV4bN6mL8kJ0hG2fD4sA6
+          type: function
+          function:
+            name: lookup_item
+            arguments: '{"sku":"B-200"}'
+      - role: tool
+        tool_call_id: call_Qw3eR5tY7uI9oP1aS3dF5gH7
+        content: 'A-100: Trail backpack 30 L, price EUR 89.00, weight 1.25 kg'
+      - role: tool
+        tool_call_id: call_Zx2cV4bN6mL8kJ0hG2fD4sA6
+        content: 'B-200: Two-burner camping stove, price EUR 64.50, weight 2.75 kg'
+      - role: assistant
+        content: null
+        tool_calls:
+        - id: call_Pl9oK7iJ5uH3yG1tF9rD7eS5
+          type: function
+          function:
+            name: convert_units
+            arguments: '{"value":4.0,"from_unit":"kg","to_unit":"lb"}'
+      - role: tool
+        tool_call_id: call_Pl9oK7iJ5uH3yG1tF9rD7eS5
+        content: 4.0 kg = 8.82 lb
+      tools:
+      - type: function
+        function:
+          name: convert_units
+          parameters:
+            additionalProperties: false
+            properties:
+              value:
+                description: The amount to convert
+                type: number
+              from_unit:
+                enum:
+                - kg
+                - g
+                - lb
+                - oz
+                type: string
+              to_unit:
+                enum:
+                - kg
+                - g
+                - lb
+                - oz
+                type: string
+            required:
+            - value
+            - from_unit
+            - to_unit
+            type: object
+          description: Convert a mass between kg, g, lb and oz (result rounded to two decimals).
+      - type: function
+        function:
+          name: lookup_item
+          parameters:
+            additionalProperties: false
+            properties:
+              sku:
+                description: Catalogue SKU, e.g. 'A-100'
+                type: string
+            required:
+            - sku
+            type: object
+          description: 'Look up one catalogue item by SKU: its name, price and weight.'
+      reasoning_effort: none
+      max_completion_tokens: 16000
+    method: POST
+    url: https://api.openai.com/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      id: chatcmpl-Dt7cG6h7I8j9K0l1M2n3O4p5Q6r7
+      object: chat.completion
+      created: 1795622400
+      model: gpt-6-luna
+      choices:
+      - index: 0
+        message:
+          role: assistant
+          content: A-100 (1.25 kg) and B-200 (2.75 kg) weigh 4.00 kg together, which is 8.82 lb.
+          refusal: null
+          annotations: []
+        logprobs: null
+        finish_reason: stop
+      usage:
+        prompt_tokens: 348
+        completion_tokens: 17
+        total_tokens: 365
+        prompt_tokens_details:
+          cached_tokens: 0
+          audio_tokens: 0
+        completion_tokens_details:
+          reasoning_tokens: 0
+          audio_tokens: 0
+          accepted_prediction_tokens: 0
+          rejected_prediction_tokens: 0
+      service_tier: default
+    status: 200
+    headers:
+      content-type: application/json
+      x-request-id: req_a7b8c9d0e1f243a4b5c6d7e8f9a0b1c2
+  authored: true

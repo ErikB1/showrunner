@@ -1,0 +1,47 @@
+---
+description: Script stage rubric (data, YAML). Criteria judged by code are checked deterministically in the loop; the others by the critic model.
+variables: []
+---
+criteria:
+  - name: duration_fit
+    judged_by: code
+    description: >-
+      The scene durations add up to the brief's duration (within 10%), and each scene's
+      narration can be spoken in its duration (2.5 words per second, plus 10%).
+  - name: citations
+    judged_by: code
+    description: >-
+      Every cited passage number is a passage retrieved for this run, the script cites at
+      least one, and no passage number appears in the narration or visuals text.
+  - name: must_have_avoid
+    judged_by: code
+    description: >-
+      Every must-have of the brief appears in the narration or visuals (its words), and
+      nothing from must-avoid does.
+  - name: lengths
+    judged_by: code
+    description: >-
+      The title is at most 80 characters, the script has at most 8 scenes, and each
+      scene's visuals are at most 300 characters.
+  - name: story
+    judged_by: model
+    description: >-
+      The scenes tell the outline's story in order, with a clear beginning, turn and
+      ending, and each scene follows from the one before.
+  - name: brief_fit
+    judged_by: model
+    description: >-
+      The script suits the brief's audience and tone, uses its characters as described,
+      and, when the client reviewed an earlier version, makes the changes they asked for
+      and keeps what they did not ask to change.
+  - name: visuals
+    judged_by: model
+    description: >-
+      Each scene's visuals are concrete and filmable (a setting, an action, a framing a
+      storyboard artist could draw) and match the style references.
+  - name: grounded
+    judged_by: model
+    description: >-
+      Where a scene cites a passage, it actually uses what that passage says (a technique,
+      a structure, a look); nothing is attributed to a passage that does not say it.
+      Uncited content, and anything the client asked for, needs no passage.

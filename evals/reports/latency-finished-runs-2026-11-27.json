@@ -1,0 +1,533 @@
+{
+  "eval": "latency",
+  "stamp": {
+    "date": "2026-11-27 22:12 UTC",
+    "runs searched": [
+      "evals/datasets/finished-runs"
+    ],
+    "finished shorts": "6 on real models, 0 offline (left out)",
+    "code": "sha256:cc651dbd205e over evals/latency.py"
+  },
+  "summary": {
+    "finished_real": 6,
+    "finished_offline": 0,
+    "unfinished": 0,
+    "stages": {
+      "interview": {
+        "runs": 6,
+        "p50": 10.874327000000001,
+        "p95": 17.577281999999997
+      },
+      "research": {
+        "runs": 6,
+        "p50": 1.456042,
+        "p95": 1.557427
+      },
+      "plot": {
+        "runs": 6,
+        "p50": 3.670518,
+        "p95": 4.475045
+      },
+      "script": {
+        "runs": 6,
+        "p50": 25.862751,
+        "p95": 45.318914
+      },
+      "storyboard": {
+        "runs": 6,
+        "p50": 42.647201,
+        "p95": 58.067766
+      },
+      "keyframes": {
+        "runs": 6,
+        "p50": 145.911408,
+        "p95": 232.818967
+      },
+      "audio": {
+        "runs": 6,
+        "p50": 11.470165,
+        "p95": 262.642684
+      },
+      "clips": {
+        "runs": 6,
+        "p50": 9.491154,
+        "p95": 9.82376
+      },
+      "assemble": {
+        "runs": 6,
+        "p50": 5.58712,
+        "p95": 6.20873
+      }
+    },
+    "machine_p50": 292.467156,
+    "machine_p95": 514.7108089999999,
+    "dollars_p50": 0.0,
+    "dollars_p95": 0.0,
+    "tokens_per_short": {
+      "input_p50": 14805,
+      "input_p95": 16459,
+      "output_p50": 3362,
+      "output_p95": 4423,
+      "input_all": 89785,
+      "cache_read_all": 31231,
+      "output_all": 22219
+    },
+    "projection_not_measured": {
+      "anthropic/claude-haiku-5-5": {
+        "p50": "0.0031560",
+        "p95": "0.0038253",
+        "all_runs": "0.0200880"
+      },
+      "anthropic/claude-sonnet-5-5": {
+        "p50": "0.063120",
+        "p95": "0.076506",
+        "all_runs": "0.401760"
+      },
+      "gemini/gemini-3.5-flash-lite": {
+        "p50": "0.0128190",
+        "p95": "0.0158989",
+        "all_runs": "0.0824830"
+      },
+      "gemini/gemini-3.1-flash-lite": {
+        "p50": "0.00872775",
+        "p95": "0.01066900",
+        "all_runs": "0.05577475"
+      },
+      "openai/gpt-6.2-sol": {
+        "p50": "0.063120",
+        "p95": "0.076506",
+        "all_runs": "0.401760"
+      },
+      "openai/gpt-6-sol": {
+        "p50": "0.063120",
+        "p95": "0.076506",
+        "all_runs": "0.401760"
+      },
+      "openai/gpt-6-luna": {
+        "p50": "0.0031560",
+        "p95": "0.0038253",
+        "all_runs": "0.0200880"
+      }
+    }
+  },
+  "cases": [
+    {
+      "run_id": "run-45296206883b468d",
+      "root": "evals/datasets/finished-runs/check-c-live/runs",
+      "providers": [
+        "ollama/qwen3:8b"
+      ],
+      "media_models": [
+        "ace-step-1.5-turbo",
+        "assemble",
+        "flux.2-klein-4b",
+        "ken-burns",
+        "kokoro-82m"
+      ],
+      "offline": false,
+      "stages": {
+        "interview": 10.557585999999999,
+        "plot": 3.292352,
+        "script": 45.318914,
+        "storyboard": 49.35871,
+        "keyframes": 145.911408,
+        "audio": 11.877405,
+        "clips": 9.562374,
+        "assemble": 5.465087,
+        "research": 1.466517
+      },
+      "human_waits": {
+        "interview answers": 1.7103950000000019,
+        "script approval": 0.394304,
+        "storyboard approval": 0.438206
+      },
+      "machine_s": 282.810353,
+      "wall_s": 286.716631,
+      "dollars": "0",
+      "llm_calls": 24,
+      "media_jobs": 29,
+      "cache_hits": 0,
+      "tokens": {
+        "interview": {
+          "calls": 9,
+          "input": 2496,
+          "output": 320,
+          "cache_read": 1228
+        },
+        "plot": {
+          "calls": 1,
+          "input": 828,
+          "output": 127,
+          "cache_read": 4
+        },
+        "script": {
+          "calls": 5,
+          "input": 6792,
+          "output": 1871,
+          "cache_read": 3059
+        },
+        "storyboard": {
+          "calls": 7,
+          "input": 5683,
+          "output": 2089,
+          "cache_read": 2039
+        },
+        "keyframes": {
+          "calls": 2,
+          "input": 339,
+          "output": 16,
+          "cache_read": 17
+        }
+      }
+    },
+    {
+      "run_id": "run-7cbe4599c916427f",
+      "root": "evals/datasets/finished-runs/repo/runs",
+      "providers": [
+        "ollama/qwen3:8b"
+      ],
+      "media_models": [
+        "ace-step-1.5-turbo",
+        "assemble",
+        "flux.2-klein-4b",
+        "ken-burns",
+        "kokoro-82m"
+      ],
+      "offline": false,
+      "stages": {
+        "interview": 17.577281999999997,
+        "plot": 3.333789,
+        "script": 28.583141,
+        "storyboard": 47.739307,
+        "keyframes": 123.78762,
+        "audio": 11.208365,
+        "clips": 9.35709,
+        "assemble": 5.516258,
+        "research": 1.387977
+      },
+      "human_waits": {
+        "interview answers": 0.5468850000000032,
+        "script approval": 0.054486,
+        "storyboard approval": 0.067393
+      },
+      "machine_s": 248.490829,
+      "wall_s": 250.402049,
+      "dollars": "0",
+      "llm_calls": 29,
+      "media_jobs": 26,
+      "cache_hits": 0,
+      "tokens": {
+        "interview": {
+          "calls": 15,
+          "input": 3991,
+          "output": 502,
+          "cache_read": 2357
+        },
+        "plot": {
+          "calls": 1,
+          "input": 995,
+          "output": 124,
+          "cache_read": 4
+        },
+        "script": {
+          "calls": 4,
+          "input": 5792,
+          "output": 1164,
+          "cache_read": 2562
+        },
+        "storyboard": {
+          "calls": 8,
+          "input": 5516,
+          "output": 2023,
+          "cache_read": 2130
+        },
+        "keyframes": {
+          "calls": 1,
+          "input": 165,
+          "output": 7,
+          "cache_read": 3
+        }
+      }
+    },
+    {
+      "run_id": "run-5f8682ab990b4a4a",
+      "root": "evals/datasets/finished-runs/batch-c-live1/runs",
+      "providers": [
+        "ollama/qwen3:8b"
+      ],
+      "media_models": [
+        "ace-step-1.5-turbo",
+        "assemble",
+        "flux.2-klein-4b",
+        "ken-burns",
+        "kokoro-82m"
+      ],
+      "offline": false,
+      "stages": {
+        "interview": 10.377666,
+        "plot": 4.256652,
+        "script": 35.273136,
+        "storyboard": 58.067766,
+        "keyframes": 126.509101,
+        "audio": 262.642684,
+        "clips": 9.82376,
+        "assemble": 6.20873,
+        "research": 1.551314
+      },
+      "human_waits": {
+        "interview answers": 0.07980799999999988,
+        "script approval": 0.037123,
+        "storyboard approval": 0.068108
+      },
+      "machine_s": 514.7108089999999,
+      "wall_s": 516.033381,
+      "dollars": "0",
+      "llm_calls": 17,
+      "media_jobs": 26,
+      "cache_hits": 3,
+      "tokens": {
+        "interview": {
+          "calls": 3,
+          "input": 873,
+          "output": 171,
+          "cache_read": 158
+        },
+        "plot": {
+          "calls": 1,
+          "input": 1155,
+          "output": 155,
+          "cache_read": 4
+        },
+        "script": {
+          "calls": 4,
+          "input": 6792,
+          "output": 1370,
+          "cache_read": 2921
+        },
+        "storyboard": {
+          "calls": 8,
+          "input": 6346,
+          "output": 2378,
+          "cache_read": 2612
+        },
+        "keyframes": {
+          "calls": 1,
+          "input": 179,
+          "output": 8,
+          "cache_read": 3
+        }
+      }
+    },
+    {
+      "run_id": "run-cad5042fb0074bb6",
+      "root": "evals/datasets/finished-runs/batch-c-live2/runs",
+      "providers": [
+        "ollama/qwen3:8b"
+      ],
+      "media_models": [
+        "ace-step-1.5-turbo",
+        "assemble",
+        "flux.2-klein-4b",
+        "ken-burns",
+        "kokoro-82m"
+      ],
+      "offline": false,
+      "stages": {
+        "interview": 10.874327000000001,
+        "plot": 4.475045,
+        "script": 25.862751,
+        "storyboard": 42.137235,
+        "keyframes": 183.429722,
+        "audio": 12.903005,
+        "clips": 9.367865,
+        "assemble": 5.808175,
+        "research": 1.557427
+      },
+      "human_waits": {
+        "interview answers": 0.07739599999999847,
+        "script approval": 0.045108,
+        "storyboard approval": 0.047348
+      },
+      "machine_s": 296.415552,
+      "wall_s": 297.615105,
+      "dollars": "0",
+      "llm_calls": 16,
+      "media_jobs": 30,
+      "cache_hits": 0,
+      "tokens": {
+        "interview": {
+          "calls": 3,
+          "input": 877,
+          "output": 214,
+          "cache_read": 158
+        },
+        "plot": {
+          "calls": 1,
+          "input": 1161,
+          "output": 162,
+          "cache_read": 4
+        },
+        "script": {
+          "calls": 3,
+          "input": 4995,
+          "output": 978,
+          "cache_read": 1451
+        },
+        "storyboard": {
+          "calls": 6,
+          "input": 4282,
+          "output": 1730,
+          "cache_read": 1035
+        },
+        "keyframes": {
+          "calls": 3,
+          "input": 1043,
+          "output": 97,
+          "cache_read": 17
+        }
+      }
+    },
+    {
+      "run_id": "run-1b09a1743ca340fc",
+      "root": "evals/datasets/finished-runs/batch-c2-live/runs",
+      "providers": [
+        "ollama/qwen3:8b"
+      ],
+      "media_models": [
+        "ace-step-1.5-turbo",
+        "assemble",
+        "flux.2-klein-4b",
+        "ken-burns",
+        "kokoro-82m"
+      ],
+      "offline": false,
+      "stages": {
+        "interview": 12.097394,
+        "plot": 3.670518,
+        "script": 21.597532,
+        "storyboard": 41.633911,
+        "keyframes": 232.818967,
+        "audio": 11.250971,
+        "clips": 9.491154,
+        "assemble": 5.58712,
+        "research": 1.456042
+      },
+      "human_waits": {
+        "interview answers": 0.21384199999999964,
+        "script approval": 0.042122,
+        "storyboard approval": 0.049091
+      },
+      "machine_s": 339.603609,
+      "wall_s": 341.17428,
+      "dollars": "0",
+      "llm_calls": 23,
+      "media_jobs": 36,
+      "cache_hits": 0,
+      "tokens": {
+        "interview": {
+          "calls": 7,
+          "input": 2044,
+          "output": 280,
+          "cache_read": 963
+        },
+        "plot": {
+          "calls": 1,
+          "input": 1023,
+          "output": 139,
+          "cache_read": 4
+        },
+        "script": {
+          "calls": 3,
+          "input": 4484,
+          "output": 895,
+          "cache_read": 2687
+        },
+        "storyboard": {
+          "calls": 6,
+          "input": 4361,
+          "output": 1761,
+          "cache_read": 1123
+        },
+        "keyframes": {
+          "calls": 6,
+          "input": 2768,
+          "output": 287,
+          "cache_read": 65
+        }
+      }
+    },
+    {
+      "run_id": "run-dddb82917a65481f",
+      "root": "evals/datasets/finished-runs/batch-d-live/runs",
+      "providers": [
+        "ollama/qwen3:8b"
+      ],
+      "media_models": [
+        "ace-step-1.5-turbo",
+        "assemble",
+        "flux.2-klein-4b",
+        "ken-burns",
+        "kokoro-82m"
+      ],
+      "offline": false,
+      "stages": {
+        "interview": 14.743344999999998,
+        "plot": 3.735533,
+        "script": 23.805833,
+        "storyboard": 42.647201,
+        "keyframes": 179.295917,
+        "audio": 11.470165,
+        "clips": 9.721526,
+        "assemble": 5.715553,
+        "research": 1.332083
+      },
+      "human_waits": {
+        "interview answers": 2.1222020000000015,
+        "script approval": 0.43122,
+        "storyboard approval": 0.46202
+      },
+      "machine_s": 292.467156,
+      "wall_s": 296.511182,
+      "dollars": "0",
+      "llm_calls": 25,
+      "media_jobs": 30,
+      "cache_hits": 0,
+      "tokens": {
+        "interview": {
+          "calls": 11,
+          "input": 3050,
+          "output": 383,
+          "cache_read": 1570
+        },
+        "plot": {
+          "calls": 1,
+          "input": 1144,
+          "output": 138,
+          "cache_read": 4
+        },
+        "script": {
+          "calls": 3,
+          "input": 4786,
+          "output": 943,
+          "cache_read": 1410
+        },
+        "storyboard": {
+          "calls": 7,
+          "input": 4908,
+          "output": 1786,
+          "cache_read": 1622
+        },
+        "keyframes": {
+          "calls": 3,
+          "input": 917,
+          "output": 101,
+          "cache_read": 17
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Times start at the run's first event (the first interview call) and end at its last (the assembly), so process start-up before the first model call (loading the retriever and the corpus index; about 10 s on one run timed by the clock) is not counted; the model loads that happen between stages are.",
+    "A revise at a gate puts the human's time at that revise inside the script or storyboard stage time (logs before 2026-11-27 do not mark gate decisions)."
+  ]
+}

@@ -1,0 +1,80 @@
+version: 1
+provider: anthropic
+scenario: error_rate_limit
+source: authored-from-docs
+notes: 'Authored from docs (no API key; never recorded). Request captured from the adapter, checked against
+  the API reference. Response shape from: https://platform.claude.com/docs/en/api/errors (error shape,
+  status codes); https://platform.claude.com/docs/en/api/rate-limits (Reaching your spend cap; response
+  headers); message wording invented'
+interactions:
+- request:
+    body:
+      max_tokens: 256
+      messages:
+      - role: user
+        content:
+        - type: text
+          text: 'Reply with exactly the word: pong'
+      model: claude-haiku-5-5
+      system:
+      - type: text
+        text: You are a concise assistant.
+    method: POST
+    url: https://api.anthropic.com/v1/messages
+    headers:
+      accept: application/json
+      content-type: application/json
+      anthropic-version: '2026-10-21'
+  response:
+    body:
+      type: error
+      error:
+        type: rate_limit_error
+        message: This request would exceed the rate limit for your organization of 4,000 requests per
+          minute. Please reduce the prompt length or the maximum tokens requested, or try again later.
+      request_id: req_011Csd5E5d4eySVfSIkl9917
+    status: 429
+    headers:
+      content-type: application/json
+      request-id: req_011Csd5E5d4eySVfSIkl9917
+      retry-after: '7'
+      anthropic-ratelimit-requests-limit: '4000'
+      anthropic-ratelimit-requests-remaining: '0'
+      anthropic-ratelimit-requests-reset: '2026-11-25T10:15:07Z'
+  authored: true
+- request:
+    body:
+      max_tokens: 256
+      messages:
+      - role: user
+        content:
+        - type: text
+          text: 'Reply with exactly the word: pong'
+      model: claude-haiku-5-5
+      stream: true
+      system:
+      - type: text
+        text: You are a concise assistant.
+    method: POST
+    url: https://api.anthropic.com/v1/messages
+    headers:
+      accept: application/json
+      content-type: application/json
+      anthropic-version: '2026-10-21'
+  response:
+    body:
+      type: error
+      error:
+        type: rate_limit_error
+        message: This request would exceed the rate limit for your organization of 4,000 requests per
+          minute. Please reduce the prompt length or the maximum tokens requested, or try again later.
+      request_id: req_011C9LFYwp9t0PeqrJ7FEJ10
+    status: 429
+    headers:
+      content-type: application/json
+      request-id: req_011C9LFYwp9t0PeqrJ7FEJ10
+      retry-after: '7'
+      anthropic-ratelimit-requests-limit: '4000'
+      anthropic-ratelimit-requests-remaining: '0'
+      anthropic-ratelimit-requests-reset: '2026-11-25T10:15:07Z'
+  authored: true

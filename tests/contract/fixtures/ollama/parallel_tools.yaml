@@ -1,0 +1,184 @@
+version: 1
+provider: ollama
+scenario: parallel_tools
+source: recorded
+recorded_at: '2026-11-25'
+interactions:
+- request:
+    body:
+      model: qwen3:8b
+      messages:
+      - role: system
+        content: You are a concise assistant. Use tools when they help.
+      - role: user
+        content: What's the weather in Paris and in Tokyo? Call the tool once per city, both calls in
+          the same turn.
+      tools:
+      - type: function
+        function:
+          name: get_weather
+          parameters:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+          description: Get the current weather for a city.
+      max_tokens: 1024
+    method: POST
+    url: http://127.0.0.1:11434/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      id: chatcmpl-34
+      object: chat.completion
+      created: 1795620131
+      model: qwen3:8b
+      system_fingerprint: fp_ollama
+      choices:
+      - index: 0
+        message:
+          role: assistant
+          content: ''
+          reasoning: 'Okay, let me tackle this user query. The user is asking for the weather in both
+            Paris and Tokyo. The tools provided allow me to call the get_weather function once per city.
+            Since there are two cities mentioned, I need to make two separate function calls.
+
+
+            First, I''ll check the function signature to make sure I''m using it correctly. The function
+            is called get_weather and requires a city parameter as a string. The user mentioned Paris
+            and Tokyo, so I''ll need to call the function for each of these cities.
+
+
+            I should structure each tool call properly. For Paris, the arguments would be {"city": "Paris"},
+            and for Tokyo, {"city": "Tokyo"}. Both calls should be within the same turn as per the user''s
+            request. I need to ensure that each tool call is correctly formatted in JSON inside the XML
+            tags. Let me double-check that I''m not missing any parameters and that the city names are
+            correctly spelled. Once confirmed, I''ll output both tool calls in the specified format.
+
+            '
+          tool_calls:
+          - id: call_p7lahs32
+            index: 0
+            type: function
+            function:
+              name: get_weather
+              arguments: '{"city":"Paris"}'
+          - id: call_ws8xr20z
+            index: 1
+            type: function
+            function:
+              name: get_weather
+              arguments: '{"city":"Tokyo"}'
+        finish_reason: tool_calls
+      usage:
+        prompt_tokens: 178
+        prompt_tokens_details:
+          cached_tokens: 153
+        completion_tokens: 251
+        total_tokens: 429
+    status: 200
+    headers:
+      content-type: application/json
+- request:
+    body:
+      model: qwen3:8b
+      messages:
+      - role: system
+        content: You are a concise assistant. Use tools when they help.
+      - role: user
+        content: What's the weather in Paris and in Tokyo? Call the tool once per city, both calls in
+          the same turn.
+      - role: assistant
+        content: null
+        tool_calls:
+        - id: call_p7lahs32
+          type: function
+          function:
+            name: get_weather
+            arguments: '{"city":"Paris"}'
+        - id: call_ws8xr20z
+          type: function
+          function:
+            name: get_weather
+            arguments: '{"city":"Tokyo"}'
+        reasoning: 'Okay, let me tackle this user query. The user is asking for the weather in both Paris
+          and Tokyo. The tools provided allow me to call the get_weather function once per city. Since
+          there are two cities mentioned, I need to make two separate function calls.
+
+
+          First, I''ll check the function signature to make sure I''m using it correctly. The function
+          is called get_weather and requires a city parameter as a string. The user mentioned Paris and
+          Tokyo, so I''ll need to call the function for each of these cities.
+
+
+          I should structure each tool call properly. For Paris, the arguments would be {"city": "Paris"},
+          and for Tokyo, {"city": "Tokyo"}. Both calls should be within the same turn as per the user''s
+          request. I need to ensure that each tool call is correctly formatted in JSON inside the XML
+          tags. Let me double-check that I''m not missing any parameters and that the city names are correctly
+          spelled. Once confirmed, I''ll output both tool calls in the specified format.
+
+          '
+      - role: tool
+        tool_call_id: call_p7lahs32
+        content: 18°C and sunny
+      - role: tool
+        tool_call_id: call_ws8xr20z
+        content: 25°C and humid
+      tools:
+      - type: function
+        function:
+          name: get_weather
+          parameters:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+          description: Get the current weather for a city.
+      max_tokens: 1024
+    method: POST
+    url: http://127.0.0.1:11434/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      id: chatcmpl-574
+      object: chat.completion
+      created: 1795620135
+      model: qwen3:8b
+      system_fingerprint: fp_ollama
+      choices:
+      - index: 0
+        message:
+          role: assistant
+          content: "- **Paris**: 18°C, sunny  \n- **Tokyo**: 25°C, humid"
+          reasoning: 'Okay, let me see. The user asked for the weather in Paris and Tokyo. I made two
+            tool calls, one for each city. The responses came back: Paris is 18°C and sunny, Tokyo is
+            25°C and humid. Now I need to present this information clearly.
+
+
+            First, I should structure the answer so both cities are addressed. Maybe start with Paris,
+            then Tokyo. Use bullet points or separate lines for each. Make sure to mention the temperature
+            and the condition for each. Keep it concise since the user probably wants a quick overview.
+            Also, check if there''s any additional info needed, but since they just asked for the weather,
+            sticking to the provided data is best. Let me format that.
+
+            '
+        finish_reason: stop
+      usage:
+        prompt_tokens: 454
+        prompt_tokens_details:
+          cached_tokens: 179
+        completion_tokens: 174
+        total_tokens: 628
+    status: 200
+    headers:
+      content-type: application/json

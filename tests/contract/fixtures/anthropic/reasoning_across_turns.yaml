@@ -1,0 +1,160 @@
+version: 1
+provider: anthropic
+scenario: reasoning_across_turns
+source: authored-from-docs
+notes: 'Authored from docs (no API key; never recorded). Request captured from the adapter, checked against
+  the API reference. Response shape from: https://platform.claude.com/docs/en/api/messages/create (Response
+  200: Message, Usage); https://platform.claude.com/docs/en/build-with-claude/thinking (omitted display,
+  signature_delta); Haiku 5.5 display defaults to omitted'
+interactions:
+- request:
+    body:
+      max_tokens: 4096
+      messages:
+      - role: user
+        content:
+        - type: text
+          text: 'Think it through, then use the tool: what''s the weather in Paris?'
+      model: claude-haiku-5-5
+      output_config:
+        effort: medium
+      system:
+      - type: text
+        text: You are a concise assistant. Use tools when they help.
+      tools:
+      - name: get_weather
+        description: Get the current weather for a city.
+        input_schema:
+          type: object
+          properties:
+            city:
+              type: string
+              description: City name, e.g. Paris
+          required:
+          - city
+    method: POST
+    url: https://api.anthropic.com/v1/messages
+    headers:
+      accept: application/json
+      content-type: application/json
+      anthropic-version: '2026-10-21'
+  response:
+    body:
+      id: msg_01X65zGe8xPyt321btaAslbQ
+      type: message
+      role: assistant
+      model: claude-haiku-5-5
+      content:
+      - type: thinking
+        thinking: ''
+        signature: Eu8C78wnDkHkCQxHRvq+wIZSAhh5RN67mCkEeVMq523fRViaB2ZqdQn6ex0eRowCPKGuGRKOW8f6TuJYZbP7Zv6ZBeP/Wu2KPr8w5yeC06DsbKkoHTuM5Yhz/EPYaEwz+PhcEfeHcm3OOXYK//FaQC8/pceIDDZqwErXq0+nJC/jo5HEWnnCjjehEQkTNcsWVlvw0G3E4L/z3LKfw0tr/PHN4m8VzFZYfZfZbs1rOc8bgou71Ks308F8rmfShdN7d18mDVHyZmAN02q200Nf5GjdekK3HmPgn2HzEd1h9tJ4nHESY8pejBAy//UjXdlFSuqX+soocrPYe4L2AdtwNPDE5w==
+      - type: tool_use
+        id: toolu_01KwQ3RYf28fHJMd0VeDpIAB
+        name: get_weather
+        input:
+          city: Paris
+      stop_reason: tool_use
+      stop_sequence: null
+      stop_details: null
+      container: null
+      diagnostics: null
+      usage:
+        cache_creation:
+          ephemeral_1h_input_tokens: 0
+          ephemeral_5m_input_tokens: 0
+        cache_creation_input_tokens: 0
+        cache_read_input_tokens: 0
+        inference_geo: global
+        input_tokens: 618
+        output_tokens: 97
+        output_tokens_details:
+          thinking_tokens: 41
+        server_tool_use: null
+        service_tier: standard
+        speed: standard
+    status: 200
+    headers:
+      content-type: application/json
+      request-id: req_011CgoNVsHY4811WrJUZHWJM
+  authored: true
+- request:
+    body:
+      max_tokens: 4096
+      messages:
+      - role: user
+        content:
+        - type: text
+          text: 'Think it through, then use the tool: what''s the weather in Paris?'
+      - role: assistant
+        content:
+        - signature: Eu8C78wnDkHkCQxHRvq+wIZSAhh5RN67mCkEeVMq523fRViaB2ZqdQn6ex0eRowCPKGuGRKOW8f6TuJYZbP7Zv6ZBeP/Wu2KPr8w5yeC06DsbKkoHTuM5Yhz/EPYaEwz+PhcEfeHcm3OOXYK//FaQC8/pceIDDZqwErXq0+nJC/jo5HEWnnCjjehEQkTNcsWVlvw0G3E4L/z3LKfw0tr/PHN4m8VzFZYfZfZbs1rOc8bgou71Ks308F8rmfShdN7d18mDVHyZmAN02q200Nf5GjdekK3HmPgn2HzEd1h9tJ4nHESY8pejBAy//UjXdlFSuqX+soocrPYe4L2AdtwNPDE5w==
+          thinking: ''
+          type: thinking
+        - type: tool_use
+          id: toolu_01KwQ3RYf28fHJMd0VeDpIAB
+          name: get_weather
+          input:
+            city: Paris
+      - role: user
+        content:
+        - type: tool_result
+          tool_use_id: toolu_01KwQ3RYf28fHJMd0VeDpIAB
+          content:
+          - type: text
+            text: 18°C and sunny
+      model: claude-haiku-5-5
+      output_config:
+        effort: medium
+      system:
+      - type: text
+        text: You are a concise assistant. Use tools when they help.
+      tools:
+      - name: get_weather
+        description: Get the current weather for a city.
+        input_schema:
+          type: object
+          properties:
+            city:
+              type: string
+              description: City name, e.g. Paris
+          required:
+          - city
+    method: POST
+    url: https://api.anthropic.com/v1/messages
+    headers:
+      accept: application/json
+      content-type: application/json
+      anthropic-version: '2026-10-21'
+  response:
+    body:
+      id: msg_01uItotyHtlUIum2kHjuTByP
+      type: message
+      role: assistant
+      model: claude-haiku-5-5
+      content:
+      - type: text
+        text: It's 18°C and sunny in Paris right now.
+      stop_reason: end_turn
+      stop_sequence: null
+      stop_details: null
+      container: null
+      diagnostics: null
+      usage:
+        cache_creation:
+          ephemeral_1h_input_tokens: 0
+          ephemeral_5m_input_tokens: 0
+        cache_creation_input_tokens: 0
+        cache_read_input_tokens: 0
+        inference_geo: global
+        input_tokens: 761
+        output_tokens: 17
+        output_tokens_details:
+          thinking_tokens: 0
+        server_tool_use: null
+        service_tier: standard
+        speed: standard
+    status: 200
+    headers:
+      content-type: application/json
+      request-id: req_011C3VvgU438rwsoXMoPnrKF
+  authored: true

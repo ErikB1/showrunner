@@ -1,0 +1,67 @@
+version: 1
+provider: openai
+scenario: image_input
+source: authored-from-docs
+notes: 'Authored from the Chat Completions reference (https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create;
+  completion object example: id, object, created, model, choices[].message{role, content, refusal, annotations},
+  logprobs, finish_reason, usage{prompt_tokens, completion_tokens, total_tokens, prompt_tokens_details{cached_tokens,
+  audio_tokens}, completion_tokens_details{reasoning_tokens, audio_tokens, accepted_prediction_tokens,
+  rejected_prediction_tokens}}, service_tier ''default'') and the openai 3.59 SDK types (types/chat/chat_completion.py,
+  types/completion_usage.py). gpt-6-sol has no dated snapshot (https://developers.openai.com/api/docs/models/gpt-6-sol),
+  so model echoes the id. Token counts are plausible values, not measurements. Requests without tools
+  leave reasoning_effort at the model default (medium), so reasoning_tokens > 0; requests with tools carry
+  reasoning_effort ''none'' (the only effort gpt-6-sol accepts with tools on Chat Completions), so reasoning_tokens
+  is 0. x-request-id per https://developers.openai.com/api/reference/overview. Image input via image_url
+  data URI per https://developers.openai.com/api/docs/guides/images-vision; prompt_tokens includes the
+  image tokens.'
+interactions:
+- request:
+    body:
+      model: gpt-6-sol
+      messages:
+      - role: user
+        content:
+        - type: image_url
+          image_url:
+            url: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mP4z8BAEmIY1TCqYfhqAACQ+f8B8u7oVwAAAABJRU5ErkJggg==
+        - type: text
+          text: What color is this square? Answer with one word.
+      max_completion_tokens: 256
+    method: POST
+    url: https://api.openai.com/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      id: chatcmpl-Cq3cR3f5Za0o4VdX7nP8rTaJuB6wG
+      object: chat.completion
+      created: 1795622400
+      model: gpt-6-sol
+      choices:
+      - index: 0
+        message:
+          role: assistant
+          content: Red
+          refusal: null
+          annotations: []
+        logprobs: null
+        finish_reason: stop
+      usage:
+        prompt_tokens: 101
+        completion_tokens: 50
+        total_tokens: 151
+        prompt_tokens_details:
+          cached_tokens: 0
+          audio_tokens: 0
+        completion_tokens_details:
+          reasoning_tokens: 48
+          audio_tokens: 0
+          accepted_prediction_tokens: 0
+          rejected_prediction_tokens: 0
+      service_tier: default
+    status: 200
+    headers:
+      content-type: application/json
+      x-request-id: req_2b3c4d5e6f7a48b9c0d1e2f3a4b5c6d7
+  authored: true

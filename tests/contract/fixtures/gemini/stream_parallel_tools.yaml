@@ -1,0 +1,149 @@
+version: 1
+provider: gemini
+scenario: stream_parallel_tools
+source: authored-from-docs
+notes: streamGenerateContent SSE chunks share responseId and carry usageMetadata (https://aistudio.google.com/docs/text-generation.md?generate-content=true
+  'Response examples'); function calls arrive whole (FunctionCall.partialArgs is not supported in the
+  Gemini API, SDK types); signature on the first call only (https://aistudio.google.com/docs/thought-signatures.md?generate-content=true).
+interactions:
+- request:
+    body:
+      contents:
+      - parts:
+        - text: What's the weather in Paris and in Tokyo? Call the tool once per city, both calls in the
+            same turn.
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant. Use tools when they help.
+        role: user
+      tools:
+      - functionDeclarations:
+        - description: Get the current weather for a city.
+          name: get_weather
+          parameters_json_schema:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+      generationConfig:
+        maxOutputTokens: 1024
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    body:
+      candidates:
+      - content:
+          parts:
+          - functionCall:
+              name: get_weather
+              args:
+                city: Paris
+              id: 5c1e8a40
+            thoughtSignature: Cl8BQ/NKkDrmaILv+EKloRHpXHcrwXNTzupdVZEL2Uqdwq0x/5nWUCUVAxbV37+AwSO+K4rpHCuv9eLK3rPUFlEqc2p5tw+1cPHccVwSaJbmO5domLYohE8/dBGl0H/oFvAx
+          - functionCall:
+              name: get_weather
+              args:
+                city: Tokyo
+              id: e27b9d13
+          role: model
+        finishReason: STOP
+        index: 0
+      usageMetadata:
+        promptTokenCount: 70
+        candidatesTokenCount: 30
+        totalTokenCount: 100
+        promptTokensDetails:
+        - modality: TEXT
+          tokenCount: 70
+      modelVersion: gemini-3.5-flash-lite
+      responseId: -8B8xBre9CyWL7iTtZmhbQ
+    status: 200
+    headers:
+      content-type: application/json; charset=UTF-8
+      x-gemini-service-tier: standard
+  authored: true
+- request:
+    body:
+      contents:
+      - parts:
+        - text: What's the weather in Paris and in Tokyo? Call the tool once per city, both calls in the
+            same turn.
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant. Use tools when they help.
+        role: user
+      tools:
+      - functionDeclarations:
+        - description: Get the current weather for a city.
+          name: get_weather
+          parameters_json_schema:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+      generationConfig:
+        maxOutputTokens: 1024
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    status: 200
+    headers:
+      content-type: text/event-stream
+      x-gemini-service-tier: standard
+    sse:
+    - data:
+        candidates:
+        - content:
+            parts:
+            - functionCall:
+                name: get_weather
+                args:
+                  city: Paris
+                id: a90f4b72
+              thoughtSignature: Cl8BiWRifNp8ejbJBmKjxb4CTn5ihH5W9Gvg0feMnbZr6M4z13b6B3zm/P0y1LpvITvCO9URCpGdpp/towzLP5nqOYJYv3ertaWKIA9Qz1Pij+v/lqmdSH+UyS1Qz4eLKVw4
+            role: model
+          index: 0
+        usageMetadata:
+          promptTokenCount: 70
+          totalTokenCount: 70
+          promptTokensDetails:
+          - modality: TEXT
+            tokenCount: 70
+        modelVersion: gemini-3.5-flash-lite
+        responseId: Kx0_9A1RNsTZ-LiwNDJR9Q
+    - data:
+        candidates:
+        - content:
+            parts:
+            - functionCall:
+                name: get_weather
+                args:
+                  city: Tokyo
+                id: 31d6e0c8
+            role: model
+          index: 0
+          finishReason: STOP
+        usageMetadata:
+          promptTokenCount: 70
+          candidatesTokenCount: 30
+          totalTokenCount: 100
+          promptTokensDetails:
+          - modality: TEXT
+            tokenCount: 70
+        modelVersion: gemini-3.5-flash-lite
+        responseId: Kx0_9A1RNsTZ-LiwNDJR9Q
+  authored: true

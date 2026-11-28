@@ -1,0 +1,66 @@
+version: 1
+provider: ollama
+scenario: sampling_params
+source: recorded
+recorded_at: '2026-11-25'
+interactions:
+- request:
+    body:
+      model: qwen3:8b
+      messages:
+      - role: system
+        content: You are a concise assistant.
+      - role: user
+        content: 'Reply with exactly the word: pong'
+      max_tokens: 256
+      temperature: 0.2
+      top_p: 0.9
+      seed: 7
+    method: POST
+    url: http://127.0.0.1:11434/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  response:
+    body:
+      id: chatcmpl-742
+      object: chat.completion
+      created: 1795620258
+      model: qwen3:8b
+      system_fingerprint: fp_ollama
+      choices:
+      - index: 0
+        message:
+          role: assistant
+          content: pong
+          reasoning: 'Okay, the user wants me to reply with exactly the word "pong". Let me make sure
+            I understand the request correctly. They mentioned "Reply with exactly the word: pong" and
+            then provided an example response. So, my task is to respond with just "pong" without any
+            additional text.
+
+
+            I need to check if there are any hidden instructions or if there''s a specific context where
+            "pong" is relevant. Since the user didn''t provide any further details, it''s likely a straightforward
+            request. Maybe they''re testing if I can follow simple instructions or are using this as a
+            placeholder for a game like ping-pong. Either way, the key is to respond with exactly "pong".
+
+
+            I should also ensure that there are no typos or extra spaces. The response must be exactly
+            one word, in lowercase, and no other characters. Let me confirm that by reviewing the example
+            given. The example shows "pong" as the only content, so I need to mirror that precisely.
+
+
+            No further action is required beyond the response. The user probably expects a quick, direct
+            answer. I''ll proceed to send "pong" as the reply.
+
+            '
+        finish_reason: stop
+      usage:
+        prompt_tokens: 28
+        prompt_tokens_details:
+          cached_tokens: 27
+        completion_tokens: 235
+        total_tokens: 263
+    status: 200
+    headers:
+      content-type: application/json

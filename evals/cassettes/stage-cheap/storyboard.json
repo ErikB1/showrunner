@@ -1,0 +1,3169 @@
+{
+  "version": 1,
+  "provider": "ollama",
+  "scenario": "stage-cheap/storyboard",
+  "source": "recorded",
+  "recorded_at": "2026-11-28",
+  "meta": {
+    "suite": "stage-cheap",
+    "eval": "storyboard",
+    "model": "ollama/qwen3:8b",
+    "effort": "none",
+    "base_url": "http://127.0.0.1:11434/v1",
+    "dataset": "interview-briefs@v2",
+    "subset": "stage-cheap@v1",
+    "prompts": {
+      "storyboard/bible": "3cae7f5d3373190e",
+      "storyboard/shots": "009d993a63320de0"
+    }
+  },
+  "interactions": [
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You design the look of a short video before it is storyboarded.\n\nCreative brief (JSON): {\"request\":\"An explainer video for our new budgeting app, for young professionals.\",\"audience\":\"young professionals\",\"tone\":\"friendly and clear\",\"style_references\":[\"flat 2D illustration\",\"Kurzgesagt\"],\"duration_s\":20,\"aspect_ratio\":\"1:1\",\"characters\":[{\"name\":\"Priya\",\"description\":\"a young woman using the app on her phone\"}],\"must_have\":[\"the app logo at the end\"],\"must_avoid\":[\"competitor apps\"]}\n\nApproved script (JSON): {\"title\":\"Budget Like a Pro\",\"scenes\":[{\"duration_s\":7,\"visuals\":\"Priya sits at her desk, surrounded by cluttered bills and receipts, looking stressed as she checks her bank account on her phone\",\"narration\":\"Priya feels overwhelmed by her finances and lacks control over her future\",\"citations\":[]},{\"duration_s\":7,\"visuals\":\"Priya opens the budgeting app, which displays colorful charts and guides her through setting financial goals and tracking her spending in a flat 2D style\",\"narration\":\"With the app, she sets goals and tracks her spending with simple, clear visuals\",\"citations\":[]},{\"duration_s\":6,\"visuals\":\"Priya smiles, seeing a clear overview of her finances, and the app logo appears on screen\",\"narration\":\"Now, she takes control of her financial future with our budgeting app\",\"citations\":[]}]}\n\nWrite the character bible:\n- \"style\": the visual style of the whole piece in one sentence (medium, palette, lighting), in the brief's style references.\n- \"characters\": every character who appears on screen in the script, each brief character under the brief's name. For each: \"name\", \"role\" (a few words) and \"look\": a fixed visual description of at most 300 characters (species or age, build, face or hair, clothing, colours). Appearance only, no actions or feelings: these exact words go into every image prompt, so the character looks the same in every shot.\n\nReturn a JSON object: {\"style\": \"...\", \"characters\": [{\"name\": \"...\", \"role\": \"...\", \"look\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "CharacterBible",
+              "schema": {
+                "$defs": {
+                  "BibleCharacter": {
+                    "additionalProperties": false,
+                    "description": "One character as every shot draws them.",
+                    "properties": {
+                      "name": {
+                        "description": "The character's name, exactly as the script uses it.",
+                        "minLength": 1,
+                        "title": "Name",
+                        "type": "string"
+                      },
+                      "role": {
+                        "description": "Who they are in the story, in a few words.",
+                        "minLength": 1,
+                        "title": "Role",
+                        "type": "string"
+                      },
+                      "look": {
+                        "description": "Fixed visual description, used word for word in every image prompt: species or age, build, face or hair, clothing and colours. Appearance only.",
+                        "minLength": 1,
+                        "title": "Look",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "role",
+                      "look"
+                    ],
+                    "title": "BibleCharacter",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "The fixed look of the piece: its visual style and its characters.",
+                "properties": {
+                  "style": {
+                    "description": "The visual style of the whole piece in one sentence (medium, palette, lighting), used word for word in every image prompt.",
+                    "minLength": 1,
+                    "title": "Style",
+                    "type": "string"
+                  },
+                  "characters": {
+                    "description": "Every character who appears on screen; empty if there are none.",
+                    "items": {
+                      "$ref": "#/$defs/BibleCharacter"
+                    },
+                    "title": "Characters",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "style",
+                  "characters"
+                ],
+                "title": "CharacterBible",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 900
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-429",
+          "object": "chat.completion",
+          "created": 1795810059,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"style\": \"A flat 2D illustration style with bright, pastel colors and clean, soft lighting, inspired by Kurzgesagt's clear and friendly visual approach.\",\n  \"characters\": [\n    {\n      \"name\": \"Priya\",\n      \"role\": \"Main user and guide\",\n      \"look\": \"20s, slim build, short straight dark hair, round face with bright eyes, wearing a simple white blouse and black pants, pastel-toned accessories\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 480,
+            "prompt_tokens_details": {
+              "cached_tokens": 4
+            },
+            "completion_tokens": 107,
+            "total_tokens": 587
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You storyboard scene 1 of 3 of a short video (1:1 frame).\n\nVisual style: A flat 2D illustration style with bright, pastel colors and clean, soft lighting, inspired by Kurzgesagt's clear and friendly visual approach.\n\nCharacters (the only ones who may appear, by these names):\n- Priya: 20s, slim build, short straight dark hair, round face with bright eyes, wearing a simple white blouse and black pants, pastel-toned accessories\n\nPrevious scene: (none: this is the first scene)\nNext scene: Priya opens the budgeting app, which displays colorful charts and guides her through setting financial goals and tracking her spending in a flat 2D style\n\nScene 1 (JSON): {\"duration_s\":7,\"visuals\":\"Priya sits at her desk, surrounded by cluttered bills and receipts, looking stressed as she checks her bank account on her phone\",\"narration\":\"Priya feels overwhelmed by her finances and lacks control over her future\"}\n\nBreak this scene into shots, in order. Rules:\n- The shot durations add up to the scene's 7 seconds; each shot is 2 to 8 seconds, at most 8 shots. Suggested: 2 shot(s).\n- \"narration\": the scene's narration split across the shots, word for word and in order; together the shots say exactly the scene's narration, nothing more. A shot without narration has \"\".\n- \"characters\": the names of the characters on screen. A character named in the action or the image prompt is listed.\n- \"framing\": only the shot size, angle and camera move, in a few words (e.g. \"wide shot, low angle\" or \"close-up, slow push-in\"); what we see goes in \"action\" and \"image_prompt\".\n- Two shots in a row never have the same framing (that is a jump cut): change the shot size or angle.\n- \"image_prompt\": what an image model should draw for the shot's keyframe (subject, composition, setting, light), at most 400 characters. Name characters; do not describe their look (it is added from the bible).\n- Nothing from this list may appear: competitor apps.\n\nReturn a JSON object: {\"shots\": [{\"duration_s\": 4, \"framing\": \"...\", \"characters\": [\"...\"], \"setting\": \"...\", \"action\": \"...\", \"image_prompt\": \"...\", \"narration\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "SceneShots",
+              "schema": {
+                "$defs": {
+                  "ShotDraft": {
+                    "additionalProperties": false,
+                    "description": "One shot as a scene's shot writer drafts it (no id, no scene number).",
+                    "properties": {
+                      "duration_s": {
+                        "description": "Length of the shot in whole seconds.",
+                        "maximum": 60,
+                        "minimum": 1,
+                        "title": "Duration S",
+                        "type": "integer"
+                      },
+                      "framing": {
+                        "description": "Only the shot size, angle and camera move, in a few words, e.g. \"wide shot, high angle, slow push-in\".",
+                        "minLength": 1,
+                        "title": "Framing",
+                        "type": "string"
+                      },
+                      "characters": {
+                        "description": "Names (from the character bible) of the characters on screen; [] if none.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Characters",
+                        "type": "array"
+                      },
+                      "setting": {
+                        "description": "Where the shot takes place and when.",
+                        "minLength": 1,
+                        "title": "Setting",
+                        "type": "string"
+                      },
+                      "action": {
+                        "description": "What happens in the shot, in one sentence.",
+                        "minLength": 1,
+                        "title": "Action",
+                        "type": "string"
+                      },
+                      "image_prompt": {
+                        "description": "A prompt for an image model to draw this shot's keyframe: subject, composition, setting, light. Refer to characters by name; their look is added from the bible.",
+                        "minLength": 1,
+                        "title": "Image Prompt",
+                        "type": "string"
+                      },
+                      "narration": {
+                        "description": "The words of the scene's narration heard during this shot, copied word for word; empty if none.",
+                        "title": "Narration",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "duration_s",
+                      "framing",
+                      "characters",
+                      "setting",
+                      "action",
+                      "image_prompt",
+                      "narration"
+                    ],
+                    "title": "ShotDraft",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A shot writer's answer for one scene.",
+                "properties": {
+                  "shots": {
+                    "description": "The scene's shots, in order.",
+                    "items": {
+                      "$ref": "#/$defs/ShotDraft"
+                    },
+                    "minItems": 1,
+                    "title": "Shots",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shots"
+                ],
+                "title": "SceneShots",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 1800
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-216",
+          "object": "chat.completion",
+          "created": 1795810077,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"shots\": [\n    {\n      \"duration_s\": 4,\n      \"framing\": \"wide shot, slightly low angle\",\n      \"characters\": [\"Priya\"],\n      \"setting\": \"modern home office\",\n      \"action\": \"Priya sits at her desk with a cluttered workspace, bills and receipts scattered around, her phone in hand\",\n      \"image_prompt\": \"Priya, 20s, sitting at a desk with scattered bills and receipts, phone in hand, flat 2D, pastel colors, soft lighting\",\n      \"narration\": \"Priya feels overwhelmed by her finances and lacks control over her future\"\n    },\n    {\n      \"duration_s\": 3,\n      \"framing\": \"close-up, slow pull-out\",\n      \"characters\": [\"Priya\"],\n      \"setting\": \"modern home office\",\n      \"action\": \"Priya's face shows stress and frustration as she stares at her phone screen displaying her bank balance\",\n      \"image_prompt\": \"Priya's face in close-up showing stress, phone screen showing bank balance, flat 2D, pastel colors, soft lighting\",\n      \"narration\": \"\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 531,
+            "prompt_tokens_details": {
+              "cached_tokens": 4
+            },
+            "completion_tokens": 249,
+            "total_tokens": 780
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You storyboard scene 3 of 3 of a short video (1:1 frame).\n\nVisual style: A flat 2D illustration style with bright, pastel colors and clean, soft lighting, inspired by Kurzgesagt's clear and friendly visual approach.\n\nCharacters (the only ones who may appear, by these names):\n- Priya: 20s, slim build, short straight dark hair, round face with bright eyes, wearing a simple white blouse and black pants, pastel-toned accessories\n\nPrevious scene: Priya opens the budgeting app, which displays colorful charts and guides her through setting financial goals and tracking her spending in a flat 2D style\nNext scene: (none: this is the last scene)\n\nScene 3 (JSON): {\"duration_s\":6,\"visuals\":\"Priya smiles, seeing a clear overview of her finances, and the app logo appears on screen\",\"narration\":\"Now, she takes control of her financial future with our budgeting app\"}\n\nBreak this scene into shots, in order. Rules:\n- The shot durations add up to the scene's 6 seconds; each shot is 2 to 8 seconds, at most 8 shots. Suggested: 2 shot(s).\n- \"narration\": the scene's narration split across the shots, word for word and in order; together the shots say exactly the scene's narration, nothing more. A shot without narration has \"\".\n- \"characters\": the names of the characters on screen. A character named in the action or the image prompt is listed.\n- \"framing\": only the shot size, angle and camera move, in a few words (e.g. \"wide shot, low angle\" or \"close-up, slow push-in\"); what we see goes in \"action\" and \"image_prompt\".\n- Two shots in a row never have the same framing (that is a jump cut): change the shot size or angle.\n- \"image_prompt\": what an image model should draw for the shot's keyframe (subject, composition, setting, light), at most 400 characters. Name characters; do not describe their look (it is added from the bible).\n- Nothing from this list may appear: competitor apps.\n\nReturn a JSON object: {\"shots\": [{\"duration_s\": 4, \"framing\": \"...\", \"characters\": [\"...\"], \"setting\": \"...\", \"action\": \"...\", \"image_prompt\": \"...\", \"narration\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "SceneShots",
+              "schema": {
+                "$defs": {
+                  "ShotDraft": {
+                    "additionalProperties": false,
+                    "description": "One shot as a scene's shot writer drafts it (no id, no scene number).",
+                    "properties": {
+                      "duration_s": {
+                        "description": "Length of the shot in whole seconds.",
+                        "maximum": 60,
+                        "minimum": 1,
+                        "title": "Duration S",
+                        "type": "integer"
+                      },
+                      "framing": {
+                        "description": "Only the shot size, angle and camera move, in a few words, e.g. \"wide shot, high angle, slow push-in\".",
+                        "minLength": 1,
+                        "title": "Framing",
+                        "type": "string"
+                      },
+                      "characters": {
+                        "description": "Names (from the character bible) of the characters on screen; [] if none.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Characters",
+                        "type": "array"
+                      },
+                      "setting": {
+                        "description": "Where the shot takes place and when.",
+                        "minLength": 1,
+                        "title": "Setting",
+                        "type": "string"
+                      },
+                      "action": {
+                        "description": "What happens in the shot, in one sentence.",
+                        "minLength": 1,
+                        "title": "Action",
+                        "type": "string"
+                      },
+                      "image_prompt": {
+                        "description": "A prompt for an image model to draw this shot's keyframe: subject, composition, setting, light. Refer to characters by name; their look is added from the bible.",
+                        "minLength": 1,
+                        "title": "Image Prompt",
+                        "type": "string"
+                      },
+                      "narration": {
+                        "description": "The words of the scene's narration heard during this shot, copied word for word; empty if none.",
+                        "title": "Narration",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "duration_s",
+                      "framing",
+                      "characters",
+                      "setting",
+                      "action",
+                      "image_prompt",
+                      "narration"
+                    ],
+                    "title": "ShotDraft",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A shot writer's answer for one scene.",
+                "properties": {
+                  "shots": {
+                    "description": "The scene's shots, in order.",
+                    "items": {
+                      "$ref": "#/$defs/ShotDraft"
+                    },
+                    "minItems": 1,
+                    "title": "Shots",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shots"
+                ],
+                "title": "SceneShots",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 1800
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-403",
+          "object": "chat.completion",
+          "created": 1795810083,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"shots\": [\n    {\n      \"duration_s\": 4,\n      \"framing\": \"wide shot, slight overhead\",\n      \"characters\": [\"Priya\"],\n      \"setting\": \"a clean, minimalist app interface\",\n      \"action\": \"Priya looks at the app screen, smiling as she sees her financial overview\",\n      \"image_prompt\": \"Priya sits at a desk, facing a flat 2D screen showing colorful financial charts. The app interface is in pastel tones with soft lighting. She has a smile on her face, wearing a white blouse and black pants. A soft glow surrounds the screen.\",\n      \"narration\": \"Now, she takes control of her financial future with our budgeting app\"\n    },\n    {\n      \"duration_s\": 2,\n      \"framing\": \"close-up, slow pull-out\",\n      \"characters\": [\"Priya\"],\n      \"setting\": \"a clean, minimalist app interface\",\n      \"action\": \"The app logo appears on screen as Priya's smile remains\",\n      \"image_prompt\": \"The app logo appears in the center of the screen, glowing softly. Priya's face is in focus, smiling, with the background slightly blurred to emphasize the logo.\",\n      \"narration\": \"\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 525,
+            "prompt_tokens_details": {
+              "cached_tokens": 7
+            },
+            "completion_tokens": 267,
+            "total_tokens": 792
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You storyboard scene 2 of 3 of a short video (1:1 frame).\n\nVisual style: A flat 2D illustration style with bright, pastel colors and clean, soft lighting, inspired by Kurzgesagt's clear and friendly visual approach.\n\nCharacters (the only ones who may appear, by these names):\n- Priya: 20s, slim build, short straight dark hair, round face with bright eyes, wearing a simple white blouse and black pants, pastel-toned accessories\n\nPrevious scene: Priya sits at her desk, surrounded by cluttered bills and receipts, looking stressed as she checks her bank account on her phone\nNext scene: Priya smiles, seeing a clear overview of her finances, and the app logo appears on screen\n\nScene 2 (JSON): {\"duration_s\":7,\"visuals\":\"Priya opens the budgeting app, which displays colorful charts and guides her through setting financial goals and tracking her spending in a flat 2D style\",\"narration\":\"With the app, she sets goals and tracks her spending with simple, clear visuals\"}\n\nBreak this scene into shots, in order. Rules:\n- The shot durations add up to the scene's 7 seconds; each shot is 2 to 8 seconds, at most 8 shots. Suggested: 2 shot(s).\n- \"narration\": the scene's narration split across the shots, word for word and in order; together the shots say exactly the scene's narration, nothing more. A shot without narration has \"\".\n- \"characters\": the names of the characters on screen. A character named in the action or the image prompt is listed.\n- \"framing\": only the shot size, angle and camera move, in a few words (e.g. \"wide shot, low angle\" or \"close-up, slow push-in\"); what we see goes in \"action\" and \"image_prompt\".\n- Two shots in a row never have the same framing (that is a jump cut): change the shot size or angle.\n- \"image_prompt\": what an image model should draw for the shot's keyframe (subject, composition, setting, light), at most 400 characters. Name characters; do not describe their look (it is added from the bible).\n- Nothing from this list may appear: competitor apps.\n\nReturn a JSON object: {\"shots\": [{\"duration_s\": 4, \"framing\": \"...\", \"characters\": [\"...\"], \"setting\": \"...\", \"action\": \"...\", \"image_prompt\": \"...\", \"narration\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "SceneShots",
+              "schema": {
+                "$defs": {
+                  "ShotDraft": {
+                    "additionalProperties": false,
+                    "description": "One shot as a scene's shot writer drafts it (no id, no scene number).",
+                    "properties": {
+                      "duration_s": {
+                        "description": "Length of the shot in whole seconds.",
+                        "maximum": 60,
+                        "minimum": 1,
+                        "title": "Duration S",
+                        "type": "integer"
+                      },
+                      "framing": {
+                        "description": "Only the shot size, angle and camera move, in a few words, e.g. \"wide shot, high angle, slow push-in\".",
+                        "minLength": 1,
+                        "title": "Framing",
+                        "type": "string"
+                      },
+                      "characters": {
+                        "description": "Names (from the character bible) of the characters on screen; [] if none.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Characters",
+                        "type": "array"
+                      },
+                      "setting": {
+                        "description": "Where the shot takes place and when.",
+                        "minLength": 1,
+                        "title": "Setting",
+                        "type": "string"
+                      },
+                      "action": {
+                        "description": "What happens in the shot, in one sentence.",
+                        "minLength": 1,
+                        "title": "Action",
+                        "type": "string"
+                      },
+                      "image_prompt": {
+                        "description": "A prompt for an image model to draw this shot's keyframe: subject, composition, setting, light. Refer to characters by name; their look is added from the bible.",
+                        "minLength": 1,
+                        "title": "Image Prompt",
+                        "type": "string"
+                      },
+                      "narration": {
+                        "description": "The words of the scene's narration heard during this shot, copied word for word; empty if none.",
+                        "title": "Narration",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "duration_s",
+                      "framing",
+                      "characters",
+                      "setting",
+                      "action",
+                      "image_prompt",
+                      "narration"
+                    ],
+                    "title": "ShotDraft",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A shot writer's answer for one scene.",
+                "properties": {
+                  "shots": {
+                    "description": "The scene's shots, in order.",
+                    "items": {
+                      "$ref": "#/$defs/ShotDraft"
+                    },
+                    "minItems": 1,
+                    "title": "Shots",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shots"
+                ],
+                "title": "SceneShots",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 1800
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-40",
+          "object": "chat.completion",
+          "created": 1795810089,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"shots\": [\n    {\n      \"duration_s\": 4,\n      \"framing\": \"medium shot, slight angle up\",\n      \"characters\": [\"Priya\"],\n      \"setting\": \"a simple, clean digital interface\",\n      \"action\": \"Priya opens the budgeting app on her phone, revealing a colorful, flat 2D chart showing her monthly spending\",\n      \"image_prompt\": \"Priya sits at her desk, holding her phone, screen showing a vibrant 2D chart with pastel colors, soft lighting, flat illustration style\",\n      \"narration\": \"With the app, she sets goals and tracks her spending with simple, clear visuals\"\n    },\n    {\n      \"duration_s\": 3,\n      \"framing\": \"close-up, slow zoom-out\",\n      \"characters\": [\"Priya\"],\n      \"setting\": \"same digital interface\",\n      \"action\": \"The app guides her through setting financial goals, with interactive elements and tooltips\",\n      \"image_prompt\": \"Priya's phone screen shows a guide for setting financial goals, with icons and tooltips, pastel colors, flat 2D style\",\n      \"narration\": \"With the app, she sets goals and tracks her spending with simple, clear visuals\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 545,
+            "prompt_tokens_details": {
+              "cached_tokens": 7
+            },
+            "completion_tokens": 266,
+            "total_tokens": 811
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You storyboard scene 2 of 3 of a short video (1:1 frame).\n\nVisual style: A flat 2D illustration style with bright, pastel colors and clean, soft lighting, inspired by Kurzgesagt's clear and friendly visual approach.\n\nCharacters (the only ones who may appear, by these names):\n- Priya: 20s, slim build, short straight dark hair, round face with bright eyes, wearing a simple white blouse and black pants, pastel-toned accessories\n\nPrevious scene: Priya sits at her desk, surrounded by cluttered bills and receipts, looking stressed as she checks her bank account on her phone\nNext scene: Priya smiles, seeing a clear overview of her finances, and the app logo appears on screen\n\nScene 2 (JSON): {\"duration_s\":7,\"visuals\":\"Priya opens the budgeting app, which displays colorful charts and guides her through setting financial goals and tracking her spending in a flat 2D style\",\"narration\":\"With the app, she sets goals and tracks her spending with simple, clear visuals\"}\n\nBreak this scene into shots, in order. Rules:\n- The shot durations add up to the scene's 7 seconds; each shot is 2 to 8 seconds, at most 8 shots. Suggested: 2 shot(s).\n- \"narration\": the scene's narration split across the shots, word for word and in order; together the shots say exactly the scene's narration, nothing more. A shot without narration has \"\".\n- \"characters\": the names of the characters on screen. A character named in the action or the image prompt is listed.\n- \"framing\": only the shot size, angle and camera move, in a few words (e.g. \"wide shot, low angle\" or \"close-up, slow push-in\"); what we see goes in \"action\" and \"image_prompt\".\n- Two shots in a row never have the same framing (that is a jump cut): change the shot size or angle.\n- \"image_prompt\": what an image model should draw for the shot's keyframe (subject, composition, setting, light), at most 400 characters. Name characters; do not describe their look (it is added from the bible).\n- Nothing from this list may appear: competitor apps.\n\nYour previous shots for this scene:\n<previous>\n{\"shots\":[{\"duration_s\":4,\"framing\":\"medium shot, slight angle up\",\"characters\":[\"Priya\"],\"setting\":\"a simple, clean digital interface\",\"action\":\"Priya opens the budgeting app on her phone, revealing a colorful, flat 2D chart showing her monthly spending\",\"image_prompt\":\"Priya sits at her desk, holding her phone, screen showing a vibrant 2D chart with pastel colors, soft lighting, flat illustration style\",\"narration\":\"With the app, she sets goals and tracks her spending with simple, clear visuals\"},{\"duration_s\":3,\"framing\":\"close-up, slow zoom-out\",\"characters\":[\"Priya\"],\"setting\":\"same digital interface\",\"action\":\"The app guides her through setting financial goals, with interactive elements and tooltips\",\"image_prompt\":\"Priya's phone screen shows a guide for setting financial goals, with icons and tooltips, pastel colors, flat 2D style\",\"narration\":\"With the app, she sets goals and tracks her spending with simple, clear visuals\"}]}\n</previous>\nA continuity check found these problems in them; fix every one and keep the rest:\n- the shots' narration, joined in order, must be the scene's narration word for word: 'With the app, she sets goals and tracks her spending with simple, clear visuals'; the shots say 'with the app she sets goals and tracks her spending with simple clear visuals with the app she sets goals and tracks her spending with simple clear visuals'\n\nReturn a JSON object: {\"shots\": [{\"duration_s\": 4, \"framing\": \"...\", \"characters\": [\"...\"], \"setting\": \"...\", \"action\": \"...\", \"image_prompt\": \"...\", \"narration\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "SceneShots",
+              "schema": {
+                "$defs": {
+                  "ShotDraft": {
+                    "additionalProperties": false,
+                    "description": "One shot as a scene's shot writer drafts it (no id, no scene number).",
+                    "properties": {
+                      "duration_s": {
+                        "description": "Length of the shot in whole seconds.",
+                        "maximum": 60,
+                        "minimum": 1,
+                        "title": "Duration S",
+                        "type": "integer"
+                      },
+                      "framing": {
+                        "description": "Only the shot size, angle and camera move, in a few words, e.g. \"wide shot, high angle, slow push-in\".",
+                        "minLength": 1,
+                        "title": "Framing",
+                        "type": "string"
+                      },
+                      "characters": {
+                        "description": "Names (from the character bible) of the characters on screen; [] if none.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Characters",
+                        "type": "array"
+                      },
+                      "setting": {
+                        "description": "Where the shot takes place and when.",
+                        "minLength": 1,
+                        "title": "Setting",
+                        "type": "string"
+                      },
+                      "action": {
+                        "description": "What happens in the shot, in one sentence.",
+                        "minLength": 1,
+                        "title": "Action",
+                        "type": "string"
+                      },
+                      "image_prompt": {
+                        "description": "A prompt for an image model to draw this shot's keyframe: subject, composition, setting, light. Refer to characters by name; their look is added from the bible.",
+                        "minLength": 1,
+                        "title": "Image Prompt",
+                        "type": "string"
+                      },
+                      "narration": {
+                        "description": "The words of the scene's narration heard during this shot, copied word for word; empty if none.",
+                        "title": "Narration",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "duration_s",
+                      "framing",
+                      "characters",
+                      "setting",
+                      "action",
+                      "image_prompt",
+                      "narration"
+                    ],
+                    "title": "ShotDraft",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A shot writer's answer for one scene.",
+                "properties": {
+                  "shots": {
+                    "description": "The scene's shots, in order.",
+                    "items": {
+                      "$ref": "#/$defs/ShotDraft"
+                    },
+                    "minItems": 1,
+                    "title": "Shots",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shots"
+                ],
+                "title": "SceneShots",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 1800
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-532",
+          "object": "chat.completion",
+          "created": 1795810104,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"shots\": [\n    {\n      \"duration_s\": 4,\n      \"framing\": \"medium shot, slight angle up\",\n      \"characters\": [\"Priya\"],\n      \"setting\": \"a simple, clean digital interface\",\n      \"action\": \"Priya opens the budgeting app on her phone, revealing a colorful, flat 2D chart showing her monthly spending\",\n      \"image_prompt\": \"Priya sits at her desk, holding her phone, screen showing a vibrant 2D chart with pastel colors, soft lighting, flat illustration style\",\n      \"narration\": \"With the app, she sets goals and tracks her spending with simple, clear visuals\"\n    },\n    {\n      \"duration_s\": 3,\n      \"framing\": \"close-up, slow zoom-out\",\n      \"characters\": [\"Priya\"],\n      \"setting\": \"same digital interface\",\n      \"action\": \"The app guides her through setting financial goals, with interactive elements and tooltips\",\n      \"image_prompt\": \"Priya's phone screen shows a guide for setting financial goals, with icons and tooltips, pastel colors, flat 2D style\",\n      \"narration\": \"\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 856,
+            "prompt_tokens_details": {
+              "cached_tokens": 481
+            },
+            "completion_tokens": 249,
+            "total_tokens": 1105
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You design the look of a short video before it is storyboarded.\n\nCreative brief (JSON): {\"request\":\"A product teaser for a new running shoe, vertical, 15 seconds.\",\"audience\":\"amateur runners aged 25 to 40\",\"tone\":\"warm and engaging\",\"style_references\":[\"high-contrast sports commercial\",\"Nike\"],\"duration_s\":15,\"aspect_ratio\":\"9:16\",\"characters\":[{\"name\":\"Sam\",\"description\":\"a woman in her thirties with short hair\"}],\"must_have\":[\"the shoe splashing through a puddle\"],\"must_avoid\":[\"other brands' logos\"]}\n\nApproved script (JSON): {\"title\":\"Run Through the Rain\",\"scenes\":[{\"duration_s\":5,\"visuals\":\"Sam stretches at dawn, rain beginning to fall, her silhouette contrasting against the dark sky\",\"narration\":\"The rain starts. She's ready.\",\"citations\":[]},{\"duration_s\":5,\"visuals\":\"Sam runs through a puddle, her shoes splashing with high-contrast lighting, capturing the motion and power of the shoe\",\"narration\":\"Her shoes splash through the puddle. Determined.\",\"citations\":[]},{\"duration_s\":5,\"visuals\":\"Sam reaches a clear path, her shoes glistening with rain, smiling at her progress in a bright, high-contrast shot\",\"narration\":\"She smiles. She's moving forward.\",\"citations\":[]}]}\n\nWrite the character bible:\n- \"style\": the visual style of the whole piece in one sentence (medium, palette, lighting), in the brief's style references.\n- \"characters\": every character who appears on screen in the script, each brief character under the brief's name. For each: \"name\", \"role\" (a few words) and \"look\": a fixed visual description of at most 300 characters (species or age, build, face or hair, clothing, colours). Appearance only, no actions or feelings: these exact words go into every image prompt, so the character looks the same in every shot.\n\nReturn a JSON object: {\"style\": \"...\", \"characters\": [{\"name\": \"...\", \"role\": \"...\", \"look\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "CharacterBible",
+              "schema": {
+                "$defs": {
+                  "BibleCharacter": {
+                    "additionalProperties": false,
+                    "description": "One character as every shot draws them.",
+                    "properties": {
+                      "name": {
+                        "description": "The character's name, exactly as the script uses it.",
+                        "minLength": 1,
+                        "title": "Name",
+                        "type": "string"
+                      },
+                      "role": {
+                        "description": "Who they are in the story, in a few words.",
+                        "minLength": 1,
+                        "title": "Role",
+                        "type": "string"
+                      },
+                      "look": {
+                        "description": "Fixed visual description, used word for word in every image prompt: species or age, build, face or hair, clothing and colours. Appearance only.",
+                        "minLength": 1,
+                        "title": "Look",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "role",
+                      "look"
+                    ],
+                    "title": "BibleCharacter",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "The fixed look of the piece: its visual style and its characters.",
+                "properties": {
+                  "style": {
+                    "description": "The visual style of the whole piece in one sentence (medium, palette, lighting), used word for word in every image prompt.",
+                    "minLength": 1,
+                    "title": "Style",
+                    "type": "string"
+                  },
+                  "characters": {
+                    "description": "Every character who appears on screen; empty if there are none.",
+                    "items": {
+                      "$ref": "#/$defs/BibleCharacter"
+                    },
+                    "title": "Characters",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "style",
+                  "characters"
+                ],
+                "title": "CharacterBible",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 900
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-206",
+          "object": "chat.completion",
+          "created": 1795810111,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"style\": \"High-contrast, dynamic lighting with bold color palettes inspired by Nike's sleek athleticism and the dramatic intensity of high-contrast sports commercials.\",\n  \"characters\": [\n    {\n      \"name\": \"Sam\",\n      \"role\": \"Main runner\",\n      \"look\": \"30s woman, athletic build, short dark hair, wearing a fitted black sports bra and dark grey running pants, sneakers in high-contrast white and dark grey, rain-slicked look.\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 463,
+            "prompt_tokens_details": {
+              "cached_tokens": 4
+            },
+            "completion_tokens": 107,
+            "total_tokens": 570
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You storyboard scene 1 of 3 of a short video (9:16 frame).\n\nVisual style: High-contrast, dynamic lighting with bold color palettes inspired by Nike's sleek athleticism and the dramatic intensity of high-contrast sports commercials.\n\nCharacters (the only ones who may appear, by these names):\n- Sam: 30s woman, athletic build, short dark hair, wearing a fitted black sports bra and dark grey running pants, sneakers in high-contrast white and dark grey, rain-slicked look.\n\nPrevious scene: (none: this is the first scene)\nNext scene: Sam runs through a puddle, her shoes splashing with high-contrast lighting, capturing the motion and power of the shoe\n\nScene 1 (JSON): {\"duration_s\":5,\"visuals\":\"Sam stretches at dawn, rain beginning to fall, her silhouette contrasting against the dark sky\",\"narration\":\"The rain starts. She's ready.\"}\n\nBreak this scene into shots, in order. Rules:\n- The shot durations add up to the scene's 5 seconds; each shot is 2 to 8 seconds, at most 8 shots. Suggested: 1 shot(s).\n- \"narration\": the scene's narration split across the shots, word for word and in order; together the shots say exactly the scene's narration, nothing more. A shot without narration has \"\".\n- \"characters\": the names of the characters on screen. A character named in the action or the image prompt is listed.\n- \"framing\": only the shot size, angle and camera move, in a few words (e.g. \"wide shot, low angle\" or \"close-up, slow push-in\"); what we see goes in \"action\" and \"image_prompt\".\n- Two shots in a row never have the same framing (that is a jump cut): change the shot size or angle.\n- \"image_prompt\": what an image model should draw for the shot's keyframe (subject, composition, setting, light), at most 400 characters. Name characters; do not describe their look (it is added from the bible).\n- Nothing from this list may appear: other brands' logos.\n\nReturn a JSON object: {\"shots\": [{\"duration_s\": 4, \"framing\": \"...\", \"characters\": [\"...\"], \"setting\": \"...\", \"action\": \"...\", \"image_prompt\": \"...\", \"narration\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "SceneShots",
+              "schema": {
+                "$defs": {
+                  "ShotDraft": {
+                    "additionalProperties": false,
+                    "description": "One shot as a scene's shot writer drafts it (no id, no scene number).",
+                    "properties": {
+                      "duration_s": {
+                        "description": "Length of the shot in whole seconds.",
+                        "maximum": 60,
+                        "minimum": 1,
+                        "title": "Duration S",
+                        "type": "integer"
+                      },
+                      "framing": {
+                        "description": "Only the shot size, angle and camera move, in a few words, e.g. \"wide shot, high angle, slow push-in\".",
+                        "minLength": 1,
+                        "title": "Framing",
+                        "type": "string"
+                      },
+                      "characters": {
+                        "description": "Names (from the character bible) of the characters on screen; [] if none.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Characters",
+                        "type": "array"
+                      },
+                      "setting": {
+                        "description": "Where the shot takes place and when.",
+                        "minLength": 1,
+                        "title": "Setting",
+                        "type": "string"
+                      },
+                      "action": {
+                        "description": "What happens in the shot, in one sentence.",
+                        "minLength": 1,
+                        "title": "Action",
+                        "type": "string"
+                      },
+                      "image_prompt": {
+                        "description": "A prompt for an image model to draw this shot's keyframe: subject, composition, setting, light. Refer to characters by name; their look is added from the bible.",
+                        "minLength": 1,
+                        "title": "Image Prompt",
+                        "type": "string"
+                      },
+                      "narration": {
+                        "description": "The words of the scene's narration heard during this shot, copied word for word; empty if none.",
+                        "title": "Narration",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "duration_s",
+                      "framing",
+                      "characters",
+                      "setting",
+                      "action",
+                      "image_prompt",
+                      "narration"
+                    ],
+                    "title": "ShotDraft",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A shot writer's answer for one scene.",
+                "properties": {
+                  "shots": {
+                    "description": "The scene's shots, in order.",
+                    "items": {
+                      "$ref": "#/$defs/ShotDraft"
+                    },
+                    "minItems": 1,
+                    "title": "Shots",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shots"
+                ],
+                "title": "SceneShots",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 1800
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-474",
+          "object": "chat.completion",
+          "created": 1795810123,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"shots\": [\n    {\n      \"duration_s\": 5,\n      \"framing\": \"wide shot, low angle, slow push-in\",\n      \"characters\": [\"Sam\"],\n      \"setting\": \"Urban street at dawn\",\n      \"action\": \"Sam stretches at dawn, rain beginning to fall, her silhouette contrasting against the dark sky\",\n      \"image_prompt\": \"Sam stretches at dawn on a rainy urban street, dark sky with streaks of light, rain-slicked pavement, wide shot with low angle, slow push-in\",\n      \"narration\": \"The rain starts. She's ready.\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 517,
+            "prompt_tokens_details": {
+              "cached_tokens": 4
+            },
+            "completion_tokens": 133,
+            "total_tokens": 650
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You storyboard scene 3 of 3 of a short video (9:16 frame).\n\nVisual style: High-contrast, dynamic lighting with bold color palettes inspired by Nike's sleek athleticism and the dramatic intensity of high-contrast sports commercials.\n\nCharacters (the only ones who may appear, by these names):\n- Sam: 30s woman, athletic build, short dark hair, wearing a fitted black sports bra and dark grey running pants, sneakers in high-contrast white and dark grey, rain-slicked look.\n\nPrevious scene: Sam runs through a puddle, her shoes splashing with high-contrast lighting, capturing the motion and power of the shoe\nNext scene: (none: this is the last scene)\n\nScene 3 (JSON): {\"duration_s\":5,\"visuals\":\"Sam reaches a clear path, her shoes glistening with rain, smiling at her progress in a bright, high-contrast shot\",\"narration\":\"She smiles. She's moving forward.\"}\n\nBreak this scene into shots, in order. Rules:\n- The shot durations add up to the scene's 5 seconds; each shot is 2 to 8 seconds, at most 8 shots. Suggested: 1 shot(s).\n- \"narration\": the scene's narration split across the shots, word for word and in order; together the shots say exactly the scene's narration, nothing more. A shot without narration has \"\".\n- \"characters\": the names of the characters on screen. A character named in the action or the image prompt is listed.\n- \"framing\": only the shot size, angle and camera move, in a few words (e.g. \"wide shot, low angle\" or \"close-up, slow push-in\"); what we see goes in \"action\" and \"image_prompt\".\n- Two shots in a row never have the same framing (that is a jump cut): change the shot size or angle.\n- \"image_prompt\": what an image model should draw for the shot's keyframe (subject, composition, setting, light), at most 400 characters. Name characters; do not describe their look (it is added from the bible).\n- Nothing from this list may appear: other brands' logos.\n\nReturn a JSON object: {\"shots\": [{\"duration_s\": 4, \"framing\": \"...\", \"characters\": [\"...\"], \"setting\": \"...\", \"action\": \"...\", \"image_prompt\": \"...\", \"narration\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "SceneShots",
+              "schema": {
+                "$defs": {
+                  "ShotDraft": {
+                    "additionalProperties": false,
+                    "description": "One shot as a scene's shot writer drafts it (no id, no scene number).",
+                    "properties": {
+                      "duration_s": {
+                        "description": "Length of the shot in whole seconds.",
+                        "maximum": 60,
+                        "minimum": 1,
+                        "title": "Duration S",
+                        "type": "integer"
+                      },
+                      "framing": {
+                        "description": "Only the shot size, angle and camera move, in a few words, e.g. \"wide shot, high angle, slow push-in\".",
+                        "minLength": 1,
+                        "title": "Framing",
+                        "type": "string"
+                      },
+                      "characters": {
+                        "description": "Names (from the character bible) of the characters on screen; [] if none.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Characters",
+                        "type": "array"
+                      },
+                      "setting": {
+                        "description": "Where the shot takes place and when.",
+                        "minLength": 1,
+                        "title": "Setting",
+                        "type": "string"
+                      },
+                      "action": {
+                        "description": "What happens in the shot, in one sentence.",
+                        "minLength": 1,
+                        "title": "Action",
+                        "type": "string"
+                      },
+                      "image_prompt": {
+                        "description": "A prompt for an image model to draw this shot's keyframe: subject, composition, setting, light. Refer to characters by name; their look is added from the bible.",
+                        "minLength": 1,
+                        "title": "Image Prompt",
+                        "type": "string"
+                      },
+                      "narration": {
+                        "description": "The words of the scene's narration heard during this shot, copied word for word; empty if none.",
+                        "title": "Narration",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "duration_s",
+                      "framing",
+                      "characters",
+                      "setting",
+                      "action",
+                      "image_prompt",
+                      "narration"
+                    ],
+                    "title": "ShotDraft",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A shot writer's answer for one scene.",
+                "properties": {
+                  "shots": {
+                    "description": "The scene's shots, in order.",
+                    "items": {
+                      "$ref": "#/$defs/ShotDraft"
+                    },
+                    "minItems": 1,
+                    "title": "Shots",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shots"
+                ],
+                "title": "SceneShots",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 1800
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-837",
+          "object": "chat.completion",
+          "created": 1795810126,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"shots\": [\n    {\n      \"duration_s\": 5,\n      \"framing\": \"wide shot, dynamic low angle\",\n      \"characters\": [\"Sam\"],\n      \"setting\": \"Urban street with rain-slicked pavement and neon lighting\",\n      \"action\": \"Sam reaches a clear path, her shoes glistening with rain, smiling at her progress in a bright, high-contrast shot\",\n      \"image_prompt\": \"Sam, athletic, running on a rain-slicked city street, her shoes glowing with rain, neon lights reflecting off the wet surface, dynamic low angle\",\n      \"narration\": \"She smiles. She's moving forward.\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 525,
+            "prompt_tokens_details": {
+              "cached_tokens": 7
+            },
+            "completion_tokens": 143,
+            "total_tokens": 668
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You storyboard scene 2 of 3 of a short video (9:16 frame).\n\nVisual style: High-contrast, dynamic lighting with bold color palettes inspired by Nike's sleek athleticism and the dramatic intensity of high-contrast sports commercials.\n\nCharacters (the only ones who may appear, by these names):\n- Sam: 30s woman, athletic build, short dark hair, wearing a fitted black sports bra and dark grey running pants, sneakers in high-contrast white and dark grey, rain-slicked look.\n\nPrevious scene: Sam stretches at dawn, rain beginning to fall, her silhouette contrasting against the dark sky\nNext scene: Sam reaches a clear path, her shoes glistening with rain, smiling at her progress in a bright, high-contrast shot\n\nScene 2 (JSON): {\"duration_s\":5,\"visuals\":\"Sam runs through a puddle, her shoes splashing with high-contrast lighting, capturing the motion and power of the shoe\",\"narration\":\"Her shoes splash through the puddle. Determined.\"}\n\nBreak this scene into shots, in order. Rules:\n- The shot durations add up to the scene's 5 seconds; each shot is 2 to 8 seconds, at most 8 shots. Suggested: 1 shot(s).\n- \"narration\": the scene's narration split across the shots, word for word and in order; together the shots say exactly the scene's narration, nothing more. A shot without narration has \"\".\n- \"characters\": the names of the characters on screen. A character named in the action or the image prompt is listed.\n- \"framing\": only the shot size, angle and camera move, in a few words (e.g. \"wide shot, low angle\" or \"close-up, slow push-in\"); what we see goes in \"action\" and \"image_prompt\".\n- Two shots in a row never have the same framing (that is a jump cut): change the shot size or angle.\n- \"image_prompt\": what an image model should draw for the shot's keyframe (subject, composition, setting, light), at most 400 characters. Name characters; do not describe their look (it is added from the bible).\n- Nothing from this list may appear: other brands' logos.\n\nReturn a JSON object: {\"shots\": [{\"duration_s\": 4, \"framing\": \"...\", \"characters\": [\"...\"], \"setting\": \"...\", \"action\": \"...\", \"image_prompt\": \"...\", \"narration\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "SceneShots",
+              "schema": {
+                "$defs": {
+                  "ShotDraft": {
+                    "additionalProperties": false,
+                    "description": "One shot as a scene's shot writer drafts it (no id, no scene number).",
+                    "properties": {
+                      "duration_s": {
+                        "description": "Length of the shot in whole seconds.",
+                        "maximum": 60,
+                        "minimum": 1,
+                        "title": "Duration S",
+                        "type": "integer"
+                      },
+                      "framing": {
+                        "description": "Only the shot size, angle and camera move, in a few words, e.g. \"wide shot, high angle, slow push-in\".",
+                        "minLength": 1,
+                        "title": "Framing",
+                        "type": "string"
+                      },
+                      "characters": {
+                        "description": "Names (from the character bible) of the characters on screen; [] if none.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Characters",
+                        "type": "array"
+                      },
+                      "setting": {
+                        "description": "Where the shot takes place and when.",
+                        "minLength": 1,
+                        "title": "Setting",
+                        "type": "string"
+                      },
+                      "action": {
+                        "description": "What happens in the shot, in one sentence.",
+                        "minLength": 1,
+                        "title": "Action",
+                        "type": "string"
+                      },
+                      "image_prompt": {
+                        "description": "A prompt for an image model to draw this shot's keyframe: subject, composition, setting, light. Refer to characters by name; their look is added from the bible.",
+                        "minLength": 1,
+                        "title": "Image Prompt",
+                        "type": "string"
+                      },
+                      "narration": {
+                        "description": "The words of the scene's narration heard during this shot, copied word for word; empty if none.",
+                        "title": "Narration",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "duration_s",
+                      "framing",
+                      "characters",
+                      "setting",
+                      "action",
+                      "image_prompt",
+                      "narration"
+                    ],
+                    "title": "ShotDraft",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A shot writer's answer for one scene.",
+                "properties": {
+                  "shots": {
+                    "description": "The scene's shots, in order.",
+                    "items": {
+                      "$ref": "#/$defs/ShotDraft"
+                    },
+                    "minItems": 1,
+                    "title": "Shots",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shots"
+                ],
+                "title": "SceneShots",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 1800
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-396",
+          "object": "chat.completion",
+          "created": 1795810130,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"shots\": [\n    {\n      \"duration_s\": 4,\n      \"framing\": \"wide shot, low angle, slow zoom in\",\n      \"characters\": [\"Sam\"],\n      \"setting\": \"dark, rain-slicked city streets with reflective puddles\",\n      \"action\": \"Sam runs through a puddle, her shoes splashing water in high-contrast lighting\",\n      \"image_prompt\": \"Sam in motion through a puddle, wide shot with low angle, high-contrast lighting reflecting on wet pavement, her shoes splashing water, rain-slicked look, bold color palette\",\n      \"narration\": \"Her shoes splash through the puddle. Determined.\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 537,
+            "prompt_tokens_details": {
+              "cached_tokens": 7
+            },
+            "completion_tokens": 149,
+            "total_tokens": 686
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You design the look of a short video before it is storyboarded.\n\nCreative brief (JSON): {\"request\":\"A 20-second vertical ad for a coffee shop, cosy and warm, for students, in a Studio Ghibli style, with our barista Leo (curly hair, green apron) making a latte.\",\"audience\":\"students\",\"tone\":\"cosy and warm\",\"style_references\":[\"Studio Ghibli\"],\"duration_s\":20,\"aspect_ratio\":\"9:16\",\"characters\":[{\"name\":\"Leo\",\"description\":\"a barista with curly hair and a green apron\"}],\"must_have\":[\"a heart in the latte art at the end\"],\"must_avoid\":[]}\n\nApproved script (JSON): {\"title\":\"Leo's Heartfelt Latte\",\"scenes\":[{\"duration_s\":7,\"visuals\":\"A soft golden-hour glow surrounds a cozy coffee shop with wooden tables and books, as a student sits alone by the window, looking thoughtful.\",\"narration\":\"\",\"citations\":[]},{\"duration_s\":7,\"visuals\":\"Leo, with his curly hair and green apron, skillfully pours milk into a steaming espresso, creating a heart shape in the latte art with gentle, rhythmic movements.\",\"narration\":\"Leo crafts a latte with a heart in the art.\",\"citations\":[]},{\"duration_s\":6,\"visuals\":\"The camera zooms in on the heart design as the student smiles, and the screen fades with a warm, inviting message: 'Find your moment at Leo’s.'\",\"narration\":\"A heart in the latte art at the end.\",\"citations\":[]}]}\n\nWrite the character bible:\n- \"style\": the visual style of the whole piece in one sentence (medium, palette, lighting), in the brief's style references.\n- \"characters\": every character who appears on screen in the script, each brief character under the brief's name. For each: \"name\", \"role\" (a few words) and \"look\": a fixed visual description of at most 300 characters (species or age, build, face or hair, clothing, colours). Appearance only, no actions or feelings: these exact words go into every image prompt, so the character looks the same in every shot.\n\nReturn a JSON object: {\"style\": \"...\", \"characters\": [{\"name\": \"...\", \"role\": \"...\", \"look\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "CharacterBible",
+              "schema": {
+                "$defs": {
+                  "BibleCharacter": {
+                    "additionalProperties": false,
+                    "description": "One character as every shot draws them.",
+                    "properties": {
+                      "name": {
+                        "description": "The character's name, exactly as the script uses it.",
+                        "minLength": 1,
+                        "title": "Name",
+                        "type": "string"
+                      },
+                      "role": {
+                        "description": "Who they are in the story, in a few words.",
+                        "minLength": 1,
+                        "title": "Role",
+                        "type": "string"
+                      },
+                      "look": {
+                        "description": "Fixed visual description, used word for word in every image prompt: species or age, build, face or hair, clothing and colours. Appearance only.",
+                        "minLength": 1,
+                        "title": "Look",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "role",
+                      "look"
+                    ],
+                    "title": "BibleCharacter",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "The fixed look of the piece: its visual style and its characters.",
+                "properties": {
+                  "style": {
+                    "description": "The visual style of the whole piece in one sentence (medium, palette, lighting), used word for word in every image prompt.",
+                    "minLength": 1,
+                    "title": "Style",
+                    "type": "string"
+                  },
+                  "characters": {
+                    "description": "Every character who appears on screen; empty if there are none.",
+                    "items": {
+                      "$ref": "#/$defs/BibleCharacter"
+                    },
+                    "title": "Characters",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "style",
+                  "characters"
+                ],
+                "title": "CharacterBible",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 900
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-459",
+          "object": "chat.completion",
+          "created": 1795810144,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"style\": \"A Studio Ghibli-inspired, hand-drawn animation with soft pastel tones, gentle lighting, and a warm, painterly glow reminiscent of a golden-hour scene.\",\n  \"characters\": [\n    {\n      \"name\": \"Leo\",\n      \"role\": \"Barista\",\n      \"look\": \"A young adult with curly brown hair, wearing a green apron over a plain white t-shirt and navy-blue jeans. His build is slim and cheerful, with warm, approachable features.\"\n    },\n    {\n      \"name\": \"Student\",\n      \"role\": \"Customer\",\n      \"look\": \"A late-teen or early-20s student with short, messy hair, wearing a hooded sweater and jeans. They have a thoughtful, quiet expression with a soft glow around their face.\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 507,
+            "prompt_tokens_details": {
+              "cached_tokens": 4
+            },
+            "completion_tokens": 174,
+            "total_tokens": 681
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You storyboard scene 1 of 3 of a short video (9:16 frame).\n\nVisual style: A Studio Ghibli-inspired, hand-drawn animation with soft pastel tones, gentle lighting, and a warm, painterly glow reminiscent of a golden-hour scene.\n\nCharacters (the only ones who may appear, by these names):\n- Leo: A young adult with curly brown hair, wearing a green apron over a plain white t-shirt and navy-blue jeans. His build is slim and cheerful, with warm, approachable features.\n- Student: A late-teen or early-20s student with short, messy hair, wearing a hooded sweater and jeans. They have a thoughtful, quiet expression with a soft glow around their face.\n\nPrevious scene: (none: this is the first scene)\nNext scene: Leo, with his curly hair and green apron, skillfully pours milk into a steaming espresso, creating a heart shape in the latte art with gentle, rhythmic movements.\n\nScene 1 (JSON): {\"duration_s\":7,\"visuals\":\"A soft golden-hour glow surrounds a cozy coffee shop with wooden tables and books, as a student sits alone by the window, looking thoughtful.\",\"narration\":\"\"}\n\nBreak this scene into shots, in order. Rules:\n- The shot durations add up to the scene's 7 seconds; each shot is 2 to 8 seconds, at most 8 shots. Suggested: 2 shot(s).\n- \"narration\": the scene's narration split across the shots, word for word and in order; together the shots say exactly the scene's narration, nothing more. A shot without narration has \"\".\n- \"characters\": the names of the characters on screen. A character named in the action or the image prompt is listed.\n- \"framing\": only the shot size, angle and camera move, in a few words (e.g. \"wide shot, low angle\" or \"close-up, slow push-in\"); what we see goes in \"action\" and \"image_prompt\".\n- Two shots in a row never have the same framing (that is a jump cut): change the shot size or angle.\n- \"image_prompt\": what an image model should draw for the shot's keyframe (subject, composition, setting, light), at most 400 characters. Name characters; do not describe their look (it is added from the bible).\n- Nothing from this list may appear: (nothing listed).\n\nReturn a JSON object: {\"shots\": [{\"duration_s\": 4, \"framing\": \"...\", \"characters\": [\"...\"], \"setting\": \"...\", \"action\": \"...\", \"image_prompt\": \"...\", \"narration\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "SceneShots",
+              "schema": {
+                "$defs": {
+                  "ShotDraft": {
+                    "additionalProperties": false,
+                    "description": "One shot as a scene's shot writer drafts it (no id, no scene number).",
+                    "properties": {
+                      "duration_s": {
+                        "description": "Length of the shot in whole seconds.",
+                        "maximum": 60,
+                        "minimum": 1,
+                        "title": "Duration S",
+                        "type": "integer"
+                      },
+                      "framing": {
+                        "description": "Only the shot size, angle and camera move, in a few words, e.g. \"wide shot, high angle, slow push-in\".",
+                        "minLength": 1,
+                        "title": "Framing",
+                        "type": "string"
+                      },
+                      "characters": {
+                        "description": "Names (from the character bible) of the characters on screen; [] if none.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Characters",
+                        "type": "array"
+                      },
+                      "setting": {
+                        "description": "Where the shot takes place and when.",
+                        "minLength": 1,
+                        "title": "Setting",
+                        "type": "string"
+                      },
+                      "action": {
+                        "description": "What happens in the shot, in one sentence.",
+                        "minLength": 1,
+                        "title": "Action",
+                        "type": "string"
+                      },
+                      "image_prompt": {
+                        "description": "A prompt for an image model to draw this shot's keyframe: subject, composition, setting, light. Refer to characters by name; their look is added from the bible.",
+                        "minLength": 1,
+                        "title": "Image Prompt",
+                        "type": "string"
+                      },
+                      "narration": {
+                        "description": "The words of the scene's narration heard during this shot, copied word for word; empty if none.",
+                        "title": "Narration",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "duration_s",
+                      "framing",
+                      "characters",
+                      "setting",
+                      "action",
+                      "image_prompt",
+                      "narration"
+                    ],
+                    "title": "ShotDraft",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A shot writer's answer for one scene.",
+                "properties": {
+                  "shots": {
+                    "description": "The scene's shots, in order.",
+                    "items": {
+                      "$ref": "#/$defs/ShotDraft"
+                    },
+                    "minItems": 1,
+                    "title": "Shots",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shots"
+                ],
+                "title": "SceneShots",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 1800
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-269",
+          "object": "chat.completion",
+          "created": 1795810159,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"shots\": [\n    {\n      \"duration_s\": 4,\n      \"framing\": \"wide shot, low angle\",\n      \"characters\": [\"Student\"],\n      \"setting\": \"A cozy coffee shop with wooden tables and books\",\n      \"action\": \"A student sits alone by the window, looking thoughtful\",\n      \"image_prompt\": \"A quiet student with soft glowing face sits alone by the window of a cozy coffee shop bathed in golden-hour light. Wooden tables and books are arranged around the room. The student holds a warm mug, their gaze distant and reflective.\",\n      \"narration\": \"A soft golden-hour glow surrounds a cozy coffee shop with wooden tables and books, as a student sits alone by the window, looking thoughtful.\"\n    },\n    {\n      \"duration_s\": 3,\n      \"framing\": \"close-up, slow pull-out\",\n      \"characters\": [\"Student\"],\n      \"setting\": \"A cozy coffee shop with wooden tables and books\",\n      \"action\": \"The student's face is in focus, their eyes slightly closed in contemplation\",\n      \"image_prompt\": \"Close-up of the student's face, soft focus with a gentle glow. Their eyes are slightly closed, lips parted slightly, in a moment of deep thought. The background is blurred with warm, golden light.\",\n      \"narration\": \"\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 575,
+            "prompt_tokens_details": {
+              "cached_tokens": 4
+            },
+            "completion_tokens": 283,
+            "total_tokens": 858
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You storyboard scene 3 of 3 of a short video (9:16 frame).\n\nVisual style: A Studio Ghibli-inspired, hand-drawn animation with soft pastel tones, gentle lighting, and a warm, painterly glow reminiscent of a golden-hour scene.\n\nCharacters (the only ones who may appear, by these names):\n- Leo: A young adult with curly brown hair, wearing a green apron over a plain white t-shirt and navy-blue jeans. His build is slim and cheerful, with warm, approachable features.\n- Student: A late-teen or early-20s student with short, messy hair, wearing a hooded sweater and jeans. They have a thoughtful, quiet expression with a soft glow around their face.\n\nPrevious scene: Leo, with his curly hair and green apron, skillfully pours milk into a steaming espresso, creating a heart shape in the latte art with gentle, rhythmic movements.\nNext scene: (none: this is the last scene)\n\nScene 3 (JSON): {\"duration_s\":6,\"visuals\":\"The camera zooms in on the heart design as the student smiles, and the screen fades with a warm, inviting message: 'Find your moment at Leo’s.'\",\"narration\":\"A heart in the latte art at the end.\"}\n\nBreak this scene into shots, in order. Rules:\n- The shot durations add up to the scene's 6 seconds; each shot is 2 to 8 seconds, at most 8 shots. Suggested: 2 shot(s).\n- \"narration\": the scene's narration split across the shots, word for word and in order; together the shots say exactly the scene's narration, nothing more. A shot without narration has \"\".\n- \"characters\": the names of the characters on screen. A character named in the action or the image prompt is listed.\n- \"framing\": only the shot size, angle and camera move, in a few words (e.g. \"wide shot, low angle\" or \"close-up, slow push-in\"); what we see goes in \"action\" and \"image_prompt\".\n- Two shots in a row never have the same framing (that is a jump cut): change the shot size or angle.\n- \"image_prompt\": what an image model should draw for the shot's keyframe (subject, composition, setting, light), at most 400 characters. Name characters; do not describe their look (it is added from the bible).\n- Nothing from this list may appear: (nothing listed).\n\nReturn a JSON object: {\"shots\": [{\"duration_s\": 4, \"framing\": \"...\", \"characters\": [\"...\"], \"setting\": \"...\", \"action\": \"...\", \"image_prompt\": \"...\", \"narration\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "SceneShots",
+              "schema": {
+                "$defs": {
+                  "ShotDraft": {
+                    "additionalProperties": false,
+                    "description": "One shot as a scene's shot writer drafts it (no id, no scene number).",
+                    "properties": {
+                      "duration_s": {
+                        "description": "Length of the shot in whole seconds.",
+                        "maximum": 60,
+                        "minimum": 1,
+                        "title": "Duration S",
+                        "type": "integer"
+                      },
+                      "framing": {
+                        "description": "Only the shot size, angle and camera move, in a few words, e.g. \"wide shot, high angle, slow push-in\".",
+                        "minLength": 1,
+                        "title": "Framing",
+                        "type": "string"
+                      },
+                      "characters": {
+                        "description": "Names (from the character bible) of the characters on screen; [] if none.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Characters",
+                        "type": "array"
+                      },
+                      "setting": {
+                        "description": "Where the shot takes place and when.",
+                        "minLength": 1,
+                        "title": "Setting",
+                        "type": "string"
+                      },
+                      "action": {
+                        "description": "What happens in the shot, in one sentence.",
+                        "minLength": 1,
+                        "title": "Action",
+                        "type": "string"
+                      },
+                      "image_prompt": {
+                        "description": "A prompt for an image model to draw this shot's keyframe: subject, composition, setting, light. Refer to characters by name; their look is added from the bible.",
+                        "minLength": 1,
+                        "title": "Image Prompt",
+                        "type": "string"
+                      },
+                      "narration": {
+                        "description": "The words of the scene's narration heard during this shot, copied word for word; empty if none.",
+                        "title": "Narration",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "duration_s",
+                      "framing",
+                      "characters",
+                      "setting",
+                      "action",
+                      "image_prompt",
+                      "narration"
+                    ],
+                    "title": "ShotDraft",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A shot writer's answer for one scene.",
+                "properties": {
+                  "shots": {
+                    "description": "The scene's shots, in order.",
+                    "items": {
+                      "$ref": "#/$defs/ShotDraft"
+                    },
+                    "minItems": 1,
+                    "title": "Shots",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shots"
+                ],
+                "title": "SceneShots",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 1800
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-97",
+          "object": "chat.completion",
+          "created": 1795810165,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"shots\": [\n    {\n      \"duration_s\": 4,\n      \"framing\": \"close-up, slow push-in\",\n      \"characters\": [\"Leo\", \"Student\"],\n      \"setting\": \"A cozy, softly lit café with warm pastel walls\",\n      \"action\": \"The camera slowly zooms in on the heart-shaped latte art as the student watches, their face lit by the gentle glow of the morning light\",\n      \"image_prompt\": \"A close-up of a heart-shaped latte art on a white mug, with soft pastel lighting and warm tones, Leo in the background pouring milk, the student smiling at the latte\",\n      \"narration\": \"A heart in the latte art at the end.\"\n    },\n    {\n      \"duration_s\": 2,\n      \"framing\": \"medium shot, pull back\",\n      \"characters\": [\"Student\"],\n      \"setting\": \"A cozy, softly lit café with warm pastel walls\",\n      \"action\": \"The student turns slightly, their face glowing softly as the screen fades to warm tones\",\n      \"image_prompt\": \"A medium shot of the student smiling at the latte, with soft pastel lighting and a warm glow, focusing on their expression and the heart-shaped design in the coffee\",\n      \"narration\": \"\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 592,
+            "prompt_tokens_details": {
+              "cached_tokens": 7
+            },
+            "completion_tokens": 278,
+            "total_tokens": 870
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You storyboard scene 2 of 3 of a short video (9:16 frame).\n\nVisual style: A Studio Ghibli-inspired, hand-drawn animation with soft pastel tones, gentle lighting, and a warm, painterly glow reminiscent of a golden-hour scene.\n\nCharacters (the only ones who may appear, by these names):\n- Leo: A young adult with curly brown hair, wearing a green apron over a plain white t-shirt and navy-blue jeans. His build is slim and cheerful, with warm, approachable features.\n- Student: A late-teen or early-20s student with short, messy hair, wearing a hooded sweater and jeans. They have a thoughtful, quiet expression with a soft glow around their face.\n\nPrevious scene: A soft golden-hour glow surrounds a cozy coffee shop with wooden tables and books, as a student sits alone by the window, looking thoughtful.\nNext scene: The camera zooms in on the heart design as the student smiles, and the screen fades with a warm, inviting message: 'Find your moment at Leo’s.'\n\nScene 2 (JSON): {\"duration_s\":7,\"visuals\":\"Leo, with his curly hair and green apron, skillfully pours milk into a steaming espresso, creating a heart shape in the latte art with gentle, rhythmic movements.\",\"narration\":\"Leo crafts a latte with a heart in the art.\"}\n\nBreak this scene into shots, in order. Rules:\n- The shot durations add up to the scene's 7 seconds; each shot is 2 to 8 seconds, at most 8 shots. Suggested: 2 shot(s).\n- \"narration\": the scene's narration split across the shots, word for word and in order; together the shots say exactly the scene's narration, nothing more. A shot without narration has \"\".\n- \"characters\": the names of the characters on screen. A character named in the action or the image prompt is listed.\n- \"framing\": only the shot size, angle and camera move, in a few words (e.g. \"wide shot, low angle\" or \"close-up, slow push-in\"); what we see goes in \"action\" and \"image_prompt\".\n- Two shots in a row never have the same framing (that is a jump cut): change the shot size or angle.\n- \"image_prompt\": what an image model should draw for the shot's keyframe (subject, composition, setting, light), at most 400 characters. Name characters; do not describe their look (it is added from the bible).\n- Nothing from this list may appear: (nothing listed).\n\nReturn a JSON object: {\"shots\": [{\"duration_s\": 4, \"framing\": \"...\", \"characters\": [\"...\"], \"setting\": \"...\", \"action\": \"...\", \"image_prompt\": \"...\", \"narration\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "SceneShots",
+              "schema": {
+                "$defs": {
+                  "ShotDraft": {
+                    "additionalProperties": false,
+                    "description": "One shot as a scene's shot writer drafts it (no id, no scene number).",
+                    "properties": {
+                      "duration_s": {
+                        "description": "Length of the shot in whole seconds.",
+                        "maximum": 60,
+                        "minimum": 1,
+                        "title": "Duration S",
+                        "type": "integer"
+                      },
+                      "framing": {
+                        "description": "Only the shot size, angle and camera move, in a few words, e.g. \"wide shot, high angle, slow push-in\".",
+                        "minLength": 1,
+                        "title": "Framing",
+                        "type": "string"
+                      },
+                      "characters": {
+                        "description": "Names (from the character bible) of the characters on screen; [] if none.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Characters",
+                        "type": "array"
+                      },
+                      "setting": {
+                        "description": "Where the shot takes place and when.",
+                        "minLength": 1,
+                        "title": "Setting",
+                        "type": "string"
+                      },
+                      "action": {
+                        "description": "What happens in the shot, in one sentence.",
+                        "minLength": 1,
+                        "title": "Action",
+                        "type": "string"
+                      },
+                      "image_prompt": {
+                        "description": "A prompt for an image model to draw this shot's keyframe: subject, composition, setting, light. Refer to characters by name; their look is added from the bible.",
+                        "minLength": 1,
+                        "title": "Image Prompt",
+                        "type": "string"
+                      },
+                      "narration": {
+                        "description": "The words of the scene's narration heard during this shot, copied word for word; empty if none.",
+                        "title": "Narration",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "duration_s",
+                      "framing",
+                      "characters",
+                      "setting",
+                      "action",
+                      "image_prompt",
+                      "narration"
+                    ],
+                    "title": "ShotDraft",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A shot writer's answer for one scene.",
+                "properties": {
+                  "shots": {
+                    "description": "The scene's shots, in order.",
+                    "items": {
+                      "$ref": "#/$defs/ShotDraft"
+                    },
+                    "minItems": 1,
+                    "title": "Shots",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shots"
+                ],
+                "title": "SceneShots",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 1800
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-753",
+          "object": "chat.completion",
+          "created": 1795810171,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"shots\": [\n    {\n      \"duration_s\": 4,\n      \"framing\": \"medium shot, slight angle up\",\n      \"characters\": [\"Leo\"],\n      \"setting\": \"cozy coffee shop interior\",\n      \"action\": \"Leo stands at the counter, his hands steady as he pours milk into a steaming espresso\",\n      \"image_prompt\": \"Leo in a coffee shop, pouring milk into a cup with a heart shape forming in the steam, soft pastel lighting, warm golden-hour glow\",\n      \"narration\": \"Leo crafts a latte with a heart in the art.\"\n    },\n    {\n      \"duration_s\": 3,\n      \"framing\": \"close-up, slow push-in\",\n      \"characters\": [\"Leo\"],\n      \"setting\": \"cozy coffee shop interior\",\n      \"action\": \"The milk swirls into a perfect heart shape, with gentle, rhythmic movements\",\n      \"image_prompt\": \"Close-up of Leo's hands making latte art, milk swirling into a heart shape, soft lighting, painterly glow\",\n      \"narration\": \"\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 611,
+            "prompt_tokens_details": {
+              "cached_tokens": 7
+            },
+            "completion_tokens": 235,
+            "total_tokens": 846
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You storyboard scene 1 of 3 of a short video (9:16 frame).\n\nVisual style: A Studio Ghibli-inspired, hand-drawn animation with soft pastel tones, gentle lighting, and a warm, painterly glow reminiscent of a golden-hour scene.\n\nCharacters (the only ones who may appear, by these names):\n- Leo: A young adult with curly brown hair, wearing a green apron over a plain white t-shirt and navy-blue jeans. His build is slim and cheerful, with warm, approachable features.\n- Student: A late-teen or early-20s student with short, messy hair, wearing a hooded sweater and jeans. They have a thoughtful, quiet expression with a soft glow around their face.\n\nPrevious scene: (none: this is the first scene)\nNext scene: Leo, with his curly hair and green apron, skillfully pours milk into a steaming espresso, creating a heart shape in the latte art with gentle, rhythmic movements.\n\nScene 1 (JSON): {\"duration_s\":7,\"visuals\":\"A soft golden-hour glow surrounds a cozy coffee shop with wooden tables and books, as a student sits alone by the window, looking thoughtful.\",\"narration\":\"\"}\n\nBreak this scene into shots, in order. Rules:\n- The shot durations add up to the scene's 7 seconds; each shot is 2 to 8 seconds, at most 8 shots. Suggested: 2 shot(s).\n- \"narration\": the scene's narration split across the shots, word for word and in order; together the shots say exactly the scene's narration, nothing more. A shot without narration has \"\".\n- \"characters\": the names of the characters on screen. A character named in the action or the image prompt is listed.\n- \"framing\": only the shot size, angle and camera move, in a few words (e.g. \"wide shot, low angle\" or \"close-up, slow push-in\"); what we see goes in \"action\" and \"image_prompt\".\n- Two shots in a row never have the same framing (that is a jump cut): change the shot size or angle.\n- \"image_prompt\": what an image model should draw for the shot's keyframe (subject, composition, setting, light), at most 400 characters. Name characters; do not describe their look (it is added from the bible).\n- Nothing from this list may appear: (nothing listed).\n\nYour previous shots for this scene:\n<previous>\n{\"shots\":[{\"duration_s\":4,\"framing\":\"wide shot, low angle\",\"characters\":[\"Student\"],\"setting\":\"A cozy coffee shop with wooden tables and books\",\"action\":\"A student sits alone by the window, looking thoughtful\",\"image_prompt\":\"A quiet student with soft glowing face sits alone by the window of a cozy coffee shop bathed in golden-hour light. Wooden tables and books are arranged around the room. The student holds a warm mug, their gaze distant and reflective.\",\"narration\":\"A soft golden-hour glow surrounds a cozy coffee shop with wooden tables and books, as a student sits alone by the window, looking thoughtful.\"},{\"duration_s\":3,\"framing\":\"close-up, slow pull-out\",\"characters\":[\"Student\"],\"setting\":\"A cozy coffee shop with wooden tables and books\",\"action\":\"The student's face is in focus, their eyes slightly closed in contemplation\",\"image_prompt\":\"Close-up of the student's face, soft focus with a gentle glow. Their eyes are slightly closed, lips parted slightly, in a moment of deep thought. The background is blurred with warm, golden light.\",\"narration\":\"\"}]}\n</previous>\nA continuity check found these problems in them; fix every one and keep the rest:\n- the shots' narration, joined in order, must be the scene's narration word for word: ''; the shots say 'a soft golden hour glow surrounds a cozy coffee shop with wooden tables and books as a student sits alone by the window looking thoughtful'\n\nReturn a JSON object: {\"shots\": [{\"duration_s\": 4, \"framing\": \"...\", \"characters\": [\"...\"], \"setting\": \"...\", \"action\": \"...\", \"image_prompt\": \"...\", \"narration\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "SceneShots",
+              "schema": {
+                "$defs": {
+                  "ShotDraft": {
+                    "additionalProperties": false,
+                    "description": "One shot as a scene's shot writer drafts it (no id, no scene number).",
+                    "properties": {
+                      "duration_s": {
+                        "description": "Length of the shot in whole seconds.",
+                        "maximum": 60,
+                        "minimum": 1,
+                        "title": "Duration S",
+                        "type": "integer"
+                      },
+                      "framing": {
+                        "description": "Only the shot size, angle and camera move, in a few words, e.g. \"wide shot, high angle, slow push-in\".",
+                        "minLength": 1,
+                        "title": "Framing",
+                        "type": "string"
+                      },
+                      "characters": {
+                        "description": "Names (from the character bible) of the characters on screen; [] if none.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Characters",
+                        "type": "array"
+                      },
+                      "setting": {
+                        "description": "Where the shot takes place and when.",
+                        "minLength": 1,
+                        "title": "Setting",
+                        "type": "string"
+                      },
+                      "action": {
+                        "description": "What happens in the shot, in one sentence.",
+                        "minLength": 1,
+                        "title": "Action",
+                        "type": "string"
+                      },
+                      "image_prompt": {
+                        "description": "A prompt for an image model to draw this shot's keyframe: subject, composition, setting, light. Refer to characters by name; their look is added from the bible.",
+                        "minLength": 1,
+                        "title": "Image Prompt",
+                        "type": "string"
+                      },
+                      "narration": {
+                        "description": "The words of the scene's narration heard during this shot, copied word for word; empty if none.",
+                        "title": "Narration",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "duration_s",
+                      "framing",
+                      "characters",
+                      "setting",
+                      "action",
+                      "image_prompt",
+                      "narration"
+                    ],
+                    "title": "ShotDraft",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A shot writer's answer for one scene.",
+                "properties": {
+                  "shots": {
+                    "description": "The scene's shots, in order.",
+                    "items": {
+                      "$ref": "#/$defs/ShotDraft"
+                    },
+                    "minItems": 1,
+                    "title": "Shots",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shots"
+                ],
+                "title": "SceneShots",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 1800
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-43",
+          "object": "chat.completion",
+          "created": 1795810186,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"shots\": [\n    {\n      \"duration_s\": 4,\n      \"framing\": \"wide shot, low angle\",\n      \"characters\": [\"Student\"],\n      \"setting\": \"A cozy coffee shop with wooden tables and books\",\n      \"action\": \"A student sits alone by the window, looking thoughtful\",\n      \"image_prompt\": \"A quiet student with soft glowing face sits alone by the window of a cozy coffee shop bathed in golden-hour light. Wooden tables and books are arranged around the room. The student holds a warm mug, their gaze distant and reflective.\",\n      \"narration\": \"A soft golden-hour glow surrounds a cozy coffee shop with wooden tables and books as a student sits alone by the window looking thoughtful\"\n    },\n    {\n      \"duration_s\": 3,\n      \"framing\": \"close-up, slow pull-out\",\n      \"characters\": [\"Student\"],\n      \"setting\": \"A cozy coffee shop with wooden tables and books\",\n      \"action\": \"The student's face is in focus, their eyes slightly closed in contemplation\",\n      \"image_prompt\": \"Close-up of the student's face, soft focus with a gentle glow. Their eyes are slightly closed, lips parted slightly, in a moment of deep thought. The background is blurred with warm, golden light.\",\n      \"narration\": \"\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 885,
+            "prompt_tokens_details": {
+              "cached_tokens": 511
+            },
+            "completion_tokens": 281,
+            "total_tokens": 1166
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You storyboard scene 1 of 3 of a short video (9:16 frame).\n\nVisual style: A Studio Ghibli-inspired, hand-drawn animation with soft pastel tones, gentle lighting, and a warm, painterly glow reminiscent of a golden-hour scene.\n\nCharacters (the only ones who may appear, by these names):\n- Leo: A young adult with curly brown hair, wearing a green apron over a plain white t-shirt and navy-blue jeans. His build is slim and cheerful, with warm, approachable features.\n- Student: A late-teen or early-20s student with short, messy hair, wearing a hooded sweater and jeans. They have a thoughtful, quiet expression with a soft glow around their face.\n\nPrevious scene: (none: this is the first scene)\nNext scene: Leo, with his curly hair and green apron, skillfully pours milk into a steaming espresso, creating a heart shape in the latte art with gentle, rhythmic movements.\n\nScene 1 (JSON): {\"duration_s\":7,\"visuals\":\"A soft golden-hour glow surrounds a cozy coffee shop with wooden tables and books, as a student sits alone by the window, looking thoughtful.\",\"narration\":\"\"}\n\nBreak this scene into shots, in order. Rules:\n- The shot durations add up to the scene's 7 seconds; each shot is 2 to 8 seconds, at most 8 shots. Suggested: 2 shot(s).\n- \"narration\": the scene's narration split across the shots, word for word and in order; together the shots say exactly the scene's narration, nothing more. A shot without narration has \"\".\n- \"characters\": the names of the characters on screen. A character named in the action or the image prompt is listed.\n- \"framing\": only the shot size, angle and camera move, in a few words (e.g. \"wide shot, low angle\" or \"close-up, slow push-in\"); what we see goes in \"action\" and \"image_prompt\".\n- Two shots in a row never have the same framing (that is a jump cut): change the shot size or angle.\n- \"image_prompt\": what an image model should draw for the shot's keyframe (subject, composition, setting, light), at most 400 characters. Name characters; do not describe their look (it is added from the bible).\n- Nothing from this list may appear: (nothing listed).\n\nYour previous shots for this scene:\n<previous>\n{\"shots\":[{\"duration_s\":4,\"framing\":\"wide shot, low angle\",\"characters\":[\"Student\"],\"setting\":\"A cozy coffee shop with wooden tables and books\",\"action\":\"A student sits alone by the window, looking thoughtful\",\"image_prompt\":\"A quiet student with soft glowing face sits alone by the window of a cozy coffee shop bathed in golden-hour light. Wooden tables and books are arranged around the room. The student holds a warm mug, their gaze distant and reflective.\",\"narration\":\"A soft golden-hour glow surrounds a cozy coffee shop with wooden tables and books as a student sits alone by the window looking thoughtful\"},{\"duration_s\":3,\"framing\":\"close-up, slow pull-out\",\"characters\":[\"Student\"],\"setting\":\"A cozy coffee shop with wooden tables and books\",\"action\":\"The student's face is in focus, their eyes slightly closed in contemplation\",\"image_prompt\":\"Close-up of the student's face, soft focus with a gentle glow. Their eyes are slightly closed, lips parted slightly, in a moment of deep thought. The background is blurred with warm, golden light.\",\"narration\":\"\"}]}\n</previous>\nA continuity check found these problems in them; fix every one and keep the rest:\n- the shots' narration, joined in order, must be the scene's narration word for word: ''; the shots say 'a soft golden hour glow surrounds a cozy coffee shop with wooden tables and books as a student sits alone by the window looking thoughtful'\n\nReturn a JSON object: {\"shots\": [{\"duration_s\": 4, \"framing\": \"...\", \"characters\": [\"...\"], \"setting\": \"...\", \"action\": \"...\", \"image_prompt\": \"...\", \"narration\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "SceneShots",
+              "schema": {
+                "$defs": {
+                  "ShotDraft": {
+                    "additionalProperties": false,
+                    "description": "One shot as a scene's shot writer drafts it (no id, no scene number).",
+                    "properties": {
+                      "duration_s": {
+                        "description": "Length of the shot in whole seconds.",
+                        "maximum": 60,
+                        "minimum": 1,
+                        "title": "Duration S",
+                        "type": "integer"
+                      },
+                      "framing": {
+                        "description": "Only the shot size, angle and camera move, in a few words, e.g. \"wide shot, high angle, slow push-in\".",
+                        "minLength": 1,
+                        "title": "Framing",
+                        "type": "string"
+                      },
+                      "characters": {
+                        "description": "Names (from the character bible) of the characters on screen; [] if none.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Characters",
+                        "type": "array"
+                      },
+                      "setting": {
+                        "description": "Where the shot takes place and when.",
+                        "minLength": 1,
+                        "title": "Setting",
+                        "type": "string"
+                      },
+                      "action": {
+                        "description": "What happens in the shot, in one sentence.",
+                        "minLength": 1,
+                        "title": "Action",
+                        "type": "string"
+                      },
+                      "image_prompt": {
+                        "description": "A prompt for an image model to draw this shot's keyframe: subject, composition, setting, light. Refer to characters by name; their look is added from the bible.",
+                        "minLength": 1,
+                        "title": "Image Prompt",
+                        "type": "string"
+                      },
+                      "narration": {
+                        "description": "The words of the scene's narration heard during this shot, copied word for word; empty if none.",
+                        "title": "Narration",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "duration_s",
+                      "framing",
+                      "characters",
+                      "setting",
+                      "action",
+                      "image_prompt",
+                      "narration"
+                    ],
+                    "title": "ShotDraft",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A shot writer's answer for one scene.",
+                "properties": {
+                  "shots": {
+                    "description": "The scene's shots, in order.",
+                    "items": {
+                      "$ref": "#/$defs/ShotDraft"
+                    },
+                    "minItems": 1,
+                    "title": "Shots",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shots"
+                ],
+                "title": "SceneShots",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 1800
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-665",
+          "object": "chat.completion",
+          "created": 1795810202,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"shots\": [\n    {\n      \"duration_s\": 4,\n      \"framing\": \"wide shot, low angle\",\n      \"characters\": [\"Student\"],\n      \"setting\": \"A cozy coffee shop with wooden tables and books\",\n      \"action\": \"A student sits alone by the window, looking thoughtful\",\n      \"image_prompt\": \"A quiet student with soft glowing face sits alone by the window of a cozy coffee shop bathed in golden-hour light. Wooden tables and books are arranged around the room. The student holds a warm mug, their gaze distant and reflective.\",\n      \"narration\": \"A soft golden-hour glow surrounds a cozy coffee shop with wooden tables and books as a student sits alone by the window looking thoughtful\"\n    },\n    {\n      \"duration_s\": 3,\n      \"framing\": \"close-up, slow pull-out\",\n      \"characters\": [\"Student\"],\n      \"setting\": \"A cozy coffee shop with wooden tables and books\",\n      \"action\": \"The student's face is in focus, their eyes slightly closed in contemplation\",\n      \"image_prompt\": \"Close-up of the student's face, soft focus with a gentle glow. Their eyes are slightly closed, lips parted slightly, in a moment of deep thought. The background is blurred with warm, golden light.\",\n      \"narration\": \"\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 882,
+            "prompt_tokens_details": {
+              "cached_tokens": 636
+            },
+            "completion_tokens": 281,
+            "total_tokens": 1163
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You design the look of a short video before it is storyboarded.\n\nCreative brief (JSON): {\"request\":\"A vertical 15-second teaser for a horror podcast episode, for adults, creepy, found-footage look; it must end on the podcast logo, and nothing gory.\",\"audience\":\"adults\",\"tone\":\"creepy\",\"style_references\":[\"found footage\"],\"duration_s\":15,\"aspect_ratio\":\"9:16\",\"characters\":[{\"name\":\"Eve\",\"description\":\"a woman with a flashlight in a basement\"}],\"must_have\":[\"the podcast logo at the end\"],\"must_avoid\":[\"gore\"]}\n\nApproved script (JSON): {\"title\":\"Whispers in the Walls\",\"scenes\":[{\"duration_s\":5,\"visuals\":\"Eve, flashlight in hand, walks through a dimly lit basement with cold air making her breath visible. The camera follows her feet, emphasizing the vast, empty space around her.\",\"narration\":\"\",\"citations\":[]},{\"duration_s\":5,\"visuals\":\"Eve stops at an empty doorway, flashlight beam shaking slightly. The camera lingers in the darkness, with only her breath visible in the cold air, as if something unseen is watching.\",\"narration\":\"\",\"citations\":[]},{\"duration_s\":5,\"visuals\":\"The screen fades to black as the podcast logo appears, centered with a subtle glow, matching the eerie tone.\",\"narration\":\"the podcast logo at the end\",\"citations\":[]}]}\n\nWrite the character bible:\n- \"style\": the visual style of the whole piece in one sentence (medium, palette, lighting), in the brief's style references.\n- \"characters\": every character who appears on screen in the script, each brief character under the brief's name. For each: \"name\", \"role\" (a few words) and \"look\": a fixed visual description of at most 300 characters (species or age, build, face or hair, clothing, colours). Appearance only, no actions or feelings: these exact words go into every image prompt, so the character looks the same in every shot.\n\nReturn a JSON object: {\"style\": \"...\", \"characters\": [{\"name\": \"...\", \"role\": \"...\", \"look\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "CharacterBible",
+              "schema": {
+                "$defs": {
+                  "BibleCharacter": {
+                    "additionalProperties": false,
+                    "description": "One character as every shot draws them.",
+                    "properties": {
+                      "name": {
+                        "description": "The character's name, exactly as the script uses it.",
+                        "minLength": 1,
+                        "title": "Name",
+                        "type": "string"
+                      },
+                      "role": {
+                        "description": "Who they are in the story, in a few words.",
+                        "minLength": 1,
+                        "title": "Role",
+                        "type": "string"
+                      },
+                      "look": {
+                        "description": "Fixed visual description, used word for word in every image prompt: species or age, build, face or hair, clothing and colours. Appearance only.",
+                        "minLength": 1,
+                        "title": "Look",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "role",
+                      "look"
+                    ],
+                    "title": "BibleCharacter",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "The fixed look of the piece: its visual style and its characters.",
+                "properties": {
+                  "style": {
+                    "description": "The visual style of the whole piece in one sentence (medium, palette, lighting), used word for word in every image prompt.",
+                    "minLength": 1,
+                    "title": "Style",
+                    "type": "string"
+                  },
+                  "characters": {
+                    "description": "Every character who appears on screen; empty if there are none.",
+                    "items": {
+                      "$ref": "#/$defs/BibleCharacter"
+                    },
+                    "title": "Characters",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "style",
+                  "characters"
+                ],
+                "title": "CharacterBible",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 900
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-485",
+          "object": "chat.completion",
+          "created": 1795810209,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"style\": \"A found-footage style with a cold, desaturated palette, low lighting, and a sense of isolation, emphasizing the eerie atmosphere of a forgotten basement.\",\n  \"characters\": [\n    {\n      \"name\": \"Eve\",\n      \"role\": \"Exploring Survivor\",\n      \"look\": \"Adult woman, average build, pale skin, short dark hair, wearing a long-sleeved dark gray hoodie and jeans, with a flashlight in her hand. Her face is partially lit, showing a worried expression.\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 471,
+            "prompt_tokens_details": {
+              "cached_tokens": 4
+            },
+            "completion_tokens": 115,
+            "total_tokens": 586
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You storyboard scene 1 of 3 of a short video (9:16 frame).\n\nVisual style: A found-footage style with a cold, desaturated palette, low lighting, and a sense of isolation, emphasizing the eerie atmosphere of a forgotten basement.\n\nCharacters (the only ones who may appear, by these names):\n- Eve: Adult woman, average build, pale skin, short dark hair, wearing a long-sleeved dark gray hoodie and jeans, with a flashlight in her hand. Her face is partially lit, showing a worried expression.\n\nPrevious scene: (none: this is the first scene)\nNext scene: Eve stops at an empty doorway, flashlight beam shaking slightly. The camera lingers in the darkness, with only her breath visible in the cold air, as if something unseen is watching.\n\nScene 1 (JSON): {\"duration_s\":5,\"visuals\":\"Eve, flashlight in hand, walks through a dimly lit basement with cold air making her breath visible. The camera follows her feet, emphasizing the vast, empty space around her.\",\"narration\":\"\"}\n\nBreak this scene into shots, in order. Rules:\n- The shot durations add up to the scene's 5 seconds; each shot is 2 to 8 seconds, at most 8 shots. Suggested: 1 shot(s).\n- \"narration\": the scene's narration split across the shots, word for word and in order; together the shots say exactly the scene's narration, nothing more. A shot without narration has \"\".\n- \"characters\": the names of the characters on screen. A character named in the action or the image prompt is listed.\n- \"framing\": only the shot size, angle and camera move, in a few words (e.g. \"wide shot, low angle\" or \"close-up, slow push-in\"); what we see goes in \"action\" and \"image_prompt\".\n- Two shots in a row never have the same framing (that is a jump cut): change the shot size or angle.\n- \"image_prompt\": what an image model should draw for the shot's keyframe (subject, composition, setting, light), at most 400 characters. Name characters; do not describe their look (it is added from the bible).\n- Nothing from this list may appear: gore.\n\nReturn a JSON object: {\"shots\": [{\"duration_s\": 4, \"framing\": \"...\", \"characters\": [\"...\"], \"setting\": \"...\", \"action\": \"...\", \"image_prompt\": \"...\", \"narration\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "SceneShots",
+              "schema": {
+                "$defs": {
+                  "ShotDraft": {
+                    "additionalProperties": false,
+                    "description": "One shot as a scene's shot writer drafts it (no id, no scene number).",
+                    "properties": {
+                      "duration_s": {
+                        "description": "Length of the shot in whole seconds.",
+                        "maximum": 60,
+                        "minimum": 1,
+                        "title": "Duration S",
+                        "type": "integer"
+                      },
+                      "framing": {
+                        "description": "Only the shot size, angle and camera move, in a few words, e.g. \"wide shot, high angle, slow push-in\".",
+                        "minLength": 1,
+                        "title": "Framing",
+                        "type": "string"
+                      },
+                      "characters": {
+                        "description": "Names (from the character bible) of the characters on screen; [] if none.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Characters",
+                        "type": "array"
+                      },
+                      "setting": {
+                        "description": "Where the shot takes place and when.",
+                        "minLength": 1,
+                        "title": "Setting",
+                        "type": "string"
+                      },
+                      "action": {
+                        "description": "What happens in the shot, in one sentence.",
+                        "minLength": 1,
+                        "title": "Action",
+                        "type": "string"
+                      },
+                      "image_prompt": {
+                        "description": "A prompt for an image model to draw this shot's keyframe: subject, composition, setting, light. Refer to characters by name; their look is added from the bible.",
+                        "minLength": 1,
+                        "title": "Image Prompt",
+                        "type": "string"
+                      },
+                      "narration": {
+                        "description": "The words of the scene's narration heard during this shot, copied word for word; empty if none.",
+                        "title": "Narration",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "duration_s",
+                      "framing",
+                      "characters",
+                      "setting",
+                      "action",
+                      "image_prompt",
+                      "narration"
+                    ],
+                    "title": "ShotDraft",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A shot writer's answer for one scene.",
+                "properties": {
+                  "shots": {
+                    "description": "The scene's shots, in order.",
+                    "items": {
+                      "$ref": "#/$defs/ShotDraft"
+                    },
+                    "minItems": 1,
+                    "title": "Shots",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shots"
+                ],
+                "title": "SceneShots",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 1800
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-171",
+          "object": "chat.completion",
+          "created": 1795810222,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"shots\": [\n    {\n      \"duration_s\": 5,\n      \"framing\": \"wide shot, low angle, slow push-in\",\n      \"characters\": [\"Eve\"],\n      \"setting\": \"a cold, desaturated basement\",\n      \"action\": \"Eve, flashlight in hand, walks through a dimly lit basement with cold air making her breath visible. The camera follows her feet, emphasizing the vast, empty space around her.\",\n      \"image_prompt\": \"Eve walks through a dimly lit basement, flashlight in her hand, cold air making her breath visible. Wide shot, low angle, emphasizing the vast empty space. Desaturated tones, low lighting, found-footage style.\",\n      \"narration\": \"Eve, flashlight in hand, walks through a dimly lit basement with cold air making her breath visible. The camera follows her feet, emphasizing the vast, empty space around her.\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 541,
+            "prompt_tokens_details": {
+              "cached_tokens": 4
+            },
+            "completion_tokens": 196,
+            "total_tokens": 737
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You storyboard scene 2 of 3 of a short video (9:16 frame).\n\nVisual style: A found-footage style with a cold, desaturated palette, low lighting, and a sense of isolation, emphasizing the eerie atmosphere of a forgotten basement.\n\nCharacters (the only ones who may appear, by these names):\n- Eve: Adult woman, average build, pale skin, short dark hair, wearing a long-sleeved dark gray hoodie and jeans, with a flashlight in her hand. Her face is partially lit, showing a worried expression.\n\nPrevious scene: Eve, flashlight in hand, walks through a dimly lit basement with cold air making her breath visible. The camera follows her feet, emphasizing the vast, empty space around her.\nNext scene: The screen fades to black as the podcast logo appears, centered with a subtle glow, matching the eerie tone.\n\nScene 2 (JSON): {\"duration_s\":5,\"visuals\":\"Eve stops at an empty doorway, flashlight beam shaking slightly. The camera lingers in the darkness, with only her breath visible in the cold air, as if something unseen is watching.\",\"narration\":\"\"}\n\nBreak this scene into shots, in order. Rules:\n- The shot durations add up to the scene's 5 seconds; each shot is 2 to 8 seconds, at most 8 shots. Suggested: 1 shot(s).\n- \"narration\": the scene's narration split across the shots, word for word and in order; together the shots say exactly the scene's narration, nothing more. A shot without narration has \"\".\n- \"characters\": the names of the characters on screen. A character named in the action or the image prompt is listed.\n- \"framing\": only the shot size, angle and camera move, in a few words (e.g. \"wide shot, low angle\" or \"close-up, slow push-in\"); what we see goes in \"action\" and \"image_prompt\".\n- Two shots in a row never have the same framing (that is a jump cut): change the shot size or angle.\n- \"image_prompt\": what an image model should draw for the shot's keyframe (subject, composition, setting, light), at most 400 characters. Name characters; do not describe their look (it is added from the bible).\n- Nothing from this list may appear: gore.\n\nReturn a JSON object: {\"shots\": [{\"duration_s\": 4, \"framing\": \"...\", \"characters\": [\"...\"], \"setting\": \"...\", \"action\": \"...\", \"image_prompt\": \"...\", \"narration\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "SceneShots",
+              "schema": {
+                "$defs": {
+                  "ShotDraft": {
+                    "additionalProperties": false,
+                    "description": "One shot as a scene's shot writer drafts it (no id, no scene number).",
+                    "properties": {
+                      "duration_s": {
+                        "description": "Length of the shot in whole seconds.",
+                        "maximum": 60,
+                        "minimum": 1,
+                        "title": "Duration S",
+                        "type": "integer"
+                      },
+                      "framing": {
+                        "description": "Only the shot size, angle and camera move, in a few words, e.g. \"wide shot, high angle, slow push-in\".",
+                        "minLength": 1,
+                        "title": "Framing",
+                        "type": "string"
+                      },
+                      "characters": {
+                        "description": "Names (from the character bible) of the characters on screen; [] if none.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Characters",
+                        "type": "array"
+                      },
+                      "setting": {
+                        "description": "Where the shot takes place and when.",
+                        "minLength": 1,
+                        "title": "Setting",
+                        "type": "string"
+                      },
+                      "action": {
+                        "description": "What happens in the shot, in one sentence.",
+                        "minLength": 1,
+                        "title": "Action",
+                        "type": "string"
+                      },
+                      "image_prompt": {
+                        "description": "A prompt for an image model to draw this shot's keyframe: subject, composition, setting, light. Refer to characters by name; their look is added from the bible.",
+                        "minLength": 1,
+                        "title": "Image Prompt",
+                        "type": "string"
+                      },
+                      "narration": {
+                        "description": "The words of the scene's narration heard during this shot, copied word for word; empty if none.",
+                        "title": "Narration",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "duration_s",
+                      "framing",
+                      "characters",
+                      "setting",
+                      "action",
+                      "image_prompt",
+                      "narration"
+                    ],
+                    "title": "ShotDraft",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A shot writer's answer for one scene.",
+                "properties": {
+                  "shots": {
+                    "description": "The scene's shots, in order.",
+                    "items": {
+                      "$ref": "#/$defs/ShotDraft"
+                    },
+                    "minItems": 1,
+                    "title": "Shots",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shots"
+                ],
+                "title": "SceneShots",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 1800
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-256",
+          "object": "chat.completion",
+          "created": 1795810225,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"shots\": [\n    {\n      \"duration_s\": 4,\n      \"framing\": \"wide shot, low angle, slow pull-back\",\n      \"characters\": [\"Eve\"],\n      \"setting\": \"a cold, desaturated basement\",\n      \"action\": \"Eve stops at an empty doorway, flashlight beam shaking slightly\",\n      \"image_prompt\": \"Eve stands in front of a cracked wooden door, flashlight beam trembling in the dark, cold air visible around her breath, vast basement space behind her, low lighting, desaturated tones\",\n      \"narration\": \"The camera lingers in the darkness, with only her breath visible in the cold air, as if something unseen is watching.\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 554,
+            "prompt_tokens_details": {
+              "cached_tokens": 7
+            },
+            "completion_tokens": 152,
+            "total_tokens": 706
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You storyboard scene 3 of 3 of a short video (9:16 frame).\n\nVisual style: A found-footage style with a cold, desaturated palette, low lighting, and a sense of isolation, emphasizing the eerie atmosphere of a forgotten basement.\n\nCharacters (the only ones who may appear, by these names):\n- Eve: Adult woman, average build, pale skin, short dark hair, wearing a long-sleeved dark gray hoodie and jeans, with a flashlight in her hand. Her face is partially lit, showing a worried expression.\n\nPrevious scene: Eve stops at an empty doorway, flashlight beam shaking slightly. The camera lingers in the darkness, with only her breath visible in the cold air, as if something unseen is watching.\nNext scene: (none: this is the last scene)\n\nScene 3 (JSON): {\"duration_s\":5,\"visuals\":\"The screen fades to black as the podcast logo appears, centered with a subtle glow, matching the eerie tone.\",\"narration\":\"the podcast logo at the end\"}\n\nBreak this scene into shots, in order. Rules:\n- The shot durations add up to the scene's 5 seconds; each shot is 2 to 8 seconds, at most 8 shots. Suggested: 1 shot(s).\n- \"narration\": the scene's narration split across the shots, word for word and in order; together the shots say exactly the scene's narration, nothing more. A shot without narration has \"\".\n- \"characters\": the names of the characters on screen. A character named in the action or the image prompt is listed.\n- \"framing\": only the shot size, angle and camera move, in a few words (e.g. \"wide shot, low angle\" or \"close-up, slow push-in\"); what we see goes in \"action\" and \"image_prompt\".\n- Two shots in a row never have the same framing (that is a jump cut): change the shot size or angle.\n- \"image_prompt\": what an image model should draw for the shot's keyframe (subject, composition, setting, light), at most 400 characters. Name characters; do not describe their look (it is added from the bible).\n- Nothing from this list may appear: gore.\n\nReturn a JSON object: {\"shots\": [{\"duration_s\": 4, \"framing\": \"...\", \"characters\": [\"...\"], \"setting\": \"...\", \"action\": \"...\", \"image_prompt\": \"...\", \"narration\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "SceneShots",
+              "schema": {
+                "$defs": {
+                  "ShotDraft": {
+                    "additionalProperties": false,
+                    "description": "One shot as a scene's shot writer drafts it (no id, no scene number).",
+                    "properties": {
+                      "duration_s": {
+                        "description": "Length of the shot in whole seconds.",
+                        "maximum": 60,
+                        "minimum": 1,
+                        "title": "Duration S",
+                        "type": "integer"
+                      },
+                      "framing": {
+                        "description": "Only the shot size, angle and camera move, in a few words, e.g. \"wide shot, high angle, slow push-in\".",
+                        "minLength": 1,
+                        "title": "Framing",
+                        "type": "string"
+                      },
+                      "characters": {
+                        "description": "Names (from the character bible) of the characters on screen; [] if none.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Characters",
+                        "type": "array"
+                      },
+                      "setting": {
+                        "description": "Where the shot takes place and when.",
+                        "minLength": 1,
+                        "title": "Setting",
+                        "type": "string"
+                      },
+                      "action": {
+                        "description": "What happens in the shot, in one sentence.",
+                        "minLength": 1,
+                        "title": "Action",
+                        "type": "string"
+                      },
+                      "image_prompt": {
+                        "description": "A prompt for an image model to draw this shot's keyframe: subject, composition, setting, light. Refer to characters by name; their look is added from the bible.",
+                        "minLength": 1,
+                        "title": "Image Prompt",
+                        "type": "string"
+                      },
+                      "narration": {
+                        "description": "The words of the scene's narration heard during this shot, copied word for word; empty if none.",
+                        "title": "Narration",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "duration_s",
+                      "framing",
+                      "characters",
+                      "setting",
+                      "action",
+                      "image_prompt",
+                      "narration"
+                    ],
+                    "title": "ShotDraft",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A shot writer's answer for one scene.",
+                "properties": {
+                  "shots": {
+                    "description": "The scene's shots, in order.",
+                    "items": {
+                      "$ref": "#/$defs/ShotDraft"
+                    },
+                    "minItems": 1,
+                    "title": "Shots",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shots"
+                ],
+                "title": "SceneShots",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 1800
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-820",
+          "object": "chat.completion",
+          "created": 1795810229,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"shots\": [\n    {\n      \"duration_s\": 4,\n      \"framing\": \"medium shot, slight low angle\",\n      \"characters\": [\"Eve\"],\n      \"setting\": \"a forgotten basement\",\n      \"action\": \"Eve stands motionless, flashlight beam flickering, her breath visible in the cold air\",\n      \"image_prompt\": \"Eve in a dim basement, flashlight beam casting long shadows, her face partially lit, breath visible in the cold air, desaturated tones\",\n      \"narration\": \"the podcast logo at the end\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 532,
+            "prompt_tokens_details": {
+              "cached_tokens": 7
+            },
+            "completion_tokens": 125,
+            "total_tokens": 657
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You storyboard scene 1 of 3 of a short video (9:16 frame).\n\nVisual style: A found-footage style with a cold, desaturated palette, low lighting, and a sense of isolation, emphasizing the eerie atmosphere of a forgotten basement.\n\nCharacters (the only ones who may appear, by these names):\n- Eve: Adult woman, average build, pale skin, short dark hair, wearing a long-sleeved dark gray hoodie and jeans, with a flashlight in her hand. Her face is partially lit, showing a worried expression.\n\nPrevious scene: (none: this is the first scene)\nNext scene: Eve stops at an empty doorway, flashlight beam shaking slightly. The camera lingers in the darkness, with only her breath visible in the cold air, as if something unseen is watching.\n\nScene 1 (JSON): {\"duration_s\":5,\"visuals\":\"Eve, flashlight in hand, walks through a dimly lit basement with cold air making her breath visible. The camera follows her feet, emphasizing the vast, empty space around her.\",\"narration\":\"\"}\n\nBreak this scene into shots, in order. Rules:\n- The shot durations add up to the scene's 5 seconds; each shot is 2 to 8 seconds, at most 8 shots. Suggested: 1 shot(s).\n- \"narration\": the scene's narration split across the shots, word for word and in order; together the shots say exactly the scene's narration, nothing more. A shot without narration has \"\".\n- \"characters\": the names of the characters on screen. A character named in the action or the image prompt is listed.\n- \"framing\": only the shot size, angle and camera move, in a few words (e.g. \"wide shot, low angle\" or \"close-up, slow push-in\"); what we see goes in \"action\" and \"image_prompt\".\n- Two shots in a row never have the same framing (that is a jump cut): change the shot size or angle.\n- \"image_prompt\": what an image model should draw for the shot's keyframe (subject, composition, setting, light), at most 400 characters. Name characters; do not describe their look (it is added from the bible).\n- Nothing from this list may appear: gore.\n\nYour previous shots for this scene:\n<previous>\n{\"shots\":[{\"duration_s\":5,\"framing\":\"wide shot, low angle, slow push-in\",\"characters\":[\"Eve\"],\"setting\":\"a cold, desaturated basement\",\"action\":\"Eve, flashlight in hand, walks through a dimly lit basement with cold air making her breath visible. The camera follows her feet, emphasizing the vast, empty space around her.\",\"image_prompt\":\"Eve walks through a dimly lit basement, flashlight in her hand, cold air making her breath visible. Wide shot, low angle, emphasizing the vast empty space. Desaturated tones, low lighting, found-footage style.\",\"narration\":\"Eve, flashlight in hand, walks through a dimly lit basement with cold air making her breath visible. The camera follows her feet, emphasizing the vast, empty space around her.\"}]}\n</previous>\nA continuity check found these problems in them; fix every one and keep the rest:\n- the shots' narration, joined in order, must be the scene's narration word for word: ''; the shots say 'eve flashlight in hand walks through a dimly lit basement with cold air making her breath visible the camera follows her feet emphasizing the vast empty space around her'\n\nReturn a JSON object: {\"shots\": [{\"duration_s\": 4, \"framing\": \"...\", \"characters\": [\"...\"], \"setting\": \"...\", \"action\": \"...\", \"image_prompt\": \"...\", \"narration\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "SceneShots",
+              "schema": {
+                "$defs": {
+                  "ShotDraft": {
+                    "additionalProperties": false,
+                    "description": "One shot as a scene's shot writer drafts it (no id, no scene number).",
+                    "properties": {
+                      "duration_s": {
+                        "description": "Length of the shot in whole seconds.",
+                        "maximum": 60,
+                        "minimum": 1,
+                        "title": "Duration S",
+                        "type": "integer"
+                      },
+                      "framing": {
+                        "description": "Only the shot size, angle and camera move, in a few words, e.g. \"wide shot, high angle, slow push-in\".",
+                        "minLength": 1,
+                        "title": "Framing",
+                        "type": "string"
+                      },
+                      "characters": {
+                        "description": "Names (from the character bible) of the characters on screen; [] if none.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Characters",
+                        "type": "array"
+                      },
+                      "setting": {
+                        "description": "Where the shot takes place and when.",
+                        "minLength": 1,
+                        "title": "Setting",
+                        "type": "string"
+                      },
+                      "action": {
+                        "description": "What happens in the shot, in one sentence.",
+                        "minLength": 1,
+                        "title": "Action",
+                        "type": "string"
+                      },
+                      "image_prompt": {
+                        "description": "A prompt for an image model to draw this shot's keyframe: subject, composition, setting, light. Refer to characters by name; their look is added from the bible.",
+                        "minLength": 1,
+                        "title": "Image Prompt",
+                        "type": "string"
+                      },
+                      "narration": {
+                        "description": "The words of the scene's narration heard during this shot, copied word for word; empty if none.",
+                        "title": "Narration",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "duration_s",
+                      "framing",
+                      "characters",
+                      "setting",
+                      "action",
+                      "image_prompt",
+                      "narration"
+                    ],
+                    "title": "ShotDraft",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A shot writer's answer for one scene.",
+                "properties": {
+                  "shots": {
+                    "description": "The scene's shots, in order.",
+                    "items": {
+                      "$ref": "#/$defs/ShotDraft"
+                    },
+                    "minItems": 1,
+                    "title": "Shots",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shots"
+                ],
+                "title": "SceneShots",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 1800
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-974",
+          "object": "chat.completion",
+          "created": 1795810246,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"shots\": [\n    {\n      \"duration_s\": 4,\n      \"framing\": \"wide shot, low angle, slow push-in\",\n      \"characters\": [\"Eve\"],\n      \"setting\": \"a cold, desaturated basement\",\n      \"action\": \"Eve, flashlight in hand, walks through a dimly lit basement with cold air making her breath visible\",\n      \"image_prompt\": \"Eve walks through a dimly lit basement, flashlight in her hand, cold air making her breath visible. Wide shot, low angle, emphasizing the vast empty space. Desaturated tones, low lighting, found-footage style.\",\n      \"narration\": \"Eve, flashlight in hand, walks through a dimly lit basement with cold air making her breath visible\"\n    },\n    {\n      \"duration_s\": 1,\n      \"framing\": \"close-up, tracking shot from behind\",\n      \"characters\": [\"Eve\"],\n      \"setting\": \"a cold, desaturated basement\",\n      \"action\": \"The camera follows her feet, emphasizing the vast, empty space around her\",\n      \"image_prompt\": \"Close-up of Eve's feet walking through the basement, with the camera tracking from behind. The vast, empty space is visible in the background. Desaturated tones, low lighting, found-footage style.\",\n      \"narration\": \"The camera follows her feet, emphasizing the vast, empty space around her\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 793,
+            "prompt_tokens_details": {
+              "cached_tokens": 477
+            },
+            "completion_tokens": 301,
+            "total_tokens": 1094
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You storyboard scene 2 of 3 of a short video (9:16 frame).\n\nVisual style: A found-footage style with a cold, desaturated palette, low lighting, and a sense of isolation, emphasizing the eerie atmosphere of a forgotten basement.\n\nCharacters (the only ones who may appear, by these names):\n- Eve: Adult woman, average build, pale skin, short dark hair, wearing a long-sleeved dark gray hoodie and jeans, with a flashlight in her hand. Her face is partially lit, showing a worried expression.\n\nPrevious scene: Eve, flashlight in hand, walks through a dimly lit basement with cold air making her breath visible. The camera follows her feet, emphasizing the vast, empty space around her.\nNext scene: The screen fades to black as the podcast logo appears, centered with a subtle glow, matching the eerie tone.\n\nScene 2 (JSON): {\"duration_s\":5,\"visuals\":\"Eve stops at an empty doorway, flashlight beam shaking slightly. The camera lingers in the darkness, with only her breath visible in the cold air, as if something unseen is watching.\",\"narration\":\"\"}\n\nBreak this scene into shots, in order. Rules:\n- The shot durations add up to the scene's 5 seconds; each shot is 2 to 8 seconds, at most 8 shots. Suggested: 1 shot(s).\n- \"narration\": the scene's narration split across the shots, word for word and in order; together the shots say exactly the scene's narration, nothing more. A shot without narration has \"\".\n- \"characters\": the names of the characters on screen. A character named in the action or the image prompt is listed.\n- \"framing\": only the shot size, angle and camera move, in a few words (e.g. \"wide shot, low angle\" or \"close-up, slow push-in\"); what we see goes in \"action\" and \"image_prompt\".\n- Two shots in a row never have the same framing (that is a jump cut): change the shot size or angle.\n- \"image_prompt\": what an image model should draw for the shot's keyframe (subject, composition, setting, light), at most 400 characters. Name characters; do not describe their look (it is added from the bible).\n- Nothing from this list may appear: gore.\n\nYour previous shots for this scene:\n<previous>\n{\"shots\":[{\"duration_s\":4,\"framing\":\"wide shot, low angle, slow pull-back\",\"characters\":[\"Eve\"],\"setting\":\"a cold, desaturated basement\",\"action\":\"Eve stops at an empty doorway, flashlight beam shaking slightly\",\"image_prompt\":\"Eve stands in front of a cracked wooden door, flashlight beam trembling in the dark, cold air visible around her breath, vast basement space behind her, low lighting, desaturated tones\",\"narration\":\"The camera lingers in the darkness, with only her breath visible in the cold air, as if something unseen is watching.\"}]}\n</previous>\nA continuity check found these problems in them; fix every one and keep the rest:\n- the shots' narration, joined in order, must be the scene's narration word for word: ''; the shots say 'the camera lingers in the darkness with only her breath visible in the cold air as if something unseen is watching'\n\nReturn a JSON object: {\"shots\": [{\"duration_s\": 4, \"framing\": \"...\", \"characters\": [\"...\"], \"setting\": \"...\", \"action\": \"...\", \"image_prompt\": \"...\", \"narration\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "SceneShots",
+              "schema": {
+                "$defs": {
+                  "ShotDraft": {
+                    "additionalProperties": false,
+                    "description": "One shot as a scene's shot writer drafts it (no id, no scene number).",
+                    "properties": {
+                      "duration_s": {
+                        "description": "Length of the shot in whole seconds.",
+                        "maximum": 60,
+                        "minimum": 1,
+                        "title": "Duration S",
+                        "type": "integer"
+                      },
+                      "framing": {
+                        "description": "Only the shot size, angle and camera move, in a few words, e.g. \"wide shot, high angle, slow push-in\".",
+                        "minLength": 1,
+                        "title": "Framing",
+                        "type": "string"
+                      },
+                      "characters": {
+                        "description": "Names (from the character bible) of the characters on screen; [] if none.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Characters",
+                        "type": "array"
+                      },
+                      "setting": {
+                        "description": "Where the shot takes place and when.",
+                        "minLength": 1,
+                        "title": "Setting",
+                        "type": "string"
+                      },
+                      "action": {
+                        "description": "What happens in the shot, in one sentence.",
+                        "minLength": 1,
+                        "title": "Action",
+                        "type": "string"
+                      },
+                      "image_prompt": {
+                        "description": "A prompt for an image model to draw this shot's keyframe: subject, composition, setting, light. Refer to characters by name; their look is added from the bible.",
+                        "minLength": 1,
+                        "title": "Image Prompt",
+                        "type": "string"
+                      },
+                      "narration": {
+                        "description": "The words of the scene's narration heard during this shot, copied word for word; empty if none.",
+                        "title": "Narration",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "duration_s",
+                      "framing",
+                      "characters",
+                      "setting",
+                      "action",
+                      "image_prompt",
+                      "narration"
+                    ],
+                    "title": "ShotDraft",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A shot writer's answer for one scene.",
+                "properties": {
+                  "shots": {
+                    "description": "The scene's shots, in order.",
+                    "items": {
+                      "$ref": "#/$defs/ShotDraft"
+                    },
+                    "minItems": 1,
+                    "title": "Shots",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shots"
+                ],
+                "title": "SceneShots",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 1800
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-58",
+          "object": "chat.completion",
+          "created": 1795810250,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"shots\": [\n    {\n      \"duration_s\": 4,\n      \"framing\": \"wide shot, low angle, slow pull-back\",\n      \"characters\": [\"Eve\"],\n      \"setting\": \"a cold, desaturated basement\",\n      \"action\": \"Eve stops at an empty doorway, flashlight beam shaking slightly\",\n      \"image_prompt\": \"Eve stands in front of a cracked wooden door, flashlight beam trembling in the dark, cold air visible around her breath, vast basement space behind her, low lighting, desaturated tones\",\n      \"narration\": \"The camera lingers in the darkness, with only her breath visible in the cold air, as if something unseen is watching\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 754,
+            "prompt_tokens_details": {
+              "cached_tokens": 490
+            },
+            "completion_tokens": 152,
+            "total_tokens": 906
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You storyboard scene 2 of 3 of a short video (9:16 frame).\n\nVisual style: A found-footage style with a cold, desaturated palette, low lighting, and a sense of isolation, emphasizing the eerie atmosphere of a forgotten basement.\n\nCharacters (the only ones who may appear, by these names):\n- Eve: Adult woman, average build, pale skin, short dark hair, wearing a long-sleeved dark gray hoodie and jeans, with a flashlight in her hand. Her face is partially lit, showing a worried expression.\n\nPrevious scene: Eve, flashlight in hand, walks through a dimly lit basement with cold air making her breath visible. The camera follows her feet, emphasizing the vast, empty space around her.\nNext scene: The screen fades to black as the podcast logo appears, centered with a subtle glow, matching the eerie tone.\n\nScene 2 (JSON): {\"duration_s\":5,\"visuals\":\"Eve stops at an empty doorway, flashlight beam shaking slightly. The camera lingers in the darkness, with only her breath visible in the cold air, as if something unseen is watching.\",\"narration\":\"\"}\n\nBreak this scene into shots, in order. Rules:\n- The shot durations add up to the scene's 5 seconds; each shot is 2 to 8 seconds, at most 8 shots. Suggested: 1 shot(s).\n- \"narration\": the scene's narration split across the shots, word for word and in order; together the shots say exactly the scene's narration, nothing more. A shot without narration has \"\".\n- \"characters\": the names of the characters on screen. A character named in the action or the image prompt is listed.\n- \"framing\": only the shot size, angle and camera move, in a few words (e.g. \"wide shot, low angle\" or \"close-up, slow push-in\"); what we see goes in \"action\" and \"image_prompt\".\n- Two shots in a row never have the same framing (that is a jump cut): change the shot size or angle.\n- \"image_prompt\": what an image model should draw for the shot's keyframe (subject, composition, setting, light), at most 400 characters. Name characters; do not describe their look (it is added from the bible).\n- Nothing from this list may appear: gore.\n\nYour previous shots for this scene:\n<previous>\n{\"shots\":[{\"duration_s\":4,\"framing\":\"wide shot, low angle, slow pull-back\",\"characters\":[\"Eve\"],\"setting\":\"a cold, desaturated basement\",\"action\":\"Eve stops at an empty doorway, flashlight beam shaking slightly\",\"image_prompt\":\"Eve stands in front of a cracked wooden door, flashlight beam trembling in the dark, cold air visible around her breath, vast basement space behind her, low lighting, desaturated tones\",\"narration\":\"The camera lingers in the darkness, with only her breath visible in the cold air, as if something unseen is watching\"}]}\n</previous>\nA continuity check found these problems in them; fix every one and keep the rest:\n- the shots' narration, joined in order, must be the scene's narration word for word: ''; the shots say 'the camera lingers in the darkness with only her breath visible in the cold air as if something unseen is watching'\n\nReturn a JSON object: {\"shots\": [{\"duration_s\": 4, \"framing\": \"...\", \"characters\": [\"...\"], \"setting\": \"...\", \"action\": \"...\", \"image_prompt\": \"...\", \"narration\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "SceneShots",
+              "schema": {
+                "$defs": {
+                  "ShotDraft": {
+                    "additionalProperties": false,
+                    "description": "One shot as a scene's shot writer drafts it (no id, no scene number).",
+                    "properties": {
+                      "duration_s": {
+                        "description": "Length of the shot in whole seconds.",
+                        "maximum": 60,
+                        "minimum": 1,
+                        "title": "Duration S",
+                        "type": "integer"
+                      },
+                      "framing": {
+                        "description": "Only the shot size, angle and camera move, in a few words, e.g. \"wide shot, high angle, slow push-in\".",
+                        "minLength": 1,
+                        "title": "Framing",
+                        "type": "string"
+                      },
+                      "characters": {
+                        "description": "Names (from the character bible) of the characters on screen; [] if none.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Characters",
+                        "type": "array"
+                      },
+                      "setting": {
+                        "description": "Where the shot takes place and when.",
+                        "minLength": 1,
+                        "title": "Setting",
+                        "type": "string"
+                      },
+                      "action": {
+                        "description": "What happens in the shot, in one sentence.",
+                        "minLength": 1,
+                        "title": "Action",
+                        "type": "string"
+                      },
+                      "image_prompt": {
+                        "description": "A prompt for an image model to draw this shot's keyframe: subject, composition, setting, light. Refer to characters by name; their look is added from the bible.",
+                        "minLength": 1,
+                        "title": "Image Prompt",
+                        "type": "string"
+                      },
+                      "narration": {
+                        "description": "The words of the scene's narration heard during this shot, copied word for word; empty if none.",
+                        "title": "Narration",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "duration_s",
+                      "framing",
+                      "characters",
+                      "setting",
+                      "action",
+                      "image_prompt",
+                      "narration"
+                    ],
+                    "title": "ShotDraft",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A shot writer's answer for one scene.",
+                "properties": {
+                  "shots": {
+                    "description": "The scene's shots, in order.",
+                    "items": {
+                      "$ref": "#/$defs/ShotDraft"
+                    },
+                    "minItems": 1,
+                    "title": "Shots",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shots"
+                ],
+                "title": "SceneShots",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 1800
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-273",
+          "object": "chat.completion",
+          "created": 1795810262,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"shots\": [\n    {\n      \"duration_s\": 4,\n      \"framing\": \"wide shot, low angle, slow pull-back\",\n      \"characters\": [\"Eve\"],\n      \"setting\": \"a cold, desaturated basement\",\n      \"action\": \"Eve stops at an empty doorway, flashlight beam shaking slightly\",\n      \"image_prompt\": \"Eve stands in front of a cracked wooden door, flashlight beam trembling in the dark, cold air visible around her breath, vast basement space behind her, low lighting, desaturated tones\",\n      \"narration\": \"The camera lingers in the darkness, with only her breath visible in the cold air, as if something unseen is watching\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 753,
+            "prompt_tokens_details": {
+              "cached_tokens": 619
+            },
+            "completion_tokens": 152,
+            "total_tokens": 905
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "model": "qwen3:8b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You storyboard scene 1 of 3 of a short video (9:16 frame).\n\nVisual style: A found-footage style with a cold, desaturated palette, low lighting, and a sense of isolation, emphasizing the eerie atmosphere of a forgotten basement.\n\nCharacters (the only ones who may appear, by these names):\n- Eve: Adult woman, average build, pale skin, short dark hair, wearing a long-sleeved dark gray hoodie and jeans, with a flashlight in her hand. Her face is partially lit, showing a worried expression.\n\nPrevious scene: (none: this is the first scene)\nNext scene: Eve stops at an empty doorway, flashlight beam shaking slightly. The camera lingers in the darkness, with only her breath visible in the cold air, as if something unseen is watching.\n\nScene 1 (JSON): {\"duration_s\":5,\"visuals\":\"Eve, flashlight in hand, walks through a dimly lit basement with cold air making her breath visible. The camera follows her feet, emphasizing the vast, empty space around her.\",\"narration\":\"\"}\n\nBreak this scene into shots, in order. Rules:\n- The shot durations add up to the scene's 5 seconds; each shot is 2 to 8 seconds, at most 8 shots. Suggested: 1 shot(s).\n- \"narration\": the scene's narration split across the shots, word for word and in order; together the shots say exactly the scene's narration, nothing more. A shot without narration has \"\".\n- \"characters\": the names of the characters on screen. A character named in the action or the image prompt is listed.\n- \"framing\": only the shot size, angle and camera move, in a few words (e.g. \"wide shot, low angle\" or \"close-up, slow push-in\"); what we see goes in \"action\" and \"image_prompt\".\n- Two shots in a row never have the same framing (that is a jump cut): change the shot size or angle.\n- \"image_prompt\": what an image model should draw for the shot's keyframe (subject, composition, setting, light), at most 400 characters. Name characters; do not describe their look (it is added from the bible).\n- Nothing from this list may appear: gore.\n\nYour previous shots for this scene:\n<previous>\n{\"shots\":[{\"duration_s\":4,\"framing\":\"wide shot, low angle, slow push-in\",\"characters\":[\"Eve\"],\"setting\":\"a cold, desaturated basement\",\"action\":\"Eve, flashlight in hand, walks through a dimly lit basement with cold air making her breath visible\",\"image_prompt\":\"Eve walks through a dimly lit basement, flashlight in her hand, cold air making her breath visible. Wide shot, low angle, emphasizing the vast empty space. Desaturated tones, low lighting, found-footage style.\",\"narration\":\"Eve, flashlight in hand, walks through a dimly lit basement with cold air making her breath visible\"},{\"duration_s\":1,\"framing\":\"close-up, tracking shot from behind\",\"characters\":[\"Eve\"],\"setting\":\"a cold, desaturated basement\",\"action\":\"The camera follows her feet, emphasizing the vast, empty space around her\",\"image_prompt\":\"Close-up of Eve's feet walking through the basement, with the camera tracking from behind. The vast, empty space is visible in the background. Desaturated tones, low lighting, found-footage style.\",\"narration\":\"The camera follows her feet, emphasizing the vast, empty space around her\"}]}\n</previous>\nA continuity check found these problems in them; fix every one and keep the rest:\n- shot sc01-sh02 lasts 1 s; each shot lasts 2 to 8 s\n- the shots' narration, joined in order, must be the scene's narration word for word: ''; the shots say 'eve flashlight in hand walks through a dimly lit basement with cold air making her breath visible the camera follows her feet emphasizing the vast empty space around her'\n\nReturn a JSON object: {\"shots\": [{\"duration_s\": 4, \"framing\": \"...\", \"characters\": [\"...\"], \"setting\": \"...\", \"action\": \"...\", \"image_prompt\": \"...\", \"narration\": \"...\"}]}"
+            }
+          ],
+          "reasoning_effort": "none",
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "SceneShots",
+              "schema": {
+                "$defs": {
+                  "ShotDraft": {
+                    "additionalProperties": false,
+                    "description": "One shot as a scene's shot writer drafts it (no id, no scene number).",
+                    "properties": {
+                      "duration_s": {
+                        "description": "Length of the shot in whole seconds.",
+                        "maximum": 60,
+                        "minimum": 1,
+                        "title": "Duration S",
+                        "type": "integer"
+                      },
+                      "framing": {
+                        "description": "Only the shot size, angle and camera move, in a few words, e.g. \"wide shot, high angle, slow push-in\".",
+                        "minLength": 1,
+                        "title": "Framing",
+                        "type": "string"
+                      },
+                      "characters": {
+                        "description": "Names (from the character bible) of the characters on screen; [] if none.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Characters",
+                        "type": "array"
+                      },
+                      "setting": {
+                        "description": "Where the shot takes place and when.",
+                        "minLength": 1,
+                        "title": "Setting",
+                        "type": "string"
+                      },
+                      "action": {
+                        "description": "What happens in the shot, in one sentence.",
+                        "minLength": 1,
+                        "title": "Action",
+                        "type": "string"
+                      },
+                      "image_prompt": {
+                        "description": "A prompt for an image model to draw this shot's keyframe: subject, composition, setting, light. Refer to characters by name; their look is added from the bible.",
+                        "minLength": 1,
+                        "title": "Image Prompt",
+                        "type": "string"
+                      },
+                      "narration": {
+                        "description": "The words of the scene's narration heard during this shot, copied word for word; empty if none.",
+                        "title": "Narration",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "duration_s",
+                      "framing",
+                      "characters",
+                      "setting",
+                      "action",
+                      "image_prompt",
+                      "narration"
+                    ],
+                    "title": "ShotDraft",
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A shot writer's answer for one scene.",
+                "properties": {
+                  "shots": {
+                    "description": "The scene's shots, in order.",
+                    "items": {
+                      "$ref": "#/$defs/ShotDraft"
+                    },
+                    "minItems": 1,
+                    "title": "Shots",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shots"
+                ],
+                "title": "SceneShots",
+                "type": "object"
+              }
+            }
+          },
+          "max_tokens": 1800
+        },
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      },
+      "response": {
+        "body": {
+          "id": "chatcmpl-766",
+          "object": "chat.completion",
+          "created": 1795810269,
+          "model": "qwen3:8b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"shots\": [\n    {\n      \"duration_s\": 4,\n      \"framing\": \"wide shot, low angle, slow push-in\",\n      \"characters\": [\"Eve\"],\n      \"setting\": \"a cold, desaturated basement\",\n      \"action\": \"Eve, flashlight in hand, walks through a dimly lit basement with cold air making her breath visible\",\n      \"image_prompt\": \"Eve walks through a dimly lit basement, flashlight in her hand, cold air making her breath visible. Wide shot, low angle, emphasizing the vast empty space. Desaturated tones, low lighting, found-footage style.\",\n      \"narration\": \"Eve flashlight in hand walks through a dimly lit basement with cold air making her breath visible\"\n    },\n    {\n      \"duration_s\": 1,\n      \"framing\": \"close-up, tracking shot from behind\",\n      \"characters\": [\"Eve\"],\n      \"setting\": \"a cold, desaturated basement\",\n      \"action\": \"The camera follows her feet, emphasizing the vast, empty space around her\",\n      \"image_prompt\": \"Close-up of Eve's feet walking through the basement, with the camera tracking from behind. The vast, empty space is visible in the background. Desaturated tones, low lighting, found-footage style.\",\n      \"narration\": \"the camera follows her feet emphasizing the vast empty space around her\"\n    }\n  ]\n}"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 895,
+            "prompt_tokens_details": {
+              "cached_tokens": 493
+            },
+            "completion_tokens": 297,
+            "total_tokens": 1192
+          }
+        },
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        }
+      }
+    }
+  ]
+}

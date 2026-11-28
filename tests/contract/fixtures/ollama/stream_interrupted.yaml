@@ -1,0 +1,81 @@
+version: 1
+provider: ollama
+scenario: stream_interrupted
+source: authored-from-docs
+notes: 'Chunk shapes copied from the recorded fixtures/ollama/stream_text.yaml (Ollama v0.40.11, middleware/openai.go
+  ChatWriter); the stream is cut after a content chunk, before the finish_reason chunk, the usage chunk
+  and [DONE] (a dropped connection or killed server). Authored: a cut cannot be provoked on demand.'
+interactions:
+- request:
+    body:
+      model: qwen3:8b
+      stream: true
+      messages:
+      - role: system
+        content: You are a concise assistant.
+      - role: user
+        content: 'Reply with exactly the word: pong'
+      max_tokens: 256
+      stream_options:
+        include_usage: true
+    method: POST
+    url: http://127.0.0.1:11434/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  authored: true
+  response:
+    status: 200
+    headers:
+      content-type: text/event-stream
+    sse:
+    - data:
+        id: chatcmpl-417
+        object: chat.completion.chunk
+        created: 1795620300
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            role: assistant
+            content: ''
+            reasoning: Okay
+          finish_reason: null
+    - data:
+        id: chatcmpl-417
+        object: chat.completion.chunk
+        created: 1795620300
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ', the user'
+          finish_reason: null
+    - data:
+        id: chatcmpl-417
+        object: chat.completion.chunk
+        created: 1795620300
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: ''
+            reasoning: ' wants pong.
+
+              '
+          finish_reason: null
+    - data:
+        id: chatcmpl-417
+        object: chat.completion.chunk
+        created: 1795620300
+        model: qwen3:8b
+        system_fingerprint: fp_ollama
+        choices:
+        - index: 0
+          delta:
+            content: po
+          finish_reason: null

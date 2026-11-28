@@ -1,0 +1,51 @@
+"""Test doubles for the kit: ``ScriptedModel`` and HTTP record/replay cassettes."""
+
+from kit.llm.adapters.scripted import (
+    SCRIPTED_CAPABILITIES,
+    ScriptedHTTPError,
+    ScriptedModel,
+    ScriptedReply,
+    ScriptedToolCall,
+    ScriptExhausted,
+    ScriptMismatch,
+    Step,
+    expect,
+    http_error,
+    json_reply,
+    reasoning,
+    refusal,
+    reply,
+    tool_call,
+)
+from kit.testing.cassettes import (
+    Cassette,
+    CassetteError,
+    CassetteMismatch,
+    CassetteTransport,
+    Interaction,
+    cassette_mode,
+)
+
+__all__ = [
+    "SCRIPTED_CAPABILITIES",
+    "Cassette",
+    "CassetteError",
+    "CassetteMismatch",
+    "CassetteTransport",
+    "Interaction",
+    "ScriptExhausted",
+    "ScriptMismatch",
+    "ScriptedHTTPError",
+    "ScriptedModel",
+    "ScriptedReply",
+    "ScriptedToolCall",
+    "Step",
+    "cassette_mode",
+    "expect",
+    "http_error",
+    "json_reply",
+    "reasoning",
+    "refusal",
+    "reply",
+    "tool_call",
+]

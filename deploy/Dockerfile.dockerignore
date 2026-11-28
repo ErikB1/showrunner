@@ -1,0 +1,15 @@
+# Build context rules for deploy/Dockerfile (BuildKit reads <Dockerfile>.dockerignore).
+# Deny everything, then let in only what the image is built from: no .env, no runs/, no
+# data/, no .claude*, no evals datasets or results, no tests, no git history.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!kit/
+!studio/
+!serve/
+!examples/
+!evals/*.py
+!demo/recordings/
+**/__pycache__
+**/*.pyc

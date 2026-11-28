@@ -1,0 +1,3247 @@
+{
+  "eval": "interview",
+  "stamp": {
+    "date": "2026-11-26 01:45 UTC",
+    "dataset": "interview-briefs@v1 (30 of 30 cases)",
+    "model": "ollama/qwen3:8b",
+    "effort": "none",
+    "prompts": [
+      "interview/extract@0d2e7a11baecdc49",
+      "interview/question@2b8493685578c772"
+    ],
+    "question cap": 10,
+    "simulated user": "deterministic (evals.interview.SimulatedUser)"
+  },
+  "summary": {
+    "cases": 30,
+    "valid_brief": 19,
+    "errors": 0,
+    "fields_matched": 155,
+    "fields_total": 240,
+    "cases_all_fields_matched": 5,
+    "per_field_matched": {
+      "audience": 25,
+      "tone": 22,
+      "style_references": 17,
+      "duration_s": 21,
+      "aspect_ratio": 24,
+      "characters": 19,
+      "must_have": 13,
+      "must_avoid": 14
+    },
+    "questions": 173,
+    "ideal_questions": 147,
+    "open_fields": 147,
+    "questions_over_ideal": 49,
+    "unnecessary_questions": 100,
+    "cases_with_unnecessary_questions": 16,
+    "reasks": 96,
+    "reasks_after_invalid": 2,
+    "ledger_calls": 376,
+    "repair_calls": 0,
+    "input_tokens": 115055,
+    "output_tokens": 19419,
+    "wall_seconds": 731.6,
+    "dollars": "0",
+    "cost_complete": true
+  },
+  "cases": [
+    {
+      "id": "b01-vague-fox",
+      "outcome": "incomplete",
+      "error": null,
+      "valid_brief": false,
+      "fields": {
+        "audience": true,
+        "tone": false,
+        "style_references": false,
+        "duration_s": false,
+        "aspect_ratio": false,
+        "characters": false,
+        "must_have": false,
+        "must_avoid": false
+      },
+      "fields_matched": 1,
+      "open_fields": 8,
+      "ideal_questions": 9,
+      "questions": 10,
+      "unnecessary_questions": 8,
+      "reasks": 8,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 21,
+      "ledger_calls": 21,
+      "repair_calls": 0,
+      "input_tokens": 6165,
+      "output_tokens": 1074,
+      "model_seconds": 45.11,
+      "wall_seconds": 45.351,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "Make a short video about a fox.",
+        "audience": "kids, aged 6 to 9",
+        "tone": null,
+        "style_references": null,
+        "duration_s": null,
+        "aspect_ratio": null,
+        "characters": [
+          {
+            "name": "fox",
+            "description": "a cute, playful fox"
+          }
+        ],
+        "must_have": [
+          "fox"
+        ],
+        "must_avoid": null
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "audience",
+          "question": "Who is the target audience for this video about the fox?",
+          "answer": "It's for kids, aged 6 to 9.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "tone",
+          "question": "What tone or mood should the video have for kids aged 6 to 9?",
+          "answer": "Playful and gentle.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "tone",
+          "question": "What tone should the video have? (e.g., playful, magical, adventurous)",
+          "answer": "Playful and gentle.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 4,
+          "field": "tone",
+          "question": "What tone should the video have? (e.g., playful, serious, magical)",
+          "answer": "Playful and gentle.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 5,
+          "field": "tone",
+          "question": "What tone should the video have for kids aged 6 to 9?",
+          "answer": "Playful and gentle.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 6,
+          "field": "tone",
+          "question": "What tone should the video have for kids aged 6 to 9?",
+          "answer": "Playful and gentle.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 7,
+          "field": "tone",
+          "question": "What tone should the video have? (e.g., playful, adventurous, mysterious)",
+          "answer": "Playful and gentle.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 8,
+          "field": "tone",
+          "question": "What tone should the video have to match the audience's preferences?",
+          "answer": "Playful and gentle.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 9,
+          "field": "tone",
+          "question": "What tone should the video have for kids aged 6 to 9?",
+          "answer": "Playful and gentle.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 10,
+          "field": "tone",
+          "question": "What tone should the video have, like playful or mysterious?",
+          "answer": "Playful and gentle.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b01-vague-fox"
+    },
+    {
+      "id": "b02-vague-bakery",
+      "outcome": "complete",
+      "error": null,
+      "valid_brief": true,
+      "fields": {
+        "audience": false,
+        "tone": false,
+        "style_references": false,
+        "duration_s": false,
+        "aspect_ratio": false,
+        "characters": true,
+        "must_have": true,
+        "must_avoid": true
+      },
+      "fields_matched": 3,
+      "open_fields": 8,
+      "ideal_questions": 8,
+      "questions": 3,
+      "unnecessary_questions": 0,
+      "reasks": 0,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 7,
+      "ledger_calls": 7,
+      "repair_calls": 0,
+      "input_tokens": 2142,
+      "output_tokens": 426,
+      "model_seconds": 12.425,
+      "wall_seconds": 12.506,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "I need a video for my bakery's Instagram.",
+        "audience": "who the video is for",
+        "tone": "the mood",
+        "style_references": [
+          "list of visual styles, artists, films or genres to draw on"
+        ],
+        "duration_s": 5,
+        "aspect_ratio": "9:16",
+        "characters": [],
+        "must_have": [
+          "Fresh croissants",
+          "our blue front door"
+        ],
+        "must_avoid": [
+          "prices"
+        ]
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "characters",
+          "question": "Do you have any specific characters in mind, like bakers, customers, or any other roles that should be featured in the video?",
+          "answer": "No people or characters, just the pastries.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "must_have",
+          "question": "What are the key elements or items that must appear in the video?",
+          "answer": "Fresh croissants and our blue front door.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "must_avoid",
+          "question": "Are there any specific elements or visuals you'd like to avoid in the video?",
+          "answer": "Don't show any prices.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b02-vague-bakery"
+    },
+    {
+      "id": "b03-vague-saving",
+      "outcome": "complete",
+      "error": null,
+      "valid_brief": true,
+      "fields": {
+        "audience": false,
+        "tone": false,
+        "style_references": false,
+        "duration_s": true,
+        "aspect_ratio": false,
+        "characters": true,
+        "must_have": true,
+        "must_avoid": false
+      },
+      "fields_matched": 3,
+      "open_fields": 8,
+      "ideal_questions": 7,
+      "questions": 4,
+      "unnecessary_questions": 0,
+      "reasks": 0,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 9,
+      "ledger_calls": 9,
+      "repair_calls": 0,
+      "input_tokens": 2802,
+      "output_tokens": 575,
+      "model_seconds": 13.529,
+      "wall_seconds": 13.65,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A short video about saving money.",
+        "audience": "who the video is for",
+        "tone": "the mood",
+        "style_references": [
+          "list of visual styles, artists, films or genres to draw on"
+        ],
+        "duration_s": 45,
+        "aspect_ratio": "16:9",
+        "characters": [
+          {
+            "name": "Penny",
+            "description": "A cartoon piggy bank"
+          }
+        ],
+        "must_have": [
+          "Show the tip about putting coins away every day"
+        ],
+        "must_avoid": []
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "duration_s",
+          "question": "How long should the video be in seconds? (Must be at least 5 seconds.)",
+          "answer": "About 45 seconds.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "characters",
+          "question": "Are there any specific characters you'd like to include in the video?",
+          "answer": "A cartoon piggy bank called Penny.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "must_have",
+          "question": "What are the must-have elements that should appear in the video?",
+          "answer": "Show the tip about putting coins away every day.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 4,
+          "field": "must_avoid",
+          "question": "Are there any specific things you'd like to avoid showing in the video?",
+          "answer": "No brand names or real banks.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b03-vague-saving"
+    },
+    {
+      "id": "b04-vague-music-video",
+      "outcome": "incomplete",
+      "error": null,
+      "valid_brief": false,
+      "fields": {
+        "audience": true,
+        "tone": false,
+        "style_references": false,
+        "duration_s": false,
+        "aspect_ratio": true,
+        "characters": false,
+        "must_have": false,
+        "must_avoid": false
+      },
+      "fields_matched": 2,
+      "open_fields": 8,
+      "ideal_questions": 9,
+      "questions": 10,
+      "unnecessary_questions": 8,
+      "reasks": 8,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 21,
+      "ledger_calls": 21,
+      "repair_calls": 0,
+      "input_tokens": 6007,
+      "output_tokens": 833,
+      "model_seconds": 23.146,
+      "wall_seconds": 23.408,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "Can you make me a music-video style clip?",
+        "audience": "Fans of indie rock, mostly in their twenties",
+        "tone": null,
+        "style_references": null,
+        "duration_s": null,
+        "aspect_ratio": "16:9",
+        "characters": null,
+        "must_have": null,
+        "must_avoid": null
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "audience",
+          "question": "Who is the target audience for this music video?",
+          "answer": "Fans of indie rock, mostly in their twenties.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "tone",
+          "question": "What tone or mood would you like the video to have?",
+          "answer": "Melancholic but hopeful.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "tone",
+          "question": "What mood or tone should the video convey? Earlier answer wasn't provided.",
+          "answer": "Melancholic but hopeful.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 4,
+          "field": "tone",
+          "question": "What tone or mood should the video have? (e.g., moody, upbeat, introspective)",
+          "answer": "Melancholic but hopeful.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 5,
+          "field": "tone",
+          "question": "What tone or mood should the video have? (e.g., moody, energetic, nostalgic)",
+          "answer": "Melancholic but hopeful.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 6,
+          "field": "tone",
+          "question": "What mood or emotional tone should the video convey?",
+          "answer": "Melancholic but hopeful.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 7,
+          "field": "tone",
+          "question": "What mood or tone should the video have? (e.g., moody, energetic, nostalgic)",
+          "answer": "Melancholic but hopeful.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 8,
+          "field": "tone",
+          "question": "What tone or mood would you like the video to have? (e.g., energetic, melancholic, mysterious)",
+          "answer": "Melancholic but hopeful.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 9,
+          "field": "tone",
+          "question": "What tone or mood should the video have? Earlier answer couldn't be used because it wasn't provided.",
+          "answer": "Melancholic but hopeful.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 10,
+          "field": "tone",
+          "question": "What tone or mood should the video have?",
+          "answer": "Melancholic but hopeful.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b04-vague-music-video"
+    },
+    {
+      "id": "b05-vague-birthday",
+      "outcome": "incomplete",
+      "error": null,
+      "valid_brief": false,
+      "fields": {
+        "audience": true,
+        "tone": true,
+        "style_references": false,
+        "duration_s": false,
+        "aspect_ratio": false,
+        "characters": false,
+        "must_have": false,
+        "must_avoid": false
+      },
+      "fields_matched": 2,
+      "open_fields": 8,
+      "ideal_questions": 8,
+      "questions": 10,
+      "unnecessary_questions": 7,
+      "reasks": 7,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 21,
+      "ledger_calls": 21,
+      "repair_calls": 0,
+      "input_tokens": 6153,
+      "output_tokens": 988,
+      "model_seconds": 23.31,
+      "wall_seconds": 23.581,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "I want a short animation for a birthday.",
+        "audience": "My grandmother, it's her 80th",
+        "tone": "Sweet and nostalgic",
+        "style_references": null,
+        "duration_s": null,
+        "aspect_ratio": "9:16",
+        "characters": null,
+        "must_have": null,
+        "must_avoid": null
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "audience",
+          "question": "Who is the birthday video intended for?",
+          "answer": "My grandmother, it's her 80th.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "tone",
+          "question": "What tone or mood would you like the video to have for your grandmother's 80th birthday?",
+          "answer": "Sweet and nostalgic.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the animation?",
+          "answer": "You decide, I trust you.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 4,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the animation? (Earlier answer wasn't provided.)",
+          "answer": "You decide, I trust you.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 5,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the animation?",
+          "answer": "You decide, I trust you.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 6,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the animation?",
+          "answer": "You decide, I trust you.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 7,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the animation?",
+          "answer": "You decide, I trust you.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 8,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the animation?",
+          "answer": "You decide, I trust you.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 9,
+          "field": "style_references",
+          "question": "What style references, artists, films, or genres should we draw on for the visual style?",
+          "answer": "You decide, I trust you.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 10,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the animation?",
+          "answer": "You decide, I trust you.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b05-vague-birthday"
+    },
+    {
+      "id": "b06-vague-ocean",
+      "outcome": "complete",
+      "error": null,
+      "valid_brief": true,
+      "fields": {
+        "audience": true,
+        "tone": true,
+        "style_references": true,
+        "duration_s": true,
+        "aspect_ratio": true,
+        "characters": true,
+        "must_have": true,
+        "must_avoid": true
+      },
+      "fields_matched": 8,
+      "open_fields": 8,
+      "ideal_questions": 8,
+      "questions": 8,
+      "unnecessary_questions": 0,
+      "reasks": 0,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 17,
+      "ledger_calls": 17,
+      "repair_calls": 0,
+      "input_tokens": 4764,
+      "output_tokens": 694,
+      "model_seconds": 16.656,
+      "wall_seconds": 16.862,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "Video about the ocean.",
+        "audience": "primary school classes",
+        "tone": "Curious and calm",
+        "style_references": [
+          "BBC nature documentary"
+        ],
+        "duration_s": 120,
+        "aspect_ratio": "16:9",
+        "characters": [],
+        "must_have": [
+          "Whales",
+          "a coral reef"
+        ],
+        "must_avoid": [
+          "Plastic pollution"
+        ]
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "audience",
+          "question": "Who is the target audience for this ocean-themed video?",
+          "answer": "Primary school classes.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "tone",
+          "question": "What tone would you like the video to have for primary school classes?",
+          "answer": "Curious and calm.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the ocean video?",
+          "answer": "Like a BBC nature documentary.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 4,
+          "field": "duration_s",
+          "question": "How long would you like the video to be in seconds?",
+          "answer": "Two minutes.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 5,
+          "field": "aspect_ratio",
+          "question": "What aspect ratio would you like the video to have? (16:9, 9:16, or 1:1)",
+          "answer": "16:9 please.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 6,
+          "field": "characters",
+          "question": "Are there any specific characters you'd like to include in the video, such as animals or humans?",
+          "answer": "No characters, just the sea.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 7,
+          "field": "must_have",
+          "question": "What elements must appear in the video to make it engaging for primary school classes?",
+          "answer": "Whales and a coral reef.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 8,
+          "field": "must_avoid",
+          "question": "Are there any specific elements or themes that should absolutely not be included in the video?",
+          "answer": "Plastic pollution, it's too sad for this one.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b06-vague-ocean"
+    },
+    {
+      "id": "b07-halloween-kids",
+      "outcome": "complete",
+      "error": null,
+      "valid_brief": true,
+      "fields": {
+        "audience": true,
+        "tone": true,
+        "style_references": true,
+        "duration_s": true,
+        "aspect_ratio": false,
+        "characters": true,
+        "must_have": false,
+        "must_avoid": false
+      },
+      "fields_matched": 5,
+      "open_fields": 5,
+      "ideal_questions": 5,
+      "questions": 3,
+      "unnecessary_questions": 0,
+      "reasks": 0,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 7,
+      "ledger_calls": 7,
+      "repair_calls": 0,
+      "input_tokens": 2105,
+      "output_tokens": 418,
+      "model_seconds": 63.412,
+      "wall_seconds": 63.5,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A 30-second spooky Halloween short for kids.",
+        "audience": "kids",
+        "tone": "spooky",
+        "style_references": [
+          "Tim Burton-style stop motion"
+        ],
+        "duration_s": 30,
+        "aspect_ratio": "16:9",
+        "characters": [
+          {
+            "name": "Boo",
+            "description": "A little ghost"
+          },
+          {
+            "name": "Soot",
+            "description": "A black cat"
+          }
+        ],
+        "must_have": [
+          "Halloween"
+        ],
+        "must_avoid": [
+          "blood"
+        ]
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the spooky Halloween short?",
+          "answer": "Tim Burton-style stop motion.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "characters",
+          "question": "Are there any specific characters you'd like to include in the video?",
+          "answer": "A little ghost called Boo and a black cat named Soot.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "must_avoid",
+          "question": "Are there any specific things you want to avoid in the video?",
+          "answer": "Nothing too scary, and no blood.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b07-halloween-kids"
+    },
+    {
+      "id": "b08-portfolio-noir",
+      "outcome": "incomplete",
+      "error": null,
+      "valid_brief": false,
+      "fields": {
+        "audience": true,
+        "tone": false,
+        "style_references": false,
+        "duration_s": false,
+        "aspect_ratio": true,
+        "characters": false,
+        "must_have": false,
+        "must_avoid": false
+      },
+      "fields_matched": 2,
+      "open_fields": 7,
+      "ideal_questions": 6,
+      "questions": 10,
+      "unnecessary_questions": 8,
+      "reasks": 8,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 21,
+      "ledger_calls": 21,
+      "repair_calls": 0,
+      "input_tokens": 6068,
+      "output_tokens": 845,
+      "model_seconds": 21.056,
+      "wall_seconds": 21.374,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A short film for my portfolio, 16:9.",
+        "audience": "film festival juries and producers",
+        "tone": null,
+        "style_references": null,
+        "duration_s": null,
+        "aspect_ratio": "16:9",
+        "characters": null,
+        "must_have": null,
+        "must_avoid": null
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "audience",
+          "question": "Who is the target audience for this short film?",
+          "answer": "Film festival juries and producers.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "tone",
+          "question": "What tone or mood would you like the video to have?",
+          "answer": "Moody and slow, like a Wong Kar-wai film.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "tone",
+          "question": "What tone or mood should the video convey to best represent your portfolio?",
+          "answer": "Moody and slow, like a Wong Kar-wai film.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 4,
+          "field": "tone",
+          "question": "What tone should the film have to resonate with film festival juries and producers?",
+          "answer": "Moody and slow, like a Wong Kar-wai film.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 5,
+          "field": "tone",
+          "question": "What tone should the video have to best represent your portfolio?",
+          "answer": "Moody and slow, like a Wong Kar-wai film.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 6,
+          "field": "tone",
+          "question": "What tone should the film have to impress film festival juries and producers?",
+          "answer": "Moody and slow, like a Wong Kar-wai film.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 7,
+          "field": "tone",
+          "question": "What tone should the video have to resonate with film festival juries and producers?",
+          "answer": "Moody and slow, like a Wong Kar-wai film.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 8,
+          "field": "tone",
+          "question": "What tone should the film have to resonate with film festival juries and producers?",
+          "answer": "Moody and slow, like a Wong Kar-wai film.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 9,
+          "field": "tone",
+          "question": "What tone should the video have to resonate with film festival juries and producers?",
+          "answer": "Moody and slow, like a Wong Kar-wai film.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 10,
+          "field": "tone",
+          "question": "What tone should the video have to effectively showcase your portfolio to film festival juries and producers?",
+          "answer": "Moody and slow, like a Wong Kar-wai film.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b08-portfolio-noir"
+    },
+    {
+      "id": "b09-budget-app",
+      "outcome": "complete",
+      "error": null,
+      "valid_brief": true,
+      "fields": {
+        "audience": true,
+        "tone": true,
+        "style_references": true,
+        "duration_s": true,
+        "aspect_ratio": true,
+        "characters": true,
+        "must_have": true,
+        "must_avoid": false
+      },
+      "fields_matched": 7,
+      "open_fields": 7,
+      "ideal_questions": 8,
+      "questions": 8,
+      "unnecessary_questions": 0,
+      "reasks": 1,
+      "reasks_after_invalid": 1,
+      "stage_model_calls": 17,
+      "ledger_calls": 17,
+      "repair_calls": 0,
+      "input_tokens": 5147,
+      "output_tokens": 835,
+      "model_seconds": 19.896,
+      "wall_seconds": 20.12,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "An explainer video for our new budgeting app, for young professionals.",
+        "audience": "young professionals",
+        "tone": "Friendly and clear",
+        "style_references": [
+          "Flat 2D illustration",
+          "like Kurzgesagt"
+        ],
+        "duration_s": 20,
+        "aspect_ratio": "1:1",
+        "characters": [
+          {
+            "name": "Priya",
+            "description": "A young woman using the app on her phone"
+          }
+        ],
+        "must_have": [
+          "The app logo at the end"
+        ],
+        "must_avoid": []
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "tone",
+          "question": "What tone or mood should the video have to resonate with young professionals?",
+          "answer": "Friendly and clear.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "style_references",
+          "question": "What visual styles, artists, or films should we draw inspiration from for the look of the video?",
+          "answer": "Flat 2D illustration, like Kurzgesagt.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "duration_s",
+          "question": "How long should the video be in seconds?",
+          "answer": "3 seconds, people have no attention span.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 4,
+          "field": "duration_s",
+          "question": "How long should the video be in seconds? (Must be at least 5 seconds.)",
+          "answer": "Fine, 20 seconds.",
+          "unnecessary": false,
+          "reask": true,
+          "after_invalid": true
+        },
+        {
+          "number": 5,
+          "field": "aspect_ratio",
+          "question": "What aspect ratio would you like for the video, such as 16:9, 9:16, or 1:1?",
+          "answer": "Square.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 6,
+          "field": "characters",
+          "question": "Are there any specific characters you'd like to include in the video, such as a user avatar or a financial advisor?",
+          "answer": "A young woman named Priya using the app on her phone.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 7,
+          "field": "must_have",
+          "question": "What elements must definitely appear in the video?",
+          "answer": "The app logo at the end.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 8,
+          "field": "must_avoid",
+          "question": "Are there any specific elements or visuals you'd like to avoid in the video?",
+          "answer": "No competitor apps.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b09-budget-app"
+    },
+    {
+      "id": "b10-pancakes",
+      "outcome": "complete",
+      "error": null,
+      "valid_brief": true,
+      "fields": {
+        "audience": false,
+        "tone": true,
+        "style_references": true,
+        "duration_s": true,
+        "aspect_ratio": false,
+        "characters": true,
+        "must_have": false,
+        "must_avoid": true
+      },
+      "fields_matched": 5,
+      "open_fields": 7,
+      "ideal_questions": 8,
+      "questions": 5,
+      "unnecessary_questions": 1,
+      "reasks": 1,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 11,
+      "ledger_calls": 11,
+      "repair_calls": 0,
+      "input_tokens": 3316,
+      "output_tokens": 586,
+      "model_seconds": 13.905,
+      "wall_seconds": 14.047,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A cooking clip about making pancakes, cheerful vibe.",
+        "audience": "who the video is for",
+        "tone": "cheerful vibe",
+        "style_references": [
+          "Bright overhead shots like Tasty videos"
+        ],
+        "duration_s": 30,
+        "aspect_ratio": "16:9",
+        "characters": [],
+        "must_have": [
+          "making pancakes"
+        ],
+        "must_avoid": [
+          "No mess or burnt food"
+        ]
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the pancake cooking video?",
+          "answer": "Bright overhead shots like Tasty videos.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the pancake cooking video?",
+          "answer": "Bright overhead shots like Tasty videos.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "duration_s",
+          "question": "How long do you want the pancake cooking video to be in seconds?",
+          "answer": "Half a minute.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 4,
+          "field": "characters",
+          "question": "Are there any specific characters you'd like to include in the video, like a chef or a family member?",
+          "answer": "Just hands, no characters.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 5,
+          "field": "must_avoid",
+          "question": "Are there any specific elements or visuals you'd like to avoid in the pancake-making video?",
+          "answer": "No mess or burnt food.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b10-pancakes"
+    },
+    {
+      "id": "b11-running-shoe",
+      "outcome": "incomplete",
+      "error": null,
+      "valid_brief": false,
+      "fields": {
+        "audience": true,
+        "tone": false,
+        "style_references": false,
+        "duration_s": true,
+        "aspect_ratio": true,
+        "characters": false,
+        "must_have": false,
+        "must_avoid": false
+      },
+      "fields_matched": 3,
+      "open_fields": 6,
+      "ideal_questions": 6,
+      "questions": 10,
+      "unnecessary_questions": 8,
+      "reasks": 8,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 21,
+      "ledger_calls": 21,
+      "repair_calls": 0,
+      "input_tokens": 6317,
+      "output_tokens": 966,
+      "model_seconds": 23.044,
+      "wall_seconds": 23.332,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A product teaser for a new running shoe, vertical, 15 seconds.",
+        "audience": "Amateur runners, 25 to 40",
+        "tone": null,
+        "style_references": null,
+        "duration_s": 15,
+        "aspect_ratio": "9:16",
+        "characters": null,
+        "must_have": null,
+        "must_avoid": null
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "audience",
+          "question": "Who is the target audience for this running shoe product teaser?",
+          "answer": "Amateur runners, 25 to 40.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "tone",
+          "question": "What tone or mood should the video have? (e.g., energetic, inspirational, professional, etc.)",
+          "answer": "Up to you, whatever fits.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "tone",
+          "question": "What tone should the video convey? (e.g., energetic, inspirational, professional)",
+          "answer": "Up to you, whatever fits.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 4,
+          "field": "tone",
+          "question": "What tone should the video have? (e.g., energetic, motivational, sleek, etc.)",
+          "answer": "Up to you, whatever fits.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 5,
+          "field": "tone",
+          "question": "What tone should the video have? (e.g., energetic, motivational, sleek, etc.)",
+          "answer": "Up to you, whatever fits.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 6,
+          "field": "tone",
+          "question": "What tone should the video have? Earlier response wasn't provided.",
+          "answer": "Up to you, whatever fits.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 7,
+          "field": "tone",
+          "question": "What tone should the video have, like energetic or inspirational?",
+          "answer": "Up to you, whatever fits.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 8,
+          "field": "tone",
+          "question": "What tone should the video have, like energetic or inspirational?",
+          "answer": "Up to you, whatever fits.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 9,
+          "field": "tone",
+          "question": "What tone should the video have? (e.g., energetic, inspirational, sleek, etc.)",
+          "answer": "Up to you, whatever fits.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 10,
+          "field": "tone",
+          "question": "What tone should the video have? (e.g., energetic, inspirational, mysterious, etc.)",
+          "answer": "Up to you, whatever fits.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b11-running-shoe"
+    },
+    {
+      "id": "b12-anniversary",
+      "outcome": "complete",
+      "error": null,
+      "valid_brief": true,
+      "fields": {
+        "audience": true,
+        "tone": true,
+        "style_references": true,
+        "duration_s": false,
+        "aspect_ratio": true,
+        "characters": true,
+        "must_have": false,
+        "must_avoid": true
+      },
+      "fields_matched": 6,
+      "open_fields": 6,
+      "ideal_questions": 6,
+      "questions": 3,
+      "unnecessary_questions": 0,
+      "reasks": 0,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 7,
+      "ledger_calls": 7,
+      "repair_calls": 0,
+      "input_tokens": 2237,
+      "output_tokens": 480,
+      "model_seconds": 11.326,
+      "wall_seconds": 11.423,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "Make a short for my grandparents' 50th anniversary, warm and sentimental, for the family.",
+        "audience": "the family",
+        "tone": "warm and sentimental",
+        "style_references": [
+          "old home-movie look with faded colours"
+        ],
+        "duration_s": 60,
+        "aspect_ratio": "16:9",
+        "characters": [
+          {
+            "name": "Walter",
+            "description": "grandparent"
+          },
+          {
+            "name": "June",
+            "description": "grandparent"
+          }
+        ],
+        "must_have": [
+          "grandparents' 50th anniversary"
+        ],
+        "must_avoid": [
+          "Nothing sad",
+          "no hospitals"
+        ]
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from to capture the warm and sentimental tone?",
+          "answer": "An old home-movie look with faded colours.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "characters",
+          "question": "Are there any specific characters you'd like to include in the video, such as family members or pets?",
+          "answer": "My grandparents, Walter and June.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "must_avoid",
+          "question": "Are there any specific elements or visuals you'd like to avoid in the video?",
+          "answer": "Nothing sad, no hospitals.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b12-anniversary"
+    },
+    {
+      "id": "b13-yoga-studio",
+      "outcome": "complete",
+      "error": null,
+      "valid_brief": true,
+      "fields": {
+        "audience": false,
+        "tone": true,
+        "style_references": true,
+        "duration_s": true,
+        "aspect_ratio": true,
+        "characters": true,
+        "must_have": true,
+        "must_avoid": false
+      },
+      "fields_matched": 6,
+      "open_fields": 6,
+      "ideal_questions": 5,
+      "questions": 4,
+      "unnecessary_questions": 0,
+      "reasks": 0,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 9,
+      "ledger_calls": 9,
+      "repair_calls": 0,
+      "input_tokens": 2800,
+      "output_tokens": 547,
+      "model_seconds": 12.918,
+      "wall_seconds": 13.028,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A video ad for a yoga studio, calm, with Studio Ghibli-like visuals.",
+        "audience": "who the video is for",
+        "tone": "calm",
+        "style_references": [
+          "Studio Ghibli-like visuals"
+        ],
+        "duration_s": 45,
+        "aspect_ratio": "1:1",
+        "characters": [
+          {
+            "name": "Maya",
+            "description": "A teacher, with long dark hair"
+          }
+        ],
+        "must_have": [
+          "Sunrise over the city through big windows"
+        ],
+        "must_avoid": []
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "duration_s",
+          "question": "How long would you like the video to be in seconds?",
+          "answer": "45 seconds, and square for Instagram.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "characters",
+          "question": "Are there any specific characters you'd like to include in the video, such as a yoga instructor or a mystical guide?",
+          "answer": "A teacher, Maya, with long dark hair.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "must_have",
+          "question": "What are the must-have elements that should appear in the video?",
+          "answer": "Sunrise over the city through big windows.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 4,
+          "field": "must_avoid",
+          "question": "Are there any specific elements or visuals you want to avoid in the video?",
+          "answer": "No extreme poses, it should look easy.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b13-yoga-studio"
+    },
+    {
+      "id": "b14-noir-detective",
+      "outcome": "complete",
+      "error": null,
+      "valid_brief": true,
+      "fields": {
+        "audience": true,
+        "tone": false,
+        "style_references": true,
+        "duration_s": true,
+        "aspect_ratio": true,
+        "characters": true,
+        "must_have": false,
+        "must_avoid": true
+      },
+      "fields_matched": 6,
+      "open_fields": 6,
+      "ideal_questions": 7,
+      "questions": 5,
+      "unnecessary_questions": 1,
+      "reasks": 1,
+      "reasks_after_invalid": 1,
+      "stage_model_calls": 11,
+      "ledger_calls": 11,
+      "repair_calls": 0,
+      "input_tokens": 3357,
+      "output_tokens": 648,
+      "model_seconds": 45.01,
+      "wall_seconds": 45.14,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A noir detective short, black and white, for adults.",
+        "audience": "adults",
+        "tone": "noir",
+        "style_references": [
+          "film noir",
+          "black and white"
+        ],
+        "duration_s": 120,
+        "aspect_ratio": "16:9",
+        "characters": [
+          {
+            "name": "Detective Ray Vance",
+            "description": "a tired man in a trench coat"
+          },
+          {
+            "name": "Lola",
+            "description": "a singer"
+          }
+        ],
+        "must_have": [
+          "black and white"
+        ],
+        "must_avoid": [
+          "guns being fired on screen"
+        ]
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the noir detective short?",
+          "answer": "film noir, black and white",
+          "unnecessary": true,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "duration_s",
+          "question": "How long would you like the video to be in seconds?",
+          "answer": "About five minutes.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "duration_s",
+          "question": "What duration in seconds would you like for the video? (Must be 5-180 seconds.)",
+          "answer": "Two minutes then.",
+          "unnecessary": false,
+          "reask": true,
+          "after_invalid": true
+        },
+        {
+          "number": 4,
+          "field": "characters",
+          "question": "Do you have any specific characters in mind for the noir detective story?",
+          "answer": "Detective Ray Vance, a tired man in a trench coat, and a singer called Lola.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 5,
+          "field": "must_avoid",
+          "question": "Are there any specific elements or visuals you want to avoid in the video?",
+          "answer": "No guns being fired on screen.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b14-noir-detective"
+    },
+    {
+      "id": "b15-robot-gardener",
+      "outcome": "incomplete",
+      "error": null,
+      "valid_brief": false,
+      "fields": {
+        "audience": true,
+        "tone": false,
+        "style_references": false,
+        "duration_s": true,
+        "aspect_ratio": true,
+        "characters": false,
+        "must_have": false,
+        "must_avoid": false
+      },
+      "fields_matched": 3,
+      "open_fields": 6,
+      "ideal_questions": 6,
+      "questions": 10,
+      "unnecessary_questions": 9,
+      "reasks": 9,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 21,
+      "ledger_calls": 21,
+      "repair_calls": 0,
+      "input_tokens": 6323,
+      "output_tokens": 876,
+      "model_seconds": 21.3,
+      "wall_seconds": 21.6,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A 60-second sci-fi short about a robot gardener, for teens.",
+        "audience": "teens",
+        "tone": null,
+        "style_references": null,
+        "duration_s": 60,
+        "aspect_ratio": "16:9",
+        "characters": null,
+        "must_have": [
+          "robot gardener"
+        ],
+        "must_avoid": null
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "tone",
+          "question": "What tone or mood should the video have for the teen audience?",
+          "answer": "Wistful.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "tone",
+          "question": "What tone should the video have? (e.g., hopeful, mysterious, playful)",
+          "answer": "Wistful.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "tone",
+          "question": "What tone should the video have? (e.g. hopeful, mysterious, humorous)",
+          "answer": "Wistful.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 4,
+          "field": "tone",
+          "question": "What tone should the video have, like mysterious, humorous, or dramatic?",
+          "answer": "Wistful.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 5,
+          "field": "tone",
+          "question": "What tone should the video have for teens?",
+          "answer": "Wistful.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 6,
+          "field": "tone",
+          "question": "What tone should the video have? (e.g., hopeful, dark, humorous, etc.)",
+          "answer": "Wistful.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 7,
+          "field": "tone",
+          "question": "What tone should the video have? (e.g., hopeful, dark, humorous, mysterious)",
+          "answer": "Wistful.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 8,
+          "field": "tone",
+          "question": "What tone should the video have? (e.g., whimsical, dark, hopeful, etc.)",
+          "answer": "Wistful.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 9,
+          "field": "tone",
+          "question": "What tone should the video have? (e.g., whimsical, dark, upbeat, mysterious)",
+          "answer": "Wistful.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 10,
+          "field": "tone",
+          "question": "What tone should the video have, like mysterious, funny, or dramatic?",
+          "answer": "Wistful.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b15-robot-gardener"
+    },
+    {
+      "id": "b16-wedding-teaser",
+      "outcome": "complete",
+      "error": null,
+      "valid_brief": true,
+      "fields": {
+        "audience": true,
+        "tone": true,
+        "style_references": true,
+        "duration_s": false,
+        "aspect_ratio": true,
+        "characters": true,
+        "must_have": true,
+        "must_avoid": true
+      },
+      "fields_matched": 7,
+      "open_fields": 6,
+      "ideal_questions": 6,
+      "questions": 4,
+      "unnecessary_questions": 0,
+      "reasks": 0,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 9,
+      "ledger_calls": 9,
+      "repair_calls": 0,
+      "input_tokens": 2796,
+      "output_tokens": 474,
+      "model_seconds": 41.768,
+      "wall_seconds": 41.929,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A wedding highlight teaser for Instagram stories, romantic, for the couple's friends.",
+        "audience": "the couple's friends",
+        "tone": "romantic",
+        "style_references": [
+          "golden-hour film look",
+          "soft focus"
+        ],
+        "duration_s": 15,
+        "aspect_ratio": "9:16",
+        "characters": [
+          {
+            "name": "Nora",
+            "description": "the couple"
+          },
+          {
+            "name": "Ben",
+            "description": "the couple"
+          }
+        ],
+        "must_have": [
+          "The first dance"
+        ],
+        "must_avoid": [
+          "Guests' faces"
+        ]
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the romantic wedding highlight teaser?",
+          "answer": "A golden-hour film look, soft focus.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "characters",
+          "question": "Are there any specific characters or people you'd like to highlight in the video?",
+          "answer": "The couple, Nora and Ben.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "must_have",
+          "question": "What elements or moments must definitely appear in the teaser?",
+          "answer": "The first dance.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 4,
+          "field": "must_avoid",
+          "question": "Are there any specific elements or visuals you'd like to avoid in the teaser?",
+          "answer": "Guests' faces, some people don't want to be shown.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b16-wedding-teaser"
+    },
+    {
+      "id": "b17-lighthouse",
+      "outcome": "complete",
+      "error": null,
+      "valid_brief": true,
+      "fields": {
+        "audience": false,
+        "tone": true,
+        "style_references": true,
+        "duration_s": true,
+        "aspect_ratio": true,
+        "characters": true,
+        "must_have": true,
+        "must_avoid": true
+      },
+      "fields_matched": 7,
+      "open_fields": 6,
+      "ideal_questions": 5,
+      "questions": 4,
+      "unnecessary_questions": 1,
+      "reasks": 0,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 9,
+      "ledger_calls": 9,
+      "repair_calls": 0,
+      "input_tokens": 2742,
+      "output_tokens": 547,
+      "model_seconds": 12.891,
+      "wall_seconds": 12.992,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A short about a lighthouse keeper, melancholic, painterly.",
+        "audience": "who the video is for",
+        "tone": "melancholic",
+        "style_references": [
+          "painterly"
+        ],
+        "duration_s": 90,
+        "aspect_ratio": "16:9",
+        "characters": [
+          {
+            "name": "Tomas",
+            "description": "an old keeper with a grey beard"
+          }
+        ],
+        "must_have": [
+          "The light turning on at the end"
+        ],
+        "must_avoid": [
+          "Nothing modern",
+          "no phones"
+        ]
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "duration_s",
+          "question": "How long do you want the video to be in seconds?",
+          "answer": "90 seconds.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "characters",
+          "question": "Who are the characters in the video, and what do they look like?",
+          "answer": "Just Tomas, an old keeper with a grey beard. And it must end with the light turning on.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "must_have",
+          "question": "What elements must appear in the video?",
+          "answer": "The light turning on at the end.",
+          "unnecessary": true,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 4,
+          "field": "must_avoid",
+          "question": "Are there any specific elements or visuals you'd like to avoid in the video?",
+          "answer": "Nothing modern, no phones.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b17-lighthouse"
+    },
+    {
+      "id": "b18-volcano-science",
+      "outcome": "incomplete",
+      "error": null,
+      "valid_brief": false,
+      "fields": {
+        "audience": true,
+        "tone": true,
+        "style_references": false,
+        "duration_s": false,
+        "aspect_ratio": true,
+        "characters": false,
+        "must_have": false,
+        "must_avoid": false
+      },
+      "fields_matched": 3,
+      "open_fields": 5,
+      "ideal_questions": 5,
+      "questions": 10,
+      "unnecessary_questions": 9,
+      "reasks": 9,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 21,
+      "ledger_calls": 21,
+      "repair_calls": 0,
+      "input_tokens": 6349,
+      "output_tokens": 972,
+      "model_seconds": 23.188,
+      "wall_seconds": 23.447,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A kids' science video about volcanoes, 9:16, fun.",
+        "audience": "kids",
+        "tone": "fun",
+        "style_references": null,
+        "duration_s": 0,
+        "aspect_ratio": "9:16",
+        "characters": null,
+        "must_have": null,
+        "must_avoid": null
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the volcanoes video?",
+          "answer": "A cartoon, like the Magic School Bus.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the volcano video?",
+          "answer": "A cartoon, like the Magic School Bus.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the volcano science video?",
+          "answer": "A cartoon, like the Magic School Bus.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 4,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the volcano science video?",
+          "answer": "A cartoon, like the Magic School Bus.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 5,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the volcano video?",
+          "answer": "A cartoon, like the Magic School Bus.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 6,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the volcano video?",
+          "answer": "A cartoon, like the Magic School Bus.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 7,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the volcanoes science video?",
+          "answer": "A cartoon, like the Magic School Bus.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 8,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the volcano video?",
+          "answer": "A cartoon, like the Magic School Bus.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 9,
+          "field": "style_references",
+          "question": "What style references or visual inspirations should we consider for the volcanoes video?",
+          "answer": "A cartoon, like the Magic School Bus.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 10,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the volcano video?",
+          "answer": "A cartoon, like the Magic School Bus.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b18-volcano-science"
+    },
+    {
+      "id": "b19-coffee-shop",
+      "outcome": "complete",
+      "error": null,
+      "valid_brief": true,
+      "fields": {
+        "audience": true,
+        "tone": true,
+        "style_references": true,
+        "duration_s": true,
+        "aspect_ratio": true,
+        "characters": true,
+        "must_have": false,
+        "must_avoid": true
+      },
+      "fields_matched": 7,
+      "open_fields": 2,
+      "ideal_questions": 2,
+      "questions": 1,
+      "unnecessary_questions": 0,
+      "reasks": 0,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 3,
+      "ledger_calls": 3,
+      "repair_calls": 0,
+      "input_tokens": 1004,
+      "output_tokens": 231,
+      "model_seconds": 19.086,
+      "wall_seconds": 19.13,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A 20-second vertical ad for a coffee shop, cosy and warm, for students, in a Studio Ghibli style, with our barista Leo (curly hair, green apron) making a latte.",
+        "audience": "students",
+        "tone": "cosy and warm",
+        "style_references": [
+          "Studio Ghibli style"
+        ],
+        "duration_s": 20,
+        "aspect_ratio": "9:16",
+        "characters": [
+          {
+            "name": "Leo",
+            "description": "curly hair, green apron"
+          }
+        ],
+        "must_have": [
+          "barista Leo making a latte"
+        ],
+        "must_avoid": []
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "must_avoid",
+          "question": "Are there any specific elements or visuals you want to avoid in the video?",
+          "answer": "No, nothing.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b19-coffee-shop"
+    },
+    {
+      "id": "b20-photosynthesis",
+      "outcome": "complete",
+      "error": null,
+      "valid_brief": true,
+      "fields": {
+        "audience": true,
+        "tone": true,
+        "style_references": true,
+        "duration_s": true,
+        "aspect_ratio": true,
+        "characters": true,
+        "must_have": true,
+        "must_avoid": true
+      },
+      "fields_matched": 8,
+      "open_fields": 2,
+      "ideal_questions": 2,
+      "questions": 3,
+      "unnecessary_questions": 1,
+      "reasks": 0,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 7,
+      "ledger_calls": 7,
+      "repair_calls": 0,
+      "input_tokens": 2202,
+      "output_tokens": 367,
+      "model_seconds": 18.328,
+      "wall_seconds": 18.414,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "Make a 45-second 16:9 explainer for high-school students about photosynthesis, friendly tone, flat illustration style, no characters.",
+        "audience": "high-school students",
+        "tone": "friendly",
+        "style_references": [
+          "flat illustration style"
+        ],
+        "duration_s": 45,
+        "aspect_ratio": "16:9",
+        "characters": [],
+        "must_have": [
+          "A leaf with sunlight arrows and CO2 going in"
+        ],
+        "must_avoid": []
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "characters",
+          "question": "Will there be any characters in the animation, or would you prefer to keep it character-free?",
+          "answer": "No characters.",
+          "unnecessary": true,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "must_have",
+          "question": "What elements must appear in the video to effectively explain photosynthesis?",
+          "answer": "A leaf with sunlight arrows and CO2 going in.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "must_avoid",
+          "question": "Are there any specific elements or visuals you'd like to avoid in the video?",
+          "answer": "Nothing in particular.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b20-photosynthesis"
+    },
+    {
+      "id": "b21-charity-trees",
+      "outcome": "complete",
+      "error": null,
+      "valid_brief": true,
+      "fields": {
+        "audience": true,
+        "tone": true,
+        "style_references": true,
+        "duration_s": true,
+        "aspect_ratio": true,
+        "characters": true,
+        "must_have": false,
+        "must_avoid": true
+      },
+      "fields_matched": 7,
+      "open_fields": 2,
+      "ideal_questions": 2,
+      "questions": 2,
+      "unnecessary_questions": 0,
+      "reasks": 0,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 5,
+      "ledger_calls": 5,
+      "repair_calls": 0,
+      "input_tokens": 1613,
+      "output_tokens": 223,
+      "model_seconds": 5.552,
+      "wall_seconds": 5.618,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A one-minute square video for our charity's donors, hopeful tone, documentary style, showing volunteers planting trees; it must show the before and after of the hill.",
+        "audience": "our charity's donors",
+        "tone": "hopeful",
+        "style_references": [
+          "documentary style"
+        ],
+        "duration_s": 60,
+        "aspect_ratio": "1:1",
+        "characters": [],
+        "must_have": [
+          "volunteers planting trees",
+          "before and after of the hill"
+        ],
+        "must_avoid": [
+          "political messages"
+        ]
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "characters",
+          "question": "Are there any specific characters you'd like to include, such as volunteers or community members?",
+          "answer": "No named characters, just volunteers in the background.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "must_avoid",
+          "question": "Are there any specific elements or visuals that should not be included in the video?",
+          "answer": "Any political messages.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b21-charity-trees"
+    },
+    {
+      "id": "b22-fantasy-trailer",
+      "outcome": "complete",
+      "error": null,
+      "valid_brief": true,
+      "fields": {
+        "audience": true,
+        "tone": true,
+        "style_references": true,
+        "duration_s": true,
+        "aspect_ratio": true,
+        "characters": false,
+        "must_have": true,
+        "must_avoid": true
+      },
+      "fields_matched": 7,
+      "open_fields": 2,
+      "ideal_questions": 2,
+      "questions": 4,
+      "unnecessary_questions": 2,
+      "reasks": 2,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 9,
+      "ledger_calls": 9,
+      "repair_calls": 0,
+      "input_tokens": 3097,
+      "output_tokens": 684,
+      "model_seconds": 96.575,
+      "wall_seconds": 96.681,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A 30-second 16:9 fantasy trailer for a tabletop game, epic tone, painterly like Frank Frazetta, for gamers. Avoid gore.",
+        "audience": "gamers",
+        "tone": "epic",
+        "style_references": [
+          "painterly",
+          "Frank Frazetta"
+        ],
+        "duration_s": 30,
+        "aspect_ratio": "16:9",
+        "characters": [
+          {
+            "name": "The Flamebearer",
+            "description": "A warrior clad in molten armor, wielding a sword that burns with divine fire"
+          },
+          {
+            "name": "The Frostweaver",
+            "description": "A sorceress draped in icy robes, summoning blizzards with every spell"
+          },
+          {
+            "name": "The Stormcaller",
+            "description": "A rogue with lightning-infused daggers, dancing through battle with electric grace"
+          }
+        ],
+        "must_have": [
+          "dragon over a castle"
+        ],
+        "must_avoid": [
+          "gore"
+        ]
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "characters",
+          "question": "Who are the main characters in the tabletop game, and what do they look like?",
+          "answer": "You decide, some heroes.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "characters",
+          "question": "Could you share the characters for the trailer? Earlier input didn't include them.",
+          "answer": "You decide, some heroes.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "characters",
+          "question": "Could you share the characters for the tabletop game? Earlier input wasn't provided.",
+          "answer": "You decide, some heroes.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 4,
+          "field": "must_have",
+          "question": "What elements must appear in the trailer?",
+          "answer": "A dragon over a castle.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b22-fantasy-trailer"
+    },
+    {
+      "id": "b23-horror-podcast",
+      "outcome": "complete",
+      "error": null,
+      "valid_brief": true,
+      "fields": {
+        "audience": true,
+        "tone": true,
+        "style_references": true,
+        "duration_s": true,
+        "aspect_ratio": true,
+        "characters": true,
+        "must_have": true,
+        "must_avoid": false
+      },
+      "fields_matched": 7,
+      "open_fields": 1,
+      "ideal_questions": 1,
+      "questions": 1,
+      "unnecessary_questions": 0,
+      "reasks": 0,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 3,
+      "ledger_calls": 3,
+      "repair_calls": 0,
+      "input_tokens": 946,
+      "output_tokens": 204,
+      "model_seconds": 8.535,
+      "wall_seconds": 8.57,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A vertical 15-second teaser for a horror podcast episode, for adults, creepy, found-footage look; it must end on the podcast logo, and nothing gory.",
+        "audience": "adults",
+        "tone": "creepy",
+        "style_references": [
+          "found-footage"
+        ],
+        "duration_s": 15,
+        "aspect_ratio": "9:16",
+        "characters": [
+          {
+            "name": "Eve",
+            "description": "A woman with a flashlight in a basement"
+          }
+        ],
+        "must_have": [
+          "podcast logo at end"
+        ],
+        "must_avoid": [
+          "gory content"
+        ]
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "characters",
+          "question": "Are there any specific characters you'd like to include in the video?",
+          "answer": "A woman with a flashlight in a basement; call her Eve.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b23-horror-podcast"
+    },
+    {
+      "id": "b24-apollo",
+      "outcome": "incomplete",
+      "error": null,
+      "valid_brief": false,
+      "fields": {
+        "audience": true,
+        "tone": true,
+        "style_references": false,
+        "duration_s": true,
+        "aspect_ratio": true,
+        "characters": true,
+        "must_have": false,
+        "must_avoid": false
+      },
+      "fields_matched": 5,
+      "open_fields": 2,
+      "ideal_questions": 2,
+      "questions": 10,
+      "unnecessary_questions": 10,
+      "reasks": 9,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 21,
+      "ledger_calls": 21,
+      "repair_calls": 0,
+      "input_tokens": 7554,
+      "output_tokens": 1438,
+      "model_seconds": 46.939,
+      "wall_seconds": 47.211,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A 2-minute 16:9 documentary-style piece for history students about the Apollo 11 landing, inspiring tone, with an archival-photo look; the characters are Neil Armstrong and Buzz Aldrin.",
+        "audience": "history students",
+        "tone": "inspiring",
+        "style_references": null,
+        "duration_s": 120,
+        "aspect_ratio": "16:9",
+        "characters": [
+          {
+            "name": "Neil Armstrong",
+            "description": "astronaut"
+          },
+          {
+            "name": "Buzz Aldrin",
+            "description": "astronaut"
+          }
+        ],
+        "must_have": [
+          "archival-photo look"
+        ],
+        "must_avoid": null
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "style_references",
+          "question": "What style references, artists, films, or genres should we draw on for the archival-photo look?",
+          "answer": "documentary, archival photos",
+          "unnecessary": true,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "style_references",
+          "question": "What style references, films, or genres should we draw on for the archival-photo look?",
+          "answer": "documentary, archival photos",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "style_references",
+          "question": "What style references, films, or artists should we draw inspiration from for the archival-photo look?",
+          "answer": "documentary, archival photos",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 4,
+          "field": "style_references",
+          "question": "What style references, films, or visual artists should we draw inspiration from for the archival-photo look?",
+          "answer": "documentary, archival photos",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 5,
+          "field": "style_references",
+          "question": "What style references, films, or genres should we draw on for the archival-photo look?",
+          "answer": "documentary, archival photos",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 6,
+          "field": "style_references",
+          "question": "What style references, artists, films, or genres should we draw on for the archival-photo look?",
+          "answer": "documentary, archival photos",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 7,
+          "field": "style_references",
+          "question": "What style references, artists, films, or genres should we draw on for the archival-photo look?",
+          "answer": "documentary, archival photos",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 8,
+          "field": "style_references",
+          "question": "What style references, films, or artists should we draw inspiration from for the archival-photo look?",
+          "answer": "documentary, archival photos",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 9,
+          "field": "style_references",
+          "question": "What visual styles, films, or artists should we draw inspiration from for the archival-photo look?",
+          "answer": "documentary, archival photos",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 10,
+          "field": "style_references",
+          "question": "What style references, films, or genres should we draw on for the archival-photo look?",
+          "answer": "documentary, archival photos",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b24-apollo"
+    },
+    {
+      "id": "b25-jewellery-loop",
+      "outcome": "incomplete",
+      "error": null,
+      "valid_brief": false,
+      "fields": {
+        "audience": true,
+        "tone": true,
+        "style_references": false,
+        "duration_s": true,
+        "aspect_ratio": true,
+        "characters": false,
+        "must_have": false,
+        "must_avoid": false
+      },
+      "fields_matched": 4,
+      "open_fields": 2,
+      "ideal_questions": 2,
+      "questions": 10,
+      "unnecessary_questions": 10,
+      "reasks": 9,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 21,
+      "ledger_calls": 21,
+      "repair_calls": 0,
+      "input_tokens": 7163,
+      "output_tokens": 1096,
+      "model_seconds": 30.902,
+      "wall_seconds": 31.176,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A square 10-second loop for a jewellery brand, elegant, minimalist white-studio look, for women aged 30 to 50, no people in it.",
+        "audience": "women aged 30 to 50",
+        "tone": "elegant",
+        "style_references": null,
+        "duration_s": 10,
+        "aspect_ratio": "1:1",
+        "characters": null,
+        "must_have": [
+          "jewellery brand"
+        ],
+        "must_avoid": [
+          "people"
+        ]
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the look?",
+          "answer": "minimalist white studio",
+          "unnecessary": true,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "style_references",
+          "question": "What style references, artists, films, or genres should we draw inspiration from for the visual style?",
+          "answer": "minimalist white studio",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the style references?",
+          "answer": "minimalist white studio",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 4,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the look?",
+          "answer": "minimalist white studio",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 5,
+          "field": "style_references",
+          "question": "What style references, artists, films, or genres should we draw inspiration from for the visual style?",
+          "answer": "minimalist white studio",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 6,
+          "field": "style_references",
+          "question": "What style references, artists, films, or genres should we draw inspiration from for the visual style?",
+          "answer": "minimalist white studio",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 7,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the style references?",
+          "answer": "minimalist white studio",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 8,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the look?",
+          "answer": "minimalist white studio",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 9,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the style references?",
+          "answer": "minimalist white studio",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 10,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the look?",
+          "answer": "minimalist white studio",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b25-jewellery-loop"
+    },
+    {
+      "id": "b26-startup-recruiting",
+      "outcome": "complete",
+      "error": null,
+      "valid_brief": true,
+      "fields": {
+        "audience": true,
+        "tone": true,
+        "style_references": true,
+        "duration_s": true,
+        "aspect_ratio": true,
+        "characters": true,
+        "must_have": true,
+        "must_avoid": true
+      },
+      "fields_matched": 8,
+      "open_fields": 1,
+      "ideal_questions": 1,
+      "questions": 1,
+      "unnecessary_questions": 0,
+      "reasks": 0,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 3,
+      "ledger_calls": 3,
+      "repair_calls": 0,
+      "input_tokens": 1016,
+      "output_tokens": 229,
+      "model_seconds": 5.473,
+      "wall_seconds": 5.51,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A 40-second 9:16 recruiting video for our tech startup, energetic, for software engineers, in a bright modern-office style, featuring our CTO Dana (short grey hair, glasses). It must show the team lunch.",
+        "audience": "software engineers",
+        "tone": "energetic",
+        "style_references": [
+          "bright modern-office style"
+        ],
+        "duration_s": 40,
+        "aspect_ratio": "9:16",
+        "characters": [
+          {
+            "name": "Dana",
+            "description": "CTO, short grey hair, glasses"
+          }
+        ],
+        "must_have": [
+          "show the team lunch"
+        ],
+        "must_avoid": [
+          "screens with code"
+        ]
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "must_avoid",
+          "question": "Are there any specific elements or visuals you'd like to avoid in the video?",
+          "answer": "Don't show any screens with code, it's confidential.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b26-startup-recruiting"
+    },
+    {
+      "id": "b27-complete-fox",
+      "outcome": "complete",
+      "error": null,
+      "valid_brief": true,
+      "fields": {
+        "audience": true,
+        "tone": true,
+        "style_references": true,
+        "duration_s": true,
+        "aspect_ratio": true,
+        "characters": true,
+        "must_have": true,
+        "must_avoid": true
+      },
+      "fields_matched": 8,
+      "open_fields": 0,
+      "ideal_questions": 0,
+      "questions": 0,
+      "unnecessary_questions": 0,
+      "reasks": 0,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 1,
+      "ledger_calls": 1,
+      "repair_calls": 0,
+      "input_tokens": 277,
+      "output_tokens": 116,
+      "model_seconds": 2.697,
+      "wall_seconds": 2.71,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A 30-second, 16:9, playful Ghibli-style short for kids aged 6-9 about Pip, a small red fox with a blue scarf, in a snowy forest; nothing scary.",
+        "audience": "kids aged 6-9",
+        "tone": "playful",
+        "style_references": [
+          "Ghibli-style"
+        ],
+        "duration_s": 30,
+        "aspect_ratio": "16:9",
+        "characters": [
+          {
+            "name": "Pip",
+            "description": "a small red fox with a blue scarf"
+          }
+        ],
+        "must_have": [
+          "snowy forest"
+        ],
+        "must_avoid": [
+          "nothing scary"
+        ]
+      },
+      "transcript": [],
+      "run_id": "eval-24dd7a69-b27-complete-fox"
+    },
+    {
+      "id": "b28-complete-heron",
+      "outcome": "complete",
+      "error": null,
+      "valid_brief": true,
+      "fields": {
+        "audience": true,
+        "tone": true,
+        "style_references": true,
+        "duration_s": true,
+        "aspect_ratio": true,
+        "characters": true,
+        "must_have": true,
+        "must_avoid": true
+      },
+      "fields_matched": 8,
+      "open_fields": 0,
+      "ideal_questions": 0,
+      "questions": 0,
+      "unnecessary_questions": 0,
+      "reasks": 0,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 1,
+      "ledger_calls": 1,
+      "repair_calls": 0,
+      "input_tokens": 280,
+      "output_tokens": 101,
+      "model_seconds": 2.403,
+      "wall_seconds": 2.419,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A 90-second 16:9 nature short for adults, calm and meditative, in the style of Planet Earth, featuring a lone grey heron called Grey; it must show a waterfall and avoid any music with lyrics.",
+        "audience": "adults",
+        "tone": "calm and meditative",
+        "style_references": [
+          "Planet Earth"
+        ],
+        "duration_s": 90,
+        "aspect_ratio": "16:9",
+        "characters": [
+          {
+            "name": "Grey",
+            "description": "lone grey heron"
+          }
+        ],
+        "must_have": [
+          "waterfall"
+        ],
+        "must_avoid": [
+          "music with lyrics"
+        ]
+      },
+      "transcript": [],
+      "run_id": "eval-24dd7a69-b28-complete-heron"
+    },
+    {
+      "id": "b29-funny-printer",
+      "outcome": "incomplete",
+      "error": null,
+      "valid_brief": false,
+      "fields": {
+        "audience": true,
+        "tone": true,
+        "style_references": false,
+        "duration_s": true,
+        "aspect_ratio": true,
+        "characters": false,
+        "must_have": false,
+        "must_avoid": false
+      },
+      "fields_matched": 4,
+      "open_fields": 6,
+      "ideal_questions": 5,
+      "questions": 10,
+      "unnecessary_questions": 8,
+      "reasks": 8,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 21,
+      "ledger_calls": 21,
+      "repair_calls": 0,
+      "input_tokens": 6157,
+      "output_tokens": 986,
+      "model_seconds": 23.377,
+      "wall_seconds": 23.629,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "Make a funny 30-second video.",
+        "audience": "office workers",
+        "tone": "funny",
+        "style_references": null,
+        "duration_s": 30,
+        "aspect_ratio": "1:1",
+        "characters": null,
+        "must_have": null,
+        "must_avoid": null
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "audience",
+          "question": "Who is the video intended for?",
+          "answer": "Office workers, and it should be square for LinkedIn.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "style_references",
+          "question": "What kinds of visual styles, artists, or movies should we draw inspiration from for the funny tone?",
+          "answer": "No preference, you pick.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from to make the video funnier?",
+          "answer": "No preference, you pick.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 4,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from to make the video funny?",
+          "answer": "No preference, you pick.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 5,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from to make the video funny?",
+          "answer": "No preference, you pick.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 6,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from to make the video funny?",
+          "answer": "No preference, you pick.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 7,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the funny tone?",
+          "answer": "No preference, you pick.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 8,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the funny tone?",
+          "answer": "No preference, you pick.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 9,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from to make the video funny?",
+          "answer": "No preference, you pick.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 10,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from to make the video funnier?",
+          "answer": "No preference, you pick.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b29-funny-printer"
+    },
+    {
+      "id": "b30-bees-too-long",
+      "outcome": "incomplete",
+      "error": null,
+      "valid_brief": false,
+      "fields": {
+        "audience": true,
+        "tone": true,
+        "style_references": false,
+        "duration_s": false,
+        "aspect_ratio": true,
+        "characters": false,
+        "must_have": false,
+        "must_avoid": false
+      },
+      "fields_matched": 3,
+      "open_fields": 6,
+      "ideal_questions": 6,
+      "questions": 10,
+      "unnecessary_questions": 9,
+      "reasks": 8,
+      "reasks_after_invalid": 0,
+      "stage_model_calls": 21,
+      "ledger_calls": 21,
+      "repair_calls": 0,
+      "input_tokens": 6156,
+      "output_tokens": 960,
+      "model_seconds": 23.025,
+      "wall_seconds": 23.284,
+      "dollars": "0",
+      "cost_complete": true,
+      "defaulted": [],
+      "draft": {
+        "request": "A 5-minute documentary about bees for a school class.",
+        "audience": "school class",
+        "tone": "fascinated and upbeat",
+        "style_references": null,
+        "duration_s": 300,
+        "aspect_ratio": "16:9",
+        "characters": null,
+        "must_have": null,
+        "must_avoid": null
+      },
+      "transcript": [
+        {
+          "number": 1,
+          "field": "tone",
+          "question": "What tone should the documentary have\u2014for example, educational, inspirational, or serious?",
+          "answer": "Fascinated and upbeat.",
+          "unnecessary": false,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 2,
+          "field": "tone",
+          "question": "What tone should the documentary have? (e.g., educational, inspiring, serious, fun)",
+          "answer": "Fascinated and upbeat.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 3,
+          "field": "tone",
+          "question": "What tone should the documentary have? (e.g., educational, inspiring, serious, fun)",
+          "answer": "Fascinated and upbeat.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 4,
+          "field": "tone",
+          "question": "What tone should the documentary have? (e.g., serious, informative, engaging, playful)",
+          "answer": "Fascinated and upbeat.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 5,
+          "field": "tone",
+          "question": "What tone should the documentary have? (e.g., educational, inspiring, serious, playful)",
+          "answer": "Fascinated and upbeat.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 6,
+          "field": "tone",
+          "question": "What tone should the documentary have? (e.g., educational, inspiring, serious, fun)",
+          "answer": "Fascinated and upbeat.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 7,
+          "field": "tone",
+          "question": "What tone should the documentary have? (e.g., educational, engaging, emotional, or inspiring)",
+          "answer": "Fascinated and upbeat.",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 8,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the bee documentary?",
+          "answer": "documentary",
+          "unnecessary": true,
+          "reask": false,
+          "after_invalid": false
+        },
+        {
+          "number": 9,
+          "field": "style_references",
+          "question": "What visual styles, artists, films, or genres should we draw inspiration from for the bee documentary?",
+          "answer": "documentary",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        },
+        {
+          "number": 10,
+          "field": "style_references",
+          "question": "What visual styles, films, or artists should we draw inspiration from for the bee documentary?",
+          "answer": "documentary",
+          "unnecessary": true,
+          "reask": true,
+          "after_invalid": false
+        }
+      ],
+      "run_id": "eval-24dd7a69-b30-bees-too-long"
+    }
+  ],
+  "notes": []
+}

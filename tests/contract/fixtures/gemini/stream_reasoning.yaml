@@ -1,0 +1,168 @@
+version: 1
+provider: gemini
+scenario: stream_reasoning
+source: authored-from-docs
+notes: Streamed thought summary then the signed functionCall in the final chunk with finishReason (https://aistudio.google.com/docs/thinking.md?generate-content=true
+  streaming summaries, https://aistudio.google.com/docs/thought-signatures.md?generate-content=true).
+interactions:
+- request:
+    body:
+      contents:
+      - parts:
+        - text: 'Think it through, then use the tool: what''s the weather in Paris?'
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant. Use tools when they help.
+        role: user
+      tools:
+      - functionDeclarations:
+        - description: Get the current weather for a city.
+          name: get_weather
+          parameters_json_schema:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+      generationConfig:
+        maxOutputTokens: 4096
+        thinkingConfig:
+          include_thoughts: true
+          thinking_level: MEDIUM
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    status: 200
+    headers:
+      content-type: text/event-stream
+      x-gemini-service-tier: standard
+    sse:
+    - data:
+        candidates:
+        - content:
+            parts:
+            - text: '**Checking the weather in Paris**
+
+
+                The user wants the current weather in Paris. I have a get_weather tool that takes a city,
+                so I''ll call it with Paris.'
+              thought: true
+            role: model
+          index: 0
+        usageMetadata:
+          promptTokenCount: 58
+          totalTokenCount: 154
+          promptTokensDetails:
+          - modality: TEXT
+            tokenCount: 58
+          thoughtsTokenCount: 96
+        modelVersion: gemini-3.5-flash-lite
+        responseId: GWcNffml19-_0HM55a8xiA
+    - data:
+        candidates:
+        - content:
+            parts:
+            - functionCall:
+                name: get_weather
+                args:
+                  city: Paris
+                id: b8c5d2e7
+              thoughtSignature: Cl8BhIUSYAP2Yug6pU5YGMrCV2VjOQRbGao9IUh/YKytTWqZopk7SSCvk/9xcSJizWHlzOKBzA9l3z3N9w9u6FLFzWCrDmF/Hr5PIHgrIpBfgzfrtacchAhIuCzr2EfRdBZn
+            role: model
+          index: 0
+          finishReason: STOP
+        usageMetadata:
+          promptTokenCount: 58
+          candidatesTokenCount: 15
+          totalTokenCount: 169
+          promptTokensDetails:
+          - modality: TEXT
+            tokenCount: 58
+          thoughtsTokenCount: 96
+        modelVersion: gemini-3.5-flash-lite
+        responseId: GWcNffml19-_0HM55a8xiA
+  authored: true
+- request:
+    body:
+      contents:
+      - parts:
+        - text: 'Think it through, then use the tool: what''s the weather in Paris?'
+        role: user
+      - parts:
+        - text: '**Checking the weather in Paris**
+
+
+            The user wants the current weather in Paris. I have a get_weather tool that takes a city,
+            so I''ll call it with Paris.'
+          thought: true
+        - functionCall:
+            id: b8c5d2e7
+            args:
+              city: Paris
+            name: get_weather
+          thoughtSignature: Cl8BhIUSYAP2Yug6pU5YGMrCV2VjOQRbGao9IUh_YKytTWqZopk7SSCvk_9xcSJizWHlzOKBzA9l3z3N9w9u6FLFzWCrDmF_Hr5PIHgrIpBfgzfrtacchAhIuCzr2EfRdBZn
+        role: model
+      - parts:
+        - functionResponse:
+            id: b8c5d2e7
+            name: get_weather
+            response:
+              output: 18°C and sunny
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant. Use tools when they help.
+        role: user
+      tools:
+      - functionDeclarations:
+        - description: Get the current weather for a city.
+          name: get_weather
+          parameters_json_schema:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+      generationConfig:
+        maxOutputTokens: 4096
+        thinkingConfig:
+          include_thoughts: true
+          thinking_level: MEDIUM
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    body:
+      candidates:
+      - content:
+          parts:
+          - text: It's 18°C and sunny in Paris.
+            thoughtSignature: Cl8B4NpFThGWuJT0iaf2L6VKLKk2P7M1f+E7foWu+kHe6mCJUIhiL8lAI0beegTjaAVVqI7gnfP+wW/k90twuGIpMA==
+          role: model
+        finishReason: STOP
+        index: 0
+      usageMetadata:
+        promptTokenCount: 201
+        candidatesTokenCount: 11
+        totalTokenCount: 250
+        promptTokensDetails:
+        - modality: TEXT
+          tokenCount: 201
+        thoughtsTokenCount: 38
+      modelVersion: gemini-3.5-flash-lite
+      responseId: 7hBgBm2XCxrRcA3bdtUvJg
+    status: 200
+    headers:
+      content-type: application/json; charset=UTF-8
+      x-gemini-service-tier: standard
+  authored: true

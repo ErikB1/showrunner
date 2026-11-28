@@ -1,0 +1,42 @@
+version: 1
+provider: anthropic
+scenario: error_bad_request
+source: authored-from-docs
+notes: 'Authored from docs (no API key; never recorded). Request captured from the adapter, checked against
+  the API reference. ILLUSTRATIVE: the response uses the documented 400 code request_body_encoding_invalid
+  (https://platform.claude.com/docs/en/api/messages/create, error codes; SDK _error_classes.py; message
+  = the SDK class docstring) to exercise ''an unrecognised 400 code maps to BadRequestError''. This request
+  cannot actually produce it (the SDK sends no Content-Encoding). Error shape from https://platform.claude.com/docs/en/api/errors'
+interactions:
+- request:
+    body:
+      max_tokens: 256
+      messages:
+      - role: user
+        content:
+        - type: text
+          text: 'Reply with exactly the word: pong'
+      model: claude-haiku-5-5
+      system:
+      - type: text
+        text: You are a concise assistant.
+    method: POST
+    url: https://api.anthropic.com/v1/messages
+    headers:
+      accept: application/json
+      content-type: application/json
+      anthropic-version: '2026-10-21'
+  response:
+    body:
+      type: error
+      error:
+        type: invalid_request_error
+        message: The request body is not valid for its Content-Encoding.
+        details:
+          error_code: request_body_encoding_invalid
+      request_id: req_011CTt5znCpk5bXq5tGblbDK
+    status: 400
+    headers:
+      content-type: application/json
+      request-id: req_011CTt5znCpk5bXq5tGblbDK
+  authored: true

@@ -1,0 +1,76 @@
+version: 1
+provider: gemini
+scenario: tool_choice_required
+source: authored-from-docs
+notes: 'mode ANY: ''constrained to always predicting a function call'' (https://aistudio.google.com/api-reference/generate-content).'
+interactions:
+- request:
+    body:
+      contents:
+      - parts:
+        - text: Say hello.
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant. Use tools when they help.
+        role: user
+      tools:
+      - functionDeclarations:
+        - description: Get the current weather for a city.
+          name: get_weather
+          parameters_json_schema:
+            type: object
+            properties:
+              city:
+                type: string
+                description: City name, e.g. Paris
+            required:
+            - city
+        - description: Return a photo of the named paint swatch.
+          name: get_swatch
+          parameters_json_schema:
+            type: object
+            properties:
+              name:
+                type: string
+                description: Swatch name
+            required:
+            - name
+      toolConfig:
+        functionCallingConfig:
+          mode: ANY
+      generationConfig:
+        maxOutputTokens: 512
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    body:
+      candidates:
+      - content:
+          parts:
+          - functionCall:
+              name: get_swatch
+              args:
+                name: hello
+              id: 6a0e5b39
+            thoughtSignature: Cl8BO1xnnnn1nJTDfxlZVx0N7r/N+jD7+/PY0v6yaRdzCMiRI/lSd/nbRcbEDK3TT9CzA4LA743nvpEuDyhM42mUsOm6t8XkgkdJbI7KjKE6sLAI7pq9OfM1Ie5sH0Hwn++e
+          role: model
+        finishReason: STOP
+        index: 0
+      usageMetadata:
+        promptTokenCount: 72
+        candidatesTokenCount: 15
+        totalTokenCount: 87
+        promptTokensDetails:
+        - modality: TEXT
+          tokenCount: 72
+      modelVersion: gemini-3.5-flash-lite
+      responseId: Oc33n9aJEzeZ3L9CIIBYZA
+    status: 200
+    headers:
+      content-type: application/json; charset=UTF-8
+      x-gemini-service-tier: standard
+  authored: true

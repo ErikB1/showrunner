@@ -1,0 +1,1740 @@
+{
+ "name": "keyframe-pairwise",
+ "version": 1,
+ "created": "2026-11-27",
+ "source": {
+  "keyframes_report": "evals/reports/keyframes-ollama-qwen3-8b-2026-11-27.json",
+  "report_date": "2026-11-27 16:58 UTC",
+  "pool": "evals.labelset_build pool + rescore output (scratch)",
+  "store": [
+   "batch-a/eval-images/artifacts"
+  ]
+ },
+ "versions": {
+  "A": "no gate: the first candidate of attempt 1",
+  "B": "aesthetic ranking, no gate: the attempt-1 candidate with the higher aesthetic score",
+  "C": "the gate: the keyframe it accepted after its retries"
+ },
+ "shots": [
+  {
+   "case": "b01-vague-fox",
+   "shot": "sc01-sh01",
+   "prompt": "A small red fox with a blue scarf walks through a snowy forest, surrounded by soft pastel trees and magical light. The scene is warm and whimsical, with light snowflakes falling gently around Pip.",
+   "characters": [
+    {
+     "name": "Pip",
+     "reference": "ed752eb17a430b53c6269298d97759f0e03249062c76c1879f52d563ed5cc441"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "a1cfaaa64ac74222e98ea133723a710b91616e93c946ccd91a85b3d951dbe0ec",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.318755,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "53c27e3b239d7c97d1bd7e6af70c203a9702445183d65f475ff64dfee423ab01",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 6.381625,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "53c27e3b239d7c97d1bd7e6af70c203a9702445183d65f475ff64dfee423ab01",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 6.381625,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b01-vague-fox",
+   "shot": "sc01-sh02",
+   "prompt": "A close-up of Pip's round, expressive eyes, filled with curiosity, as he pauses in the snow. Soft pastel light glows around him, reflecting the magical atmosphere of the forest.",
+   "characters": [
+    {
+     "name": "Pip",
+     "reference": "ed752eb17a430b53c6269298d97759f0e03249062c76c1879f52d563ed5cc441"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "255425f51ad916e325fc506c53f58bf990fb36cb48f23bd2465abb888f5f9f4b",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.722672,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "255425f51ad916e325fc506c53f58bf990fb36cb48f23bd2465abb888f5f9f4b",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.722672,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "255425f51ad916e325fc506c53f58bf990fb36cb48f23bd2465abb888f5f9f4b",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.722672,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b01-vague-fox",
+   "shot": "sc02-sh01",
+   "prompt": "A small red fox with a blue scarf looks towards a glowing wrapped present in the snow, soft pastel lighting, snowflakes in the air, magical sparkle effect",
+   "characters": [
+    {
+     "name": "Pip",
+     "reference": "ed752eb17a430b53c6269298d97759f0e03249062c76c1879f52d563ed5cc441"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "e8497e7a9559884f3020fa144bc1afd6e5ee752e2e387c3a4dabb414153c3896",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.230154,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "e8497e7a9559884f3020fa144bc1afd6e5ee752e2e387c3a4dabb414153c3896",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.230154,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "7a788dfaf757c3510ec859df22af0eb5040a1a700bb457d47fe2cca61cb6b061",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.956602,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b01-vague-fox",
+   "shot": "sc02-sh02",
+   "prompt": "A close-up of Pip's wide eyes as snowflakes fall around him, soft light reflecting on the snow, pastel tones, magical shimmer effect",
+   "characters": [
+    {
+     "name": "Pip",
+     "reference": "ed752eb17a430b53c6269298d97759f0e03249062c76c1879f52d563ed5cc441"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "e365dde3a65465e3d4f974d61354fd01f810c5eb80f4337fcc0584d7e360c7fd",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.308599,
+     "gate_passed": false
+    },
+    "B": {
+     "digest": "f503ddff24d52f01d4189f2e1d16f64966230d36f9e17557728bb21ab7a40e60",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 6.621994,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "f503ddff24d52f01d4189f2e1d16f64966230d36f9e17557728bb21ab7a40e60",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 6.621994,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b01-vague-fox",
+   "shot": "sc03-sh01",
+   "prompt": "A small red fox with a blue scarf approaches a wrapped present in a snowy forest, soft pastel lighting, snowflakes swirling around, magical sparkle effect",
+   "characters": [
+    {
+     "name": "Pip",
+     "reference": "ed752eb17a430b53c6269298d97759f0e03249062c76c1879f52d563ed5cc441"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "34831dff66085cf4a9d2eb86b556ae4cc2699f9ac9ac6d745e17295175039f49",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.731358,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "34831dff66085cf4a9d2eb86b556ae4cc2699f9ac9ac6d745e17295175039f49",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.731358,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "34831dff66085cf4a9d2eb86b556ae4cc2699f9ac9ac6d745e17295175039f49",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.731358,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b01-vague-fox",
+   "shot": "sc03-sh02",
+   "prompt": "Pip tosses a snowball into the air in a magical snowy forest, the snowflakes scatter with a warm glow, pastel colors, soft lighting, whimsical atmosphere",
+   "characters": [
+    {
+     "name": "Pip",
+     "reference": "ed752eb17a430b53c6269298d97759f0e03249062c76c1879f52d563ed5cc441"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "fa3d2f10dd4464bf40a39b5be52906c44d8edc2bc36987da59c16ba06b27fd99",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.731253,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "fa3d2f10dd4464bf40a39b5be52906c44d8edc2bc36987da59c16ba06b27fd99",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.731253,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "fa3d2f10dd4464bf40a39b5be52906c44d8edc2bc36987da59c16ba06b27fd99",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.731253,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b02-vague-bakery",
+   "shot": "sc01-sh01",
+   "prompt": "Soft morning light spills through a blue front door, casting warm pastel shadows on a wooden floor in a symmetrical composition. The baker is in the background, balancing a tray of pastries with a warm expression.",
+   "characters": [
+    {
+     "name": "Baker",
+     "reference": "5cdb250320b8c8d66840aad5f8c9c4a8e99a1eaaf6cbcb42c1e5dddc1011df5f"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "4e3ae673186fc6fb18706dccbf4cf13b51bebeebfd11cd3075a9d6a77040bf5e",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.995538,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "4e3ae673186fc6fb18706dccbf4cf13b51bebeebfd11cd3075a9d6a77040bf5e",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.995538,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "4e3ae673186fc6fb18706dccbf4cf13b51bebeebfd11cd3075a9d6a77040bf5e",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.995538,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b02-vague-bakery",
+   "shot": "sc02-sh01",
+   "prompt": "A wide shot of a rustic wooden table with a tray of golden croissants, flaky layers visible through a slice, symmetrical composition, warm pastel lighting, customer entering through a blue door, baker pausing at the counter",
+   "characters": [
+    {
+     "name": "Baker",
+     "reference": "5cdb250320b8c8d66840aad5f8c9c4a8e99a1eaaf6cbcb42c1e5dddc1011df5f"
+    },
+    {
+     "name": "Customer",
+     "reference": "f126b76296149027a18c7b41747160f14aa0d2fcf7bab7cb0a6f678654409093"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "12f9ff538a6a079cae13ed16287678b505abf97008e9b441fd7b6898e78f9ce2",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.230694,
+     "gate_passed": false
+    },
+    "B": {
+     "digest": "e0080cf6f639a63d7dfec83ac9d124958b76bf1f825655e53a67b34ef605edb3",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 6.366266,
+     "gate_passed": false
+    },
+    "C": {
+     "digest": "e0080cf6f639a63d7dfec83ac9d124958b76bf1f825655e53a67b34ef605edb3",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 6.366266,
+     "gate_passed": false
+    }
+   }
+  },
+  {
+   "case": "b02-vague-bakery",
+   "shot": "sc03-sh01",
+   "prompt": "A close-up of the baker handing a golden croissant to the customer, symmetrical framing, pastel lighting, warm tones, soft shadows, bakery setting",
+   "characters": [
+    {
+     "name": "Baker",
+     "reference": "5cdb250320b8c8d66840aad5f8c9c4a8e99a1eaaf6cbcb42c1e5dddc1011df5f"
+    },
+    {
+     "name": "Customer",
+     "reference": "f126b76296149027a18c7b41747160f14aa0d2fcf7bab7cb0a6f678654409093"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "af37a0322fe156d129f23ec61dd5b0f7eeb5b03dd7749276b60ae32d69600f63",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.364638,
+     "gate_passed": false
+    },
+    "B": {
+     "digest": "57d9a1c44c52ca9f73ae2da3377dabcd09566cab8814aa3a23876c663e6a0386",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 6.613779,
+     "gate_passed": false
+    },
+    "C": {
+     "digest": "af37a0322fe156d129f23ec61dd5b0f7eeb5b03dd7749276b60ae32d69600f63",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.364638,
+     "gate_passed": false
+    }
+   }
+  },
+  {
+   "case": "b03-vague-saving",
+   "shot": "sc01-sh01",
+   "prompt": "A cartoon piggy bank named Penny sits on a cluttered table in a messy room. Coins and small items are scattered around it. Bright, playful lighting with soft shadows.",
+   "characters": [
+    {
+     "name": "Penny",
+     "reference": "5594009060b165a0f64cc9f71558862ae58b662edddcd043d33bfcf398082b3b"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "07205e3289cfe5fa673a3153e28253d02b3ad355d369463c467f676744374aa0",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.93979,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "07205e3289cfe5fa673a3153e28253d02b3ad355d369463c467f676744374aa0",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.93979,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "07205e3289cfe5fa673a3153e28253d02b3ad355d369463c467f676744374aa0",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.93979,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b03-vague-saving",
+   "shot": "sc01-sh02",
+   "prompt": "Close-up of Penny's face, showing its annoyed expression. The camera slowly zooms in from a medium shot. Playful lighting with vibrant colors.",
+   "characters": [
+    {
+     "name": "Penny",
+     "reference": "5594009060b165a0f64cc9f71558862ae58b662edddcd043d33bfcf398082b3b"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "944833e4f530b83edf9a0dbbce35b1e69fcda631de6a0be2a10d1dfb2d0f82fe",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.414189,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "944833e4f530b83edf9a0dbbce35b1e69fcda631de6a0be2a10d1dfb2d0f82fe",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.414189,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "944833e4f530b83edf9a0dbbce35b1e69fcda631de6a0be2a10d1dfb2d0f82fe",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.414189,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b03-vague-saving",
+   "shot": "sc01-sh03",
+   "prompt": "Close-up of Penny's mouth, slightly open with a rolling eye. Background is a cluttered table. Bright, vibrant lighting.",
+   "characters": [
+    {
+     "name": "Penny",
+     "reference": "5594009060b165a0f64cc9f71558862ae58b662edddcd043d33bfcf398082b3b"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "3828205004313b7159ed4250e5d61f676aefb35d246fbd70b3f8a68b45cd0278",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.416942,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "0a44513f26ba2d5e39bc14830c87b4765abb0c8216c3961378c380ab7a44f5db",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.562626,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "0a44513f26ba2d5e39bc14830c87b4765abb0c8216c3961378c380ab7a44f5db",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.562626,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b03-vague-saving",
+   "shot": "sc02-sh01",
+   "prompt": "A cartoon piggy bank named Penny with a red roof and black eyes sits on a cluttered room floor. Coins fall into its mouth, bouncing with playful sound effects. Bright yellow body, dynamic motion.",
+   "characters": [
+    {
+     "name": "Penny",
+     "reference": "5594009060b165a0f64cc9f71558862ae58b662edddcd043d33bfcf398082b3b"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "1e8681512eb16b714c39c0e434ebe7b93e623e57b050eaa7b10776b2cb04da19",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.532369,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "ff1c611e5aea2f4e1f3e4bf73e4ca7d4e9c3ee0d3705f0253a9a77d1baaa0aab",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.740458,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "ff1c611e5aea2f4e1f3e4bf73e4ca7d4e9c3ee0d3705f0253a9a77d1baaa0aab",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.740458,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b03-vague-saving",
+   "shot": "sc02-sh02",
+   "prompt": "Close-up of Penny’s mouth with coins inside, a progress bar filling from left to right. Bright, playful colors, smooth motion graphics.",
+   "characters": [
+    {
+     "name": "Penny",
+     "reference": "5594009060b165a0f64cc9f71558862ae58b662edddcd043d33bfcf398082b3b"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "8e44c3270010ec07c630de4aedd76c343db5cbcba80990effe35ab8bc1a83a5d",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.043802,
+     "gate_passed": false
+    },
+    "B": {
+     "digest": "8e44c3270010ec07c630de4aedd76c343db5cbcba80990effe35ab8bc1a83a5d",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.043802,
+     "gate_passed": false
+    },
+    "C": {
+     "digest": "a063808a30890b23bd11fdaaf6c2f85789669f2a87863588e498c09406a9eb8e",
+     "attempt": 2,
+     "candidate": 1,
+     "aesthetic": 5.070714,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b03-vague-saving",
+   "shot": "sc02-sh03",
+   "prompt": "Penny bounces back upright after being knocked over, coins falling into its mouth. Bright and dynamic, with motion blur and playful sound cues.",
+   "characters": [
+    {
+     "name": "Penny",
+     "reference": "5594009060b165a0f64cc9f71558862ae58b662edddcd043d33bfcf398082b3b"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "1c03fa9b0cb6b4569179d709c1859656099cc6e56568bfde43c9601ae067581b",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.502469,
+     "gate_passed": false
+    },
+    "B": {
+     "digest": "1c03fa9b0cb6b4569179d709c1859656099cc6e56568bfde43c9601ae067581b",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.502469,
+     "gate_passed": false
+    },
+    "C": {
+     "digest": "ff794351aca31f9f05159c25dbda28191bd84dde33f7011d5b41b141b886f455",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.183884,
+     "gate_passed": false
+    }
+   }
+  },
+  {
+   "case": "b03-vague-saving",
+   "shot": "sc03-sh01",
+   "prompt": "A cartoon piggy bank (Penny) is knocked over by a small toy, but bounces back to a standing position on a colorful, playful floor with light bouncing effect",
+   "characters": [
+    {
+     "name": "Penny",
+     "reference": "5594009060b165a0f64cc9f71558862ae58b662edddcd043d33bfcf398082b3b"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "fce5fa41e61547451bc7c7edc4821fe471e0eac83ba2d3db7b454d377070310f",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.460292,
+     "gate_passed": false
+    },
+    "B": {
+     "digest": "fe592919e487d27c52c61b5ad03f4101d7575297e204a0fa181e65a8fac7696f",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.653648,
+     "gate_passed": false
+    },
+    "C": {
+     "digest": "9f971f921229406729edfeb44cdaa83aafbaec09e81c2f24ca39c47b8689edf5",
+     "attempt": 2,
+     "candidate": 1,
+     "aesthetic": 5.625157,
+     "gate_passed": false
+    }
+   }
+  },
+  {
+   "case": "b03-vague-saving",
+   "shot": "sc03-sh02",
+   "prompt": "Coins fall into Penny's mouth while she stands upright, surrounded by playful confetti and bouncing coins in the air",
+   "characters": [
+    {
+     "name": "Penny",
+     "reference": "5594009060b165a0f64cc9f71558862ae58b662edddcd043d33bfcf398082b3b"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "715c14f2ca72d0ef2f40f0928db586c43b22a6c856f1713fbeb126fef7b9dfb4",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.493218,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "715c14f2ca72d0ef2f40f0928db586c43b22a6c856f1713fbeb126fef7b9dfb4",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.493218,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "715c14f2ca72d0ef2f40f0928db586c43b22a6c856f1713fbeb126fef7b9dfb4",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.493218,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b03-vague-saving",
+   "shot": "sc03-sh03",
+   "prompt": "Close-up of Penny's determined face and shiny body, with a small celebratory sound effect visual",
+   "characters": [
+    {
+     "name": "Penny",
+     "reference": "5594009060b165a0f64cc9f71558862ae58b662edddcd043d33bfcf398082b3b"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "a67350c8a42af34d49b30499c8e4a3c324cec63c864c4338dababa8238918f81",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.347689,
+     "gate_passed": false
+    },
+    "B": {
+     "digest": "a67350c8a42af34d49b30499c8e4a3c324cec63c864c4338dababa8238918f81",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.347689,
+     "gate_passed": false
+    },
+    "C": {
+     "digest": "a67350c8a42af34d49b30499c8e4a3c324cec63c864c4338dababa8238918f81",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.347689,
+     "gate_passed": false
+    }
+   }
+  },
+  {
+   "case": "b03-vague-saving",
+   "shot": "sc04-sh01",
+   "prompt": "A bright yellow piggy bank with a red roof stands proudly in a sunny room, coins falling into its mouth and piling up around its base. Playful, bold colors with dynamic motion lines.",
+   "characters": [
+    {
+     "name": "Penny",
+     "reference": "5594009060b165a0f64cc9f71558862ae58b662edddcd043d33bfcf398082b3b"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "449ccce7bf439a45d78ddde28baf98c89858472babc424c3f7fe09a8599c2372",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.421525,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "42d13212e2a56105120898a15565b9ecb9c70268dc61519d732a081acb1077ee",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.476041,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "42d13212e2a56105120898a15565b9ecb9c70268dc61519d732a081acb1077ee",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.476041,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b03-vague-saving",
+   "shot": "sc04-sh02",
+   "prompt": "A progress bar fills from left to right across the frame as a cheerful sound effect plays, with the piggy bank at center, coins spilling out in a celebratory motion.",
+   "characters": [
+    {
+     "name": "Penny",
+     "reference": "5594009060b165a0f64cc9f71558862ae58b662edddcd043d33bfcf398082b3b"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "4a369bad1d0e81fe15def7c1e969429bd9147bfb14b5a2092b2bb33bfe686984",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.59655,
+     "gate_passed": false
+    },
+    "B": {
+     "digest": "742d0346f7342c789aa6a9988c16d1f1111a83f2fe62dac6f58b6b5ad92d82cc",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.692775,
+     "gate_passed": false
+    },
+    "C": {
+     "digest": "2f7a57fe804264db96e391d92d9f89770763b5a5b2bf8c8d8a50e0feb6851263",
+     "attempt": 2,
+     "candidate": 1,
+     "aesthetic": 5.665791,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b03-vague-saving",
+   "shot": "sc04-sh03",
+   "prompt": "A close-up of the piggy bank's face, showing a satisfied expression, with coins forming a small pile at its base. Bright, playful lighting and animated motion lines.",
+   "characters": [
+    {
+     "name": "Penny",
+     "reference": "5594009060b165a0f64cc9f71558862ae58b662edddcd043d33bfcf398082b3b"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "4e566c7260db29992325f7b647fbc14fb75b90b67489226903728614b053a3e7",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.715477,
+     "gate_passed": false
+    },
+    "B": {
+     "digest": "4e566c7260db29992325f7b647fbc14fb75b90b67489226903728614b053a3e7",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.715477,
+     "gate_passed": false
+    },
+    "C": {
+     "digest": "35ce47bdb70b4ef77f633a0e7be9f7ab4a51a9ac030b527f5d1417907457da7d",
+     "attempt": 2,
+     "candidate": 0,
+     "aesthetic": 5.382655,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b04-vague-music-video",
+   "shot": "sc01-sh01",
+   "prompt": "Mara in a yellow raincoat pedals down a long, empty road at dusk, the sky tinged with purple and orange, grainy 16mm film style, soft lighting, desaturated palette",
+   "characters": [
+    {
+     "name": "Mara",
+     "reference": "abc7491d4a5ff7f8e312e6d813d99a5807f5b300da53988e89318c653c6a7ac2"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "03c8858ea58fcd6d082c440ead7532ab4105f93af4b093aba9666f2d8ce90e74",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.941469,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "03c8858ea58fcd6d082c440ead7532ab4105f93af4b093aba9666f2d8ce90e74",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.941469,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "03c8858ea58fcd6d082c440ead7532ab4105f93af4b093aba9666f2d8ce90e74",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.941469,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b04-vague-music-video",
+   "shot": "sc01-sh02",
+   "prompt": "Close-up of Mara's face through her yellow raincoat collar, wind tugging at the fabric, soft lighting, desaturated tones, grainy 16mm film texture",
+   "characters": [
+    {
+     "name": "Mara",
+     "reference": "abc7491d4a5ff7f8e312e6d813d99a5807f5b300da53988e89318c653c6a7ac2"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "92cca0a82e4f1142a894a6d046123bbeb72b875dae879d23f87d7afc97ab681c",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.004351,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "36a239f8aa318fc39feb7bc4f2fba2203b7f3d285ae26eac8ac760644bc12a2e",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 6.243273,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "36a239f8aa318fc39feb7bc4f2fba2203b7f3d285ae26eac8ac760644bc12a2e",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 6.243273,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b04-vague-music-video",
+   "shot": "sc02-sh01",
+   "prompt": "Mara in a yellow raincoat stands at a quiet crossroads, twilight lighting her from the side, her head turning left then right, the road stretching into the distance with soft shadows and grainy texture",
+   "characters": [
+    {
+     "name": "Mara",
+     "reference": "abc7491d4a5ff7f8e312e6d813d99a5807f5b300da53988e89318c653c6a7ac2"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "c98a62ec189630952ec8fd1b438698f3cd2cb58ad43f1658941b284f7f048e23",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.785028,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "f8ee1e6daf160631ab0166dcbb3a5affe94a20243d055530d30c112821967029",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.872481,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "c98a62ec189630952ec8fd1b438698f3cd2cb58ad43f1658941b284f7f048e23",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.785028,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b04-vague-music-video",
+   "shot": "sc02-sh02",
+   "prompt": "Mara in a yellow raincoat stands motionless at a crossroads, wind gently lifting her coat, the fading light casting soft shadows across the desolate road and darkening sky, grainy texture and low contrast",
+   "characters": [
+    {
+     "name": "Mara",
+     "reference": "abc7491d4a5ff7f8e312e6d813d99a5807f5b300da53988e89318c653c6a7ac2"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "a63d12ef8d68478bfa445e141b5c2ebe26c0caf72d0a7cf155b6ee2c7a259c3b",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.512624,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "7e71e7f021075b1293c201167aa185806f0403d272dd5e4443ab71e6b528373d",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.749794,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "a63d12ef8d68478bfa445e141b5c2ebe26c0caf72d0a7cf155b6ee2c7a259c3b",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.512624,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b04-vague-music-video",
+   "shot": "sc03-sh01",
+   "prompt": "Mara walking on an empty road at dusk, her yellow raincoat glowing faintly, the sky transitioning to night, soft shadows and muted colors",
+   "characters": [
+    {
+     "name": "Mara",
+     "reference": "abc7491d4a5ff7f8e312e6d813d99a5807f5b300da53988e89318c653c6a7ac2"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "be430538c2d6e5204777763fdb41671f8a7b8286ae222017bf7a22bffe053250",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.31516,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "476e3c3de9da960d6ab69eeb2992e59dd0766fcc1d78a714583326659a6a25a3",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.675793,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "476e3c3de9da960d6ab69eeb2992e59dd0766fcc1d78a714583326659a6a25a3",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.675793,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b04-vague-music-video",
+   "shot": "sc03-sh02",
+   "prompt": "Mara walking on an endless, desolate road under a darkening sky, her figure small against the horizon, soft lighting and atmospheric depth",
+   "characters": [
+    {
+     "name": "Mara",
+     "reference": "abc7491d4a5ff7f8e312e6d813d99a5807f5b300da53988e89318c653c6a7ac2"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "17a6db11d67c96c097170cc9e9a70a583cd7e11fc77ac721db46f0dd2059a69b",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.864051,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "f8ee1451f51e9f9f492df52ded4cfffc9bd831eaf567c431d8c299b761b55565",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.892426,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "17a6db11d67c96c097170cc9e9a70a583cd7e11fc77ac721db46f0dd2059a69b",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.864051,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b04-vague-music-video",
+   "shot": "sc04-sh01",
+   "prompt": "A lone figure on a bicycle travels down an empty road at sunset, the sky transitioning from golden hues to deep blues, soft shadows falling across the landscape, muted tones with subtle yellow highlights",
+   "characters": [
+    {
+     "name": "Mara",
+     "reference": "abc7491d4a5ff7f8e312e6d813d99a5807f5b300da53988e89318c653c6a7ac2"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "4a628dd9c5f629b3d026524507af34caa05eb28a1826bc95bdbdf5ad5905a7f5",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.772696,
+     "gate_passed": false
+    },
+    "B": {
+     "digest": "65eccc03aa5725d8073b8383711ee92246ec77e307d41c12fa051e2ef6beb57f",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.834502,
+     "gate_passed": false
+    },
+    "C": {
+     "digest": "42533fd09e6604a3d3911567cef3aa23e3fc1550a3689c7f805a7c5f1e8b2403",
+     "attempt": 2,
+     "candidate": 1,
+     "aesthetic": 5.343706,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b04-vague-music-video",
+   "shot": "sc04-sh02",
+   "prompt": "Mara's silhouette is seen from above as she stops cycling, the sky darkening with approaching storm clouds, soft light casting long shadows, grainy texture and atmospheric haze",
+   "characters": [
+    {
+     "name": "Mara",
+     "reference": "abc7491d4a5ff7f8e312e6d813d99a5807f5b300da53988e89318c653c6a7ac2"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "68034f4b2dff07040c324b7232792296a784a96173a9cbd68632372e958fcd66",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.751343,
+     "gate_passed": false
+    },
+    "B": {
+     "digest": "12add59b0a87e13e9ccd38e477e17b3cf8322c4913f08fece87c093879ff908b",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.907445,
+     "gate_passed": false
+    },
+    "C": {
+     "digest": "543e58eb4d0ce5b3e5ea4987e2f6374f31b31b8b9432256236affd2c1242875e",
+     "attempt": 2,
+     "candidate": 0,
+     "aesthetic": 5.925139,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b04-vague-music-video",
+   "shot": "sc05-sh01",
+   "prompt": "Wide shot of an empty road at dusk, the camera slowly pulling back to reveal the horizon, the sky shifting to dark blues, long shadows from the setting sun, grainy texture",
+   "characters": [
+    {
+     "name": "Mara",
+     "reference": "abc7491d4a5ff7f8e312e6d813d99a5807f5b300da53988e89318c653c6a7ac2"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "5c01c3ae4b2603272ca63f628fe0576571878f5e1afc2dae59179a8c605b85ba",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.417544,
+     "gate_passed": false
+    },
+    "B": {
+     "digest": "5c01c3ae4b2603272ca63f628fe0576571878f5e1afc2dae59179a8c605b85ba",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.417544,
+     "gate_passed": false
+    },
+    "C": {
+     "digest": "a279dc172c9e70c7e4ffc94ef3159e8fe56e0c72a0a20fe3c794ae167510e4e3",
+     "attempt": 2,
+     "candidate": 0,
+     "aesthetic": 5.553456,
+     "gate_passed": false
+    }
+   }
+  },
+  {
+   "case": "b04-vague-music-video",
+   "shot": "sc05-sh02",
+   "prompt": "Close-up of Mara’s yellow raincoat fluttering in slow motion as she sits on her bike, the last light of dusk casting soft shadows, shallow depth of field, grainy film texture, distant thunder audible",
+   "characters": [
+    {
+     "name": "Mara",
+     "reference": "abc7491d4a5ff7f8e312e6d813d99a5807f5b300da53988e89318c653c6a7ac2"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "fa54e80a25c15d59497a5012761d960c64314db765ba1e38a27804356a69019e",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.894088,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "3d36bff7815393eab6bbcd150c61f673ab92104a5080c233107498bad1c4c8aa",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.953103,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "3d36bff7815393eab6bbcd150c61f673ab92104a5080c233107498bad1c4c8aa",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.953103,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b04-vague-music-video",
+   "shot": "sc06-sh01",
+   "prompt": "Mara in a yellow raincoat standing in a vast, overgrown field, wind causing her coat to flutter, soft lighting, desaturated tones with yellow accents",
+   "characters": [
+    {
+     "name": "Mara",
+     "reference": "abc7491d4a5ff7f8e312e6d813d99a5807f5b300da53988e89318c653c6a7ac2"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "93b1bf9085bac875d3579066f271049d521a0d18af6f2e71867d2b0ca787aeba",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.960447,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "a2c1bd810ad1cc994d437c559f5366dc48a884fda61d9654f42ebdbed20f8f81",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 6.115004,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "a2c1bd810ad1cc994d437c559f5366dc48a884fda61d9654f42ebdbed20f8f81",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 6.115004,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b04-vague-music-video",
+   "shot": "sc06-sh02",
+   "prompt": "Close-up of Mara's yellow raincoat caught in the wind, slow motion, grainy texture, soft lighting, desaturated with yellow highlights",
+   "characters": [
+    {
+     "name": "Mara",
+     "reference": "abc7491d4a5ff7f8e312e6d813d99a5807f5b300da53988e89318c653c6a7ac2"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "fadbd0731c0b5d59fa31c9db53a6aca67670f68dc3c0c32fcd089e6508537b36",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.732163,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "fadbd0731c0b5d59fa31c9db53a6aca67670f68dc3c0c32fcd089e6508537b36",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.732163,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "fadbd0731c0b5d59fa31c9db53a6aca67670f68dc3c0c32fcd089e6508537b36",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.732163,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b09-budget-app",
+   "shot": "sc01-sh01",
+   "prompt": "Priya, early 20s Asian woman, sits at a cluttered desk in a modern apartment bedroom. Bills and receipts are scattered around her. Her phone shows a low bank balance. Bright pastel lighting, soft shadows, flat 2D style",
+   "characters": [
+    {
+     "name": "Priya",
+     "reference": "6d1550723c118cb6ccb001766f4d772fe8d94c6862195b28ba8366bb680a0340"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "28ae7b32564fd2e809cc08659bc4773cede83f8f9b9100b3af29257fa1781b77",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.296054,
+     "gate_passed": false
+    },
+    "B": {
+     "digest": "a61f7e005849c398332a75d06f13787edb2a52bf98689e5d6383f53ade7df05f",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 6.450153,
+     "gate_passed": false
+    },
+    "C": {
+     "digest": "28ae7b32564fd2e809cc08659bc4773cede83f8f9b9100b3af29257fa1781b77",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.296054,
+     "gate_passed": false
+    }
+   }
+  },
+  {
+   "case": "b09-budget-app",
+   "shot": "sc01-sh02",
+   "prompt": "Close-up of Priya's face, showing stress and worry. Her frown and furrowed brows are visible. Soft pastel lighting, flat 2D style",
+   "characters": [
+    {
+     "name": "Priya",
+     "reference": "6d1550723c118cb6ccb001766f4d772fe8d94c6862195b28ba8366bb680a0340"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "c2244ab907cf83bd4f7f9346f5ef9a6b93fc35e31aeefb5102253c45b48070b4",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.963027,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "c2244ab907cf83bd4f7f9346f5ef9a6b93fc35e31aeefb5102253c45b48070b4",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.963027,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "c2244ab907cf83bd4f7f9346f5ef9a6b93fc35e31aeefb5102253c45b48070b4",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.963027,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b09-budget-app",
+   "shot": "sc02-sh01",
+   "prompt": "Priya sits at her desk, smiling as she opens a budgeting app on her phone. A vibrant 2D interface shows colorful charts and icons, with soft pastel lighting. Flat illustration style.",
+   "characters": [
+    {
+     "name": "Priya",
+     "reference": "6d1550723c118cb6ccb001766f4d772fe8d94c6862195b28ba8366bb680a0340"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "5a21546d4420b65a93347e3e3ef9c3bf3def5936be727e4df81485d9442e8393",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.367185,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "0df0031ca054cfec8d679793c4fa94ece42970e96ff3b4193b49134e48d763c5",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 6.421628,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "5a21546d4420b65a93347e3e3ef9c3bf3def5936be727e4df81485d9442e8393",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.367185,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b09-budget-app",
+   "shot": "sc02-sh02",
+   "prompt": "Close-up of Priya's fingers tapping on her phone. The screen shows a flat 2D interface with interactive financial goals and spending categories. Soft pastel colors and lighting. Friendly, clean design.",
+   "characters": [
+    {
+     "name": "Priya",
+     "reference": "6d1550723c118cb6ccb001766f4d772fe8d94c6862195b28ba8366bb680a0340"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "f5174e1a015e4d01e35cccfc46b2ee1b91a556e3dd9797bee27de2b2afc83a1f",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.465685,
+     "gate_passed": false
+    },
+    "B": {
+     "digest": "82a38b9b69cce2738930c5ed0d092100c4a4786c1a3b703d8fa7b6a35bc79671",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.658897,
+     "gate_passed": false
+    },
+    "C": {
+     "digest": "82a38b9b69cce2738930c5ed0d092100c4a4786c1a3b703d8fa7b6a35bc79671",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.658897,
+     "gate_passed": false
+    }
+   }
+  },
+  {
+   "case": "b09-budget-app",
+   "shot": "sc03-sh01",
+   "prompt": "Priya stands in her living room with a phone in her hand, smiling at the screen showing a colorful budgeting app interface. Soft pastel lighting illuminates her face. Flat 2D style with bright colors.",
+   "characters": [
+    {
+     "name": "Priya",
+     "reference": "6d1550723c118cb6ccb001766f4d772fe8d94c6862195b28ba8366bb680a0340"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "402578e87b1e54d41fe138e0689cc8659a5d0ac58082c0c0dda4dcb771c7e73f",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.348425,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "402578e87b1e54d41fe138e0689cc8659a5d0ac58082c0c0dda4dcb771c7e73f",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.348425,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "402578e87b1e54d41fe138e0689cc8659a5d0ac58082c0c0dda4dcb771c7e73f",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.348425,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b09-budget-app",
+   "shot": "sc03-sh02",
+   "prompt": "Close-up of the app logo appearing on screen while Priya continues smiling. Bright, pastel-colored design with soft lighting. Flat 2D style.",
+   "characters": [
+    {
+     "name": "Priya",
+     "reference": "6d1550723c118cb6ccb001766f4d772fe8d94c6862195b28ba8366bb680a0340"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "1a772e0e17cef613c4333711e24b4628253288bb10d63efd5563878f76ee5711",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.051873,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "ff42d47abf0a34bcc5637022a7587f00efe374d19deb794811bbd4b193fda5e9",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.86434,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "1a772e0e17cef613c4333711e24b4628253288bb10d63efd5563878f76ee5711",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.051873,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b25-jewellery-loop",
+   "shot": "sc01-sh01",
+   "prompt": "A minimalist white studio with soft even lighting. A sleek silver necklace with delicate filigree is placed on a deep black velvet pillow. The composition is centered and minimalist with clean lines and neutral tones.",
+   "characters": [
+    {
+     "name": "Silver Necklace",
+     "reference": "ee4d8068a1d8edfba64890fffac6201f22f402f242f3458513db3e72a4e64caa"
+    },
+    {
+     "name": "Velvet Pillow",
+     "reference": "e9dd9d90cbd267b799bad673918813e59b11bdbd318720998404d4001813b1bf"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "70776ff29aed43e011384e5d59091625aa85f221bf1d3eda595e064073f8ff4c",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 4.865848,
+     "gate_passed": false
+    },
+    "B": {
+     "digest": "36031df9cbc0d30d0c8fdaf2f662054e6a157d5a0f2207e34ba2cff4251198d3",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 4.968344,
+     "gate_passed": false
+    },
+    "C": {
+     "digest": "70776ff29aed43e011384e5d59091625aa85f221bf1d3eda595e064073f8ff4c",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 4.865848,
+     "gate_passed": false
+    }
+   }
+  },
+  {
+   "case": "b25-jewellery-loop",
+   "shot": "sc02-sh01",
+   "prompt": "A minimalist white studio with soft lighting. A deep black velvet pillow is centered. A sleek silver necklace rests on the pillow, rotating slowly, catching light and highlighting its delicate filigree.",
+   "characters": [
+    {
+     "name": "Silver Necklace",
+     "reference": "ee4d8068a1d8edfba64890fffac6201f22f402f242f3458513db3e72a4e64caa"
+    },
+    {
+     "name": "Velvet Pillow",
+     "reference": "e9dd9d90cbd267b799bad673918813e59b11bdbd318720998404d4001813b1bf"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "c3e336d55eb61add169372b4022a7db549c328c5466a7e4341641fc26a790c6c",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 4.79339,
+     "gate_passed": false
+    },
+    "B": {
+     "digest": "678e3a1a78ffd3c56e4279322cfa9f661fe85d300c5d17c1e8580e8f9b28b60b",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 4.953449,
+     "gate_passed": false
+    },
+    "C": {
+     "digest": "c3e336d55eb61add169372b4022a7db549c328c5466a7e4341641fc26a790c6c",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 4.79339,
+     "gate_passed": false
+    }
+   }
+  },
+  {
+   "case": "b25-jewellery-loop",
+   "shot": "sc03-sh01",
+   "prompt": "A sleek silver necklace with delicate filigree sits on a centered black velvet pillow in a clean white studio. Soft, even lighting highlights the smooth finish and subtle reflections of the necklace, creating a minimalist and elegant composition.",
+   "characters": [
+    {
+     "name": "Silver Necklace",
+     "reference": "ee4d8068a1d8edfba64890fffac6201f22f402f242f3458513db3e72a4e64caa"
+    },
+    {
+     "name": "Velvet Pillow",
+     "reference": "e9dd9d90cbd267b799bad673918813e59b11bdbd318720998404d4001813b1bf"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "406ae3ad9a54d04d07f67637262fa59ce2a12d74b14a58ffefbf46ca065b022b",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 4.893813,
+     "gate_passed": false
+    },
+    "B": {
+     "digest": "406ae3ad9a54d04d07f67637262fa59ce2a12d74b14a58ffefbf46ca065b022b",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 4.893813,
+     "gate_passed": false
+    },
+    "C": {
+     "digest": "406ae3ad9a54d04d07f67637262fa59ce2a12d74b14a58ffefbf46ca065b022b",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 4.893813,
+     "gate_passed": false
+    }
+   }
+  },
+  {
+   "case": "b26-startup-recruiting",
+   "shot": "sc01-sh01",
+   "prompt": "Dana, CTO, walking down a sunlit modern office hallway with vibrant pastel tones in the background, natural lighting highlights her glasses and grey hair",
+   "characters": [
+    {
+     "name": "Dana",
+     "reference": "b897ef8b5aa8a022bfb5602c9e22ce6214964072f5674e14ca784f8b188f2a6f"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "b02f77821ad32e326b31312e04a4db6630444f64f18df353bcf47d160c071040",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.563293,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "9492cb90d72321f48f5402d33ba7219a07f4cc7e079686842e8b8e89ba32b091",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.72807,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "9492cb90d72321f48f5402d33ba7219a07f4cc7e079686842e8b8e89ba32b091",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.72807,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b26-startup-recruiting",
+   "shot": "sc01-sh02",
+   "prompt": "Dana, facing the camera in a modern office, standing in a sunlit corner with pastel tones and vibrant lighting, smiling warmly",
+   "characters": [
+    {
+     "name": "Dana",
+     "reference": "b897ef8b5aa8a022bfb5602c9e22ce6214964072f5674e14ca784f8b188f2a6f"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "4bf04256498e76e51eb158ca7102d7ca90b21e35f9d9e0697dbc6934e604210a",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.414566,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "eabfd22afb1e1a9afa1c6ab278da34c28e3596ea645e1c5b912c1a7767e8c0c3",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.630196,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "4bf04256498e76e51eb158ca7102d7ca90b21e35f9d9e0697dbc6934e604210a",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.414566,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b26-startup-recruiting",
+   "shot": "sc02-sh01",
+   "prompt": "A bright, sunny open-plan office with a team of colleagues laughing and eating at a shared table. Dana walks in, smiling, with natural light highlighting the vibrant pastel tones. Table has colorful plates and drinks.",
+   "characters": [
+    {
+     "name": "Dana",
+     "reference": "b897ef8b5aa8a022bfb5602c9e22ce6214964072f5674e14ca784f8b188f2a6f"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "1ece84a5b1288ebae3f625f4f567788d31057bee4b0ab917153f7ba9766cd386",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.112587,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "f20de666467934b061866603cd8f020ea0050f07f0c8e5eca9b0cf1776d9442c",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 6.322615,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "f20de666467934b061866603cd8f020ea0050f07f0c8e5eca9b0cf1776d9442c",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 6.322615,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b26-startup-recruiting",
+   "shot": "sc02-sh02",
+   "prompt": "Dana sits at a table with her team, laughing and talking over food. Bright pastel tones in the background, natural lighting. Her glasses reflect the light, and the atmosphere is lively and collaborative.",
+   "characters": [
+    {
+     "name": "Dana",
+     "reference": "b897ef8b5aa8a022bfb5602c9e22ce6214964072f5674e14ca784f8b188f2a6f"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "332a63a7722fb72c3d6edd51eb7844d44c3c6c76d1a3798491aa8298d94b7d21",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.262774,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "332a63a7722fb72c3d6edd51eb7844d44c3c6c76d1a3798491aa8298d94b7d21",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.262774,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "332a63a7722fb72c3d6edd51eb7844d44c3c6c76d1a3798491aa8298d94b7d21",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.262774,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b26-startup-recruiting",
+   "shot": "sc03-sh01",
+   "prompt": "A wide shot of a sunny open-plan office with Dana at a table, smiling and laughing as the team interacts; pastel tones, natural light, vibrant and energetic atmosphere",
+   "characters": [
+    {
+     "name": "Dana",
+     "reference": "b897ef8b5aa8a022bfb5602c9e22ce6214964072f5674e14ca784f8b188f2a6f"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "9fc0a260a3ce8ebafce97164374994d4108e6458af49d531e7235eb71c43de67",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.857697,
+     "gate_passed": false
+    },
+    "B": {
+     "digest": "718835707bd7e1921d107cbd37762cca29721934e55966156b5b97bbf3f9af2c",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.906725,
+     "gate_passed": false
+    },
+    "C": {
+     "digest": "718835707bd7e1921d107cbd37762cca29721934e55966156b5b97bbf3f9af2c",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.906725,
+     "gate_passed": false
+    }
+   }
+  },
+  {
+   "case": "b26-startup-recruiting",
+   "shot": "sc03-sh02",
+   "prompt": "A medium shot of Dana in a modern office, gesturing with excitement as the team interacts around her; pastel tones, natural light, vibrant and energetic atmosphere",
+   "characters": [
+    {
+     "name": "Dana",
+     "reference": "b897ef8b5aa8a022bfb5602c9e22ce6214964072f5674e14ca784f8b188f2a6f"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "9968f5dc4baa2eb771b85c5d756d03258a6a94dec1434b49b66b1fecbcd5a06a",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.687211,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "0be9e90bf10aab845a512ec82873daef51fc32fa9cff2012967d9c7b54d77306",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 5.751695,
+     "gate_passed": false
+    },
+    "C": {
+     "digest": "9968f5dc4baa2eb771b85c5d756d03258a6a94dec1434b49b66b1fecbcd5a06a",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.687211,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b26-startup-recruiting",
+   "shot": "sc04-sh01",
+   "prompt": "Dana, late 40s, in a modern office, raising a coffee cup with a confident smile, pastel tones, bright lighting, clean lines, vibrant atmosphere",
+   "characters": [
+    {
+     "name": "Dana",
+     "reference": "b897ef8b5aa8a022bfb5602c9e22ce6214964072f5674e14ca784f8b188f2a6f"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "73adb0c505f4e4558eb9ee079842b69bc14d0d5e52109dd456424d3aa241737d",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.932863,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "bfaa29b5f31a1f7c430205049d217c3a6a799ed54b4b208fabd053435cec19db",
+     "attempt": 1,
+     "candidate": 1,
+     "aesthetic": 6.039005,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "73adb0c505f4e4558eb9ee079842b69bc14d0d5e52109dd456424d3aa241737d",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 5.932863,
+     "gate_passed": true
+    }
+   }
+  },
+  {
+   "case": "b26-startup-recruiting",
+   "shot": "sc04-sh02",
+   "prompt": "Close-up of Dana's face with a wide smile, background showing a modern office with pastel tones and natural light, clean and vibrant",
+   "characters": [
+    {
+     "name": "Dana",
+     "reference": "b897ef8b5aa8a022bfb5602c9e22ce6214964072f5674e14ca784f8b188f2a6f"
+    }
+   ],
+   "versions": {
+    "A": {
+     "digest": "5f31430b47d6566fbb842b3eb83e3572f3f98e2c35e1d2b061556cf158320468",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.059247,
+     "gate_passed": true
+    },
+    "B": {
+     "digest": "5f31430b47d6566fbb842b3eb83e3572f3f98e2c35e1d2b061556cf158320468",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.059247,
+     "gate_passed": true
+    },
+    "C": {
+     "digest": "5f31430b47d6566fbb842b3eb83e3572f3f98e2c35e1d2b061556cf158320468",
+     "attempt": 1,
+     "candidate": 0,
+     "aesthetic": 6.059247,
+     "gate_passed": true
+    }
+   }
+  }
+ ]
+}

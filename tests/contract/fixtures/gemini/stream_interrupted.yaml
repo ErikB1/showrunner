@@ -1,0 +1,45 @@
+version: 1
+provider: gemini
+scenario: stream_interrupted
+source: authored-from-docs
+notes: SSE that ends before any chunk carries finishReason.
+interactions:
+- request:
+    body:
+      contents:
+      - parts:
+        - text: 'Reply with exactly the word: pong'
+        role: user
+      systemInstruction:
+        parts:
+        - text: You are a concise assistant.
+        role: user
+      generationConfig:
+        maxOutputTokens: 256
+    method: POST
+    url: https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse
+    headers:
+      accept: '*/*'
+      content-type: application/json
+  response:
+    status: 200
+    headers:
+      content-type: text/event-stream
+      x-gemini-service-tier: standard
+    sse:
+    - data:
+        candidates:
+        - content:
+            parts:
+            - text: po
+            role: model
+          index: 0
+        usageMetadata:
+          promptTokenCount: 14
+          totalTokenCount: 14
+          promptTokensDetails:
+          - modality: TEXT
+            tokenCount: 14
+        modelVersion: gemini-3.5-flash-lite
+        responseId: PobHMhMt2LJAj2aJrh8fbQ
+  authored: true

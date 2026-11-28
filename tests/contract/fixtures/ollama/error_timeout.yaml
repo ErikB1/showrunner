@@ -1,0 +1,23 @@
+version: 1
+provider: ollama
+scenario: error_timeout
+source: recorded
+recorded_at: '2026-11-25'
+notes: Recorded live; the adapter for this scenario uses a 1 ms SDK timeout (default_timeout_s=0.001),
+  so the real read timed out.
+interactions:
+- request:
+    body:
+      model: qwen3:8b
+      messages:
+      - role: system
+        content: You are a concise assistant.
+      - role: user
+        content: 'Reply with exactly the word: pong'
+      max_tokens: 256
+    method: POST
+    url: http://127.0.0.1:11434/v1/chat/completions
+    headers:
+      accept: application/json
+      content-type: application/json
+  error: timeout

@@ -1,0 +1,32 @@
+---
+description: Script stage, writer. Write the script of the short from the outline (the writer/critic loop's task).
+variables: [brief, outline, passages, reviewed, duration_s, min_total_s, max_total_s, scene_count, scene_s, scene_words, client_notes]
+---
+You write the script of a short video of {{ duration_s }} seconds.
+
+Creative brief (JSON): {{ brief }}
+
+Plot outline (JSON): {{ outline }}
+
+{{ passages }}
+
+Write the script as scenes that tell the outline's story, in order. Rules:
+- The scene durations add up to {{ duration_s }} seconds ({{ min_total_s }} to {{ max_total_s }} is fine). Suggested: {{ scene_count }} scenes of about {{ scene_s }} seconds each.
+- Narration is the spoken voice-over, 2.5 words per second at most: a {{ scene_s }}-second scene has room for at most {{ scene_words }} words. It may be empty.
+- Visuals say what the viewer sees in one or two complete sentences (at most 300 characters): setting, action, framing. Match the style references.
+- Every must-have of the brief appears in the narration or visuals, in the brief's words; nothing from must-avoid appears.
+- "citations" lists the numbers of the passages a scene drew on, e.g. [1, 3]. Cite only the passages above; the script as a whole cites at least one. Passage numbers go in "citations" only: no [1]-style markers anywhere in the narration or visuals text.
+{% if reviewed %}
+
+The client reviewed this version of the script:
+<reviewed>
+{{ reviewed }}
+</reviewed>
+
+Revise that version: keep everything the client did not ask to change as it is, word for word (the last note below is the newest). The client asked for these changes; make them:
+{% for note in client_notes %}
+- {{ note }}
+{% endfor %}
+{% endif %}
+
+Return a JSON object: {"title": "...", "scenes": [{"duration_s": 5, "visuals": "...", "narration": "...", "citations": [1]}]}
