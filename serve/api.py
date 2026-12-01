@@ -72,9 +72,11 @@ wake the stream at once when this server runs the run (:meth:`RunService.changed
 run held by another process is polled every second. When the run settles (paused,
 finished, stopped or failed) the stream sends ``event: end`` with ``{"status",
 "last_event_id"}`` and closes: after acting, a client opens it again with ``?after=``.
-Followers only read the log, so a slow or vanished client never blocks or fails a run.
-(After a crash, a resumed step re-emits its events: they appear again in the log with
-the same ``Event.key``; see "Delivery guarantees" in :mod:`kit.runtime.events`.)
+``end`` reports where the run stands when the stream looks: a pause that another client
+ends first gets no ``end``, and the stream goes on with the next events. Followers only
+read the log, so a slow or vanished client never blocks or fails a run. (After a crash, a
+resumed step re-emits its events: they appear again in the log with the same
+``Event.key``; see "Delivery guarantees" in :mod:`kit.runtime.events`.)
 """
 
 from __future__ import annotations

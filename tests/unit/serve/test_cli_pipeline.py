@@ -10,6 +10,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
+import click
 import pytest
 from langgraph.checkpoint.memory import InMemorySaver
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
@@ -600,5 +601,6 @@ def test_the_research_agent_is_the_default_of_run() -> None:
     [option] = [p for p in run_command.params if p.name == "research"]
     assert str(option.default) == "agent"
     assert cli.RunOptions().research_mode == "agent"
-    help_text = CliRunner().invoke(app, ["run", "--help"]).output
-    assert "--research" in help_text
+    result = CliRunner().invoke(app, ["run", "--help"])
+    assert result.exit_code == 0, result.output
+    assert "--research" in click.unstyle(result.output)  # GitHub Actions forces Rich's styles

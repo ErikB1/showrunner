@@ -53,9 +53,10 @@ client gets the history first, then live events; to resume it sends the last id 
 gets exactly the events after it: the log only grows, so there are no gaps or
 duplicates. When the run settles (waits for you, finishes, stops or fails) the stream
 sends `event: end` with `{"status", "last_event_id"}` and closes; after acting, open it
-again with `?after=`. Followers only read the log: a slow or vanished client never
-blocks or fails the run. (A step re-run after a crash re-emits its events, with the same
-`Event.key`.)
+again with `?after=`. `end` reports where the run stands when the stream looks: a pause
+that another client ends first gets no `end`, and the stream goes on with the next
+events. Followers only read the log: a slow or vanished client never blocks or fails the
+run. (A step re-run after a crash re-emits its events, with the same `Event.key`.)
 
 ```
 curl -N http://127.0.0.1:8000/runs/<run_id>/events

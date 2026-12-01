@@ -279,7 +279,7 @@ def test_a_real_server_over_http(server: str, tmp_path: Path) -> None:
 
         # the second client follows the whole run, reconnecting with Last-Event-ID
         follower_ids: list[int] = []
-        ends: list[str] = []
+        ends: list[tuple[str, int]] = []  # (status, last_event_id) of each end
         stop = threading.Event()
 
         def follow() -> None:
@@ -293,21 +293,38 @@ def test_a_real_server_over_http(server: str, tmp_path: Path) -> None:
                                 follower_ids.append(int(m["id"]))
                                 last = int(m["id"])
                             elif m.get("event") == "end":
-                                ends.append(json.loads(m["data"])["status"])
-                    if ends and ends[-1] == "finished":
+                                end = json.loads(m["data"])
+                                ends.append((end["status"], end["last_event_id"]))
+                    if ends and ends[-1][0] == "finished":
                         return
                     time.sleep(0.2)
+
+        def wait_for_end(status: str, last_event_id: int) -> None:
+            # The stream reports a pause only while the run still waits, so act after the
+            # follower has seen it. Nothing is logged during a pause: (status, log length)
+            # names this pause.
+            deadline = time.monotonic() + 30
+            while (status, last_event_id) not in ends:
+                assert thread.is_alive(), "the follower stopped"
+                assert time.monotonic() < deadline, (status, last_event_id, ends[-3:])
+                time.sleep(0.02)
 
         thread = threading.Thread(target=follow)
         thread.start()
         reviews: list[str] = []
+        pauses: set[tuple[str, int]] = set()
         for _ in range(60):
             view = actor.get(f"/runs/{run_id}", params={"wait_s": 25}).json()
             if view["status"] == "running":
                 continue
+            assert view["status"] in {"waiting_for_answer", "waiting_for_review", "finished"}, view
             action = next_action(view, reviews)
             if action is None:
                 break
+            pause = (view["status"], log_lines(tmp_path / "runs", run_id))
+            assert pause not in pauses, pause  # each pause is told apart
+            pauses.add(pause)
+            wait_for_end(*pause)
             acted = actor.post(f"/runs/{run_id}/{action[0]}", json=action[1])
             assert acted.status_code == 202, acted.text
         assert view["status"] == "finished", view
@@ -316,8 +333,9 @@ def test_a_real_server_over_http(server: str, tmp_path: Path) -> None:
         assert not thread.is_alive()
         total = log_lines(tmp_path / "runs", run_id)
         assert follower_ids == list(range(1, total + 1))
-        assert ends[-1] == "finished"
-        assert {"waiting_for_answer", "waiting_for_review"} <= set(ends)
+        assert ends[-1] == ("finished", total)
+        assert pauses <= set(ends)  # every pause reached the follower
+        assert {"waiting_for_answer", "waiting_for_review"} <= {s for s, _ in ends}
         check_artifacts(actor, run_id)
 
 
