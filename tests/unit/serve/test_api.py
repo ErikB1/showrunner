@@ -73,11 +73,15 @@ class FakeService:
         self.emitted: dict[str, int] = {}
         self.keyframes_of: dict[str, dict[str, Any]] = {}
         self.on_view: Any = None
+        self.research_modes: list[str] = []
 
     # ------------------------------------------------------------ RunService surface
-    async def start(self, request: str, *, max_dollars: Any = None) -> dict[str, Any]:
+    async def start(
+        self, request: str, *, max_dollars: Any = None, research_mode: str = "fixed"
+    ) -> dict[str, Any]:
         if self.setup_error:
             raise RunSetupError(self.setup_error)
+        self.research_modes.append(research_mode)
         self.calls.append(("start", request, max_dollars))
         self.views[RUN] = view(RUN, "running")
         return self.views[RUN]
@@ -230,6 +234,14 @@ def ids(msgs: list[dict[str, str]]) -> list[int]:
 
 
 # =========================================================================== actions
+
+
+def test_a_run_starts_in_the_research_mode_asked_for(client: TestClient, fake: FakeService) -> None:
+    assert client.post("/runs", json={"request": "a fox"}).status_code == 202
+    body = {"request": "a fox", "research": "fixed"}
+    assert client.post("/runs", json=body).status_code == 202
+    assert fake.research_modes == ["agent", "fixed"]  # the default is the research agent
+    assert client.post("/runs", json={**body, "research": "magic"}).status_code == 422
 
 
 def test_start_answer_review_continue(client: TestClient, fake: FakeService) -> None:

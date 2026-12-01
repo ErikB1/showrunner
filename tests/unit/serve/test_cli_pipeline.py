@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 import pytest
 from langgraph.checkpoint.memory import InMemorySaver
@@ -17,7 +18,9 @@ from typer.testing import CliRunner
 from evals.trajectory import check_run
 from kit.artifacts import FilesystemArtifactStore
 from kit.llm.ledger import Ledger
+from kit.llm.types import Message, Request, Role, TextBlock, ToolCallBlock, ToolResultBlock
 from kit.runtime import AGENT_LEDGER_LABELS, MemoryEventSink, tracer_provider
+from kit.testing import ScriptedToolCall
 from serve import cli
 from serve.cli import (
     PAUSE_HANDLERS,
@@ -33,6 +36,7 @@ from serve.offline import (
     offline_images,
     offline_model,
     offline_price_table,
+    offline_responder,
     offline_scorer,
     parse_answer,
 )
@@ -324,7 +328,7 @@ async def test_the_offline_model_runs_the_whole_pipeline_deterministically(
         )
         async with hold_run(saver, "r") as lease:
             run = pipeline.run(lease)
-            state = await run.start("A fox in the snow.")
+            state = await run.start("A fox in the snow.", research_mode="fixed")  # call counts
             while not state.finished:
                 assert state.pause is not None
                 if state.pause.type in (APPROVAL_INTERRUPT_TYPE, STORYBOARD_APPROVAL):
@@ -491,3 +495,110 @@ def test_a_bad_reference_file_fails_before_the_run_starts(tmp_path: Path) -> Non
     )  # fmt: skip
     assert out.exit_code == 2
     assert "same name" in out.output
+
+
+# --------------------------------------------------------------------------- research agent
+
+
+async def test_the_offline_rule_searches_the_request_keeps_two_then_answers() -> None:
+    from studio.stages.research import ResearchStage
+    from tests.unit.studio.stage_fakes import BRIEF
+
+    model = offline_model()
+    result = await ResearchStage(retriever(), model).research(BRIEF, mode="agent")
+    agent = result.agent
+    assert agent is not None
+    assert agent.stop_reason == "completed"
+    assert [(s.query, s.scope) for s in agent.searches] == [(BRIEF.request, "library")]
+    assert [k.number for k in agent.kept] == [1, 2]
+    assert agent.final_text == "Done."
+    assert agent.turns == 3
+    assert len(result.passages) == 2  # two library passages kept: no top-up
+
+
+def test_the_offline_rule_is_decided_from_message_roles() -> None:
+    respond = offline_responder()
+    md = {"prompt": "research/agent"}
+    task = Message(role=Role.USER, content=[TextBlock(text="Brief:\nRequest: a fox\nTone: x")])
+
+    def call(name: str, i: str) -> Message:
+        return Message(role=Role.ASSISTANT, content=[ToolCallBlock(id=i, name=name, arguments={})])
+
+    def result(i: str, text: str) -> Message:
+        block = ToolResultBlock(tool_call_id=i, content=[TextBlock(text=text)])
+        return Message(role=Role.TOOL, content=[block])
+
+    def calls(messages: list[Message]) -> list[tuple[str, dict[str, Any]]]:
+        blocks = respond(Request(messages=messages, metadata=md)).blocks
+        return [(b.name, b.arguments) for b in blocks if isinstance(b, ScriptedToolCall)]
+
+    def text(messages: list[Message]) -> list[str]:
+        blocks = respond(Request(messages=messages, metadata=md)).blocks
+        return [b.text for b in blocks if isinstance(b, TextBlock)]
+
+    found = '<passage id="p1" title="a">x</passage><passage id="p2" title="b">y</passage>'
+    searched = [task, call("search", "c1"), result("c1", found)]
+    kept = [*searched, call("keep", "c2"), result("c2", "ok")]
+    assert calls([task]) == [("search", {"query": "a fox", "scope": "library"})]
+    reason = "offline test model"
+    assert calls(searched) == [
+        ("keep", {"passage_id": "p1", "reason": reason}),
+        ("keep", {"passage_id": "p2", "reason": reason}),
+    ]
+    assert text(kept) == ["Done."]
+    assert calls(kept) == []
+    # a later search result after a keep: still done
+    assert text([*kept, call("search", "c3"), result("c3", found)]) == ["Done."]
+
+
+def test_the_research_option() -> None:
+    out = CliRunner().invoke(app, ["run", "a fox", "-p", "offline", "--research", "magic"])
+    assert out.exit_code == 2
+    out = CliRunner().invoke(app, ["run", "a fox", "-p", "offline", "--research", "agent"])
+    assert out.exit_code == 2  # accepted; then no database here
+    assert "cannot open the checkpoint database" in out.output
+
+
+def test_agent_mode_needs_a_model_with_tool_calling() -> None:
+    from kit.testing import SCRIPTED_CAPABILITIES, ScriptedModel
+    from serve.runs import RunSetupError, check_research_model
+
+    plain = ScriptedModel(
+        [], capabilities=SCRIPTED_CAPABILITIES.model_copy(update={"tool_calling": False})
+    )
+    check_research_model(plain, "fixed")
+    check_research_model(offline_model(), "agent")
+    with pytest.raises(RunSetupError, match="tool calling"):
+        check_research_model(plain, "agent")
+
+
+def test_the_research_agent_line() -> None:
+    from kit.llm.types import Usage
+    from studio.stages.research import AgentKept, AgentResearch, AgentSearch
+
+    agent = AgentResearch(
+        stop_reason="completed",
+        turns=3,
+        searches=[AgentSearch(query="q", scope="library", turn=1)],
+        kept=[AgentKept(number=1, reason="r", first_search=0, scope="library")],
+        topped_up=2,
+        reference_added_by_code=True,
+        final_text="Done.",
+        usage=Usage(),
+        model_calls=3,
+    )
+    assert cli.format_research_agent(agent) == (
+        "Research agent: 1 search, 1 passage(s) kept, 3 added by code (stopped: completed)"
+    )
+
+
+def test_the_research_agent_is_the_default_of_run() -> None:
+    import typer.main
+
+    command = typer.main.get_command(app)
+    run_command = command.commands["run"]  # type: ignore[attr-defined]
+    [option] = [p for p in run_command.params if p.name == "research"]
+    assert str(option.default) == "agent"
+    assert cli.RunOptions().research_mode == "agent"
+    help_text = CliRunner().invoke(app, ["run", "--help"]).output
+    assert "--research" in help_text

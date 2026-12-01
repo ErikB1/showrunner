@@ -16,7 +16,8 @@ Agent demo commands:
 Pipeline commands (the studio pipeline, :mod:`studio.graph`, on the Postgres checkpointer
 at ``SHOWRUNNER_DATABASE_URL``):
 
-* ``showrunner run "<request>" --provider P [--model M] [--base-url U] [--reference F]...``:
+* ``showrunner run "<request>" --provider P [--model M] [--base-url U] [--reference F]...
+  [--research fixed|agent]``:
   starts a run and prints its run id; asks each interview question and reads the answer
   (from the terminal, or one line per answer from stdin when it is not a TTY); prints the
   brief, the retrieved passages and the plot; shows the script for approval (``approve``
@@ -28,7 +29,11 @@ at ``SHOWRUNNER_DATABASE_URL``):
   with progress lines, and prints the approved script and storyboard, the keyframes
   summary, the contact sheet's path, the run's cost and, last, the finished video's path,
   its duration and the run's cost. ``--max-dollars`` is the run's dollar ceiling (checked
-  before every image, media job and prompt revision).
+  before every image, media job and prompt revision). The research stage runs as a
+  tool-using agent by default (:mod:`studio.stages.research_agent`; it needs a model with
+  tool calling, else exit 2 at the start) and prints one line on what the agent did;
+  ``--research fixed`` restores the fixed searches. The mode is recorded in the run, so
+  ``resume`` uses it.
   ``--provider offline`` is the deterministic offline test model (``serve/offline.py``)
   with the fake image provider and fake scorers, not a real model; real providers need
   the ``ml`` extra (the real retriever) and the ``media`` extra (FLUX.2 klein, the
@@ -145,6 +150,7 @@ from serve.runs import (
     ML_HINT,
     RUNS_DIR,
     RunSetupError,
+    check_research_model,
     contact_sheet_dir,
     keyframes_pass,
     ledger_file,
@@ -163,6 +169,7 @@ from studio.graph import (
     ASSEMBLE,
     AUDIO,
     CLIPS,
+    DEFAULT_RESEARCH_MODE,
     INTERVIEW,
     PLOT,
     RESEARCH,
@@ -194,7 +201,7 @@ from studio.stages.keyframes import (
     KeyframesWork,
 )
 from studio.stages.plot import PlotError, PlotResult
-from studio.stages.research import ResearchResult
+from studio.stages.research import AgentResearch, ResearchMode, ResearchResult
 from studio.stages.script import (
     APPROVAL_INTERRUPT_TYPE,
     REVIEW_NODE,
@@ -696,6 +703,16 @@ def agent_demo(
 # =========================================================================== pipeline runs
 
 
+class ResearchOption(StrEnum):
+    FIXED = "fixed"
+    """The fixed searches built from the brief."""
+    AGENT = "agent"
+    """A tool-using agent chooses its own searches and passages."""
+
+
+_DEFAULT_RESEARCH = ResearchOption(DEFAULT_RESEARCH_MODE)
+
+
 class RunProvider(StrEnum):
     ANTHROPIC = "anthropic"
     GEMINI = "gemini"
@@ -791,6 +808,18 @@ def format_script(script: Script) -> list[str]:
         lines.append(f"    Visuals:   {scene.visuals}")
         lines.append(f"    Narration: {scene.narration or '(none)'}")
     return lines
+
+
+def format_research_agent(agent: AgentResearch) -> str:
+    """One line on what the research agent did (counts and the stop reason only: its
+    queries and reasons are model text and stay in the run's state)."""
+    searches = len(agent.searches)
+    added = agent.topped_up + (1 if agent.reference_added_by_code else 0)
+    return (
+        f"Research agent: {searches} search{'es' if searches != 1 else ''}, "
+        f"{len(agent.kept)} passage(s) kept, {added} added by code "
+        f"(stopped: {agent.stop_reason})"
+    )
 
 
 def format_sources(sources: Sequence[SourcePassage]) -> list[str]:
@@ -936,6 +965,8 @@ class _Shown:
         elif node == RESEARCH and values.get("research_result"):
             research = ResearchResult.model_validate(values["research_result"])
             echo("")
+            if research.agent is not None:
+                echo(format_research_agent(research.agent))
             echo(f"Research: {len(research.passages)} passages retrieved")
             for line in format_sources(research.passages):
                 echo(line)
@@ -1046,6 +1077,8 @@ class RunOptions:
     max_dollars: Decimal | None = DEFAULT_RUN_DOLLARS
     """The run's dollar ceiling (a new run records it; on resume None keeps the run's own,
     a value replaces it for this process)."""
+    research_mode: ResearchMode = DEFAULT_RESEARCH_MODE
+    """A new run's research mode (a resumed run keeps its own)."""
 
 
 async def run_pipeline(opts: RunOptions, echo: Echo, ask: Ask) -> int:
@@ -1113,6 +1146,12 @@ async def _run_held(
         echo(f"error: {exc}")
         return EXIT_CONFIG
     ledger, artifacts, files = opened.ledger, opened.artifacts, opened.files
+    mode = opts.research_mode if new else (await opened.pipeline.state(run_id)).research_mode
+    try:
+        check_research_model(opened.pipeline.model, mode)
+    except RunSetupError as exc:
+        echo(f"error: {exc}")
+        return EXIT_CONFIG
     shown = _Shown(echo)
     run = opened.pipeline.run(lease, on_update=shown.update)
 
@@ -1125,6 +1164,7 @@ async def _run_held(
                 files=str(files),
                 reference_source_ids=opened.references,
                 max_dollars=str(opts.max_dollars) if opts.max_dollars is not None else "",
+                research_mode=opts.research_mode,
             )
         else:
             state = await run.state()
@@ -1436,6 +1476,16 @@ def run(
             help="The run's dollar ceiling, checked before every image and prompt revision."
         ),
     ] = str(DEFAULT_RUN_DOLLARS),
+    research: Annotated[
+        ResearchOption,
+        typer.Option(
+            "--research",
+            help=(
+                "Research stage: 'fixed' searches built from the brief, or 'agent': a "
+                "tool-using agent chooses its own searches (needs a model with tool calling)."
+            ),
+        ),
+    ] = _DEFAULT_RESEARCH,
 ) -> None:
     """Start a pipeline run: interview, research, plot, script, storyboard, approvals.
 
@@ -1460,6 +1510,7 @@ def run(
             base_url=base_url,
             references=reference or [],
             max_dollars=_dollars(max_dollars),
+            research_mode="agent" if research is ResearchOption.AGENT else "fixed",
         )
     )
 

@@ -13,8 +13,9 @@ and ledger lines carry pass 2+, is cut off), from the event log's timestamps:
 stage time      ``interview``: the sum of its agent invocations (``run_started`` →
                 ``run_finished``), so the human's answer time between questions is left
                 out; every other stage: its first event to its last
-research         the gap between the interview's last event and the plot's first (the
-                research stage emits no events: retrieval, no model call)
+research         the gap between the interview's last event and the plot's first (fixed
+                mode emits no events; agent mode's events fall inside that gap, so the
+                gap is the stage's time in both modes)
 human waits     the interview's answer time and the gaps at the script and storyboard
                 approvals (script → storyboard, storyboard → keyframes): reported apart
 machine time    the sum of the stage times and research (no human waits)

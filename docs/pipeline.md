@@ -47,12 +47,19 @@ uv run python -c "from studio.media.acestep import download_acestep; download_ac
 
 ```
 uv run showrunner run "A 30-second vertical video for kids about a fox" --provider ollama \
-    [--reference notes.md ...]
+    [--reference notes.md ...] [--research fixed]
 uv run showrunner resume <run_id>      # any later process, after a kill or Ctrl-C; from another
                                        # directory use `uv run --project <repo> showrunner resume ...`
 uv run showrunner trace <run_id>       # the run's trace as a text tree
 uv run showrunner keyframes <run_id>   # keyframes and video again: every job a cache hit, $0
 ```
+
+The research stage runs as a tool-using agent by default: it writes its own searches over
+the library and your reference files and chooses which passages to keep, within caps
+fixed in code; `--research fixed` restores the fixed searches built from the brief. The
+mode is recorded in the run, so `resume` keeps it (a run that recorded none resumes in
+fixed mode); agent mode needs a model with tool calling. Details and measurements:
+[research-agent.md](research-agent.md).
 
 What `run` does, in order:
 

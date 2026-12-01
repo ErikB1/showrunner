@@ -29,8 +29,13 @@ jobs it had finished come back from the job table at $0.
 
 Agent vs workflow: the path through the stages is known, so the pipeline is a workflow of
 plain nodes; agents run inside the stages (the interview's question loop, the script's
-writer/critic, the storyboard's shot writers). The storyboard is the one place work is
-split across parallel agents, one per scene with a small isolated context, while one
+writer/critic, the storyboard's shot writers). The research stage can run as a tool-using
+agent (``research_mode="agent"``, the default: :data:`DEFAULT_RESEARCH_MODE`): the model
+chooses its own searches over the library and the run's own reference files, which
+passages to keep and when to stop, within caps fixed in code
+(:mod:`studio.stages.research_agent`); ``research_mode="fixed"`` is the fixed searches,
+and a run that recorded no mode resumes with them. The storyboard is the one place work
+is split across parallel agents, one per scene with a small isolated context, while one
 merge node alone writes the storyboard (:mod:`studio.stages.storyboard`).
 
 The graph runs on the kit's checkpointer (Postgres in the CLI, ``InMemorySaver`` in unit
@@ -54,8 +59,9 @@ model), ``files`` (the absolute directory of the run's local files, e.g. the CLI
 ledger and trace file, so a resume from another working directory finds them),
 ``reference_source_ids`` (the source ids of this run's own reference documents: the
 research stage restricts its user-material search to them, and :class:`RunIndex` does
-too), ``max_dollars`` (the run's dollar ceiling as recorded at the start; see "Budgets")
-and one ``<stage>_result`` channel per stage, declared by
+too), ``research_mode`` (``"fixed"`` or ``"agent"``, recorded at the start so a resume
+uses the same mode; missing means ``"fixed"``), ``max_dollars`` (the run's dollar ceiling
+as recorded at the start; see "Budgets") and one ``<stage>_result`` channel per stage, declared by
 the stages' channel types (LangGraph drops writes to undeclared keys). A stage embedded as a
 subgraph shares the parent channels it names; its working channels stay in its own
 (subgraph) checkpoint.
@@ -183,7 +189,13 @@ from studio.stages.keyframes import (
     KeyframesWork,
 )
 from studio.stages.plot import PlotChannels, PlotResult, PlotStage
-from studio.stages.research import ResearchChannels, ResearchResult, ResearchStage
+from studio.stages.research import (
+    ResearchChannels,
+    ResearchMode,
+    ResearchResult,
+    ResearchStage,
+    research_mode,
+)
 from studio.stages.script import ScriptChannels, ScriptResult, ScriptStage
 from studio.stages.storyboard import StoryboardChannels, StoryboardResult, StoryboardStage
 
@@ -191,6 +203,7 @@ __all__ = [
     "ASSEMBLE",
     "AUDIO",
     "CLIPS",
+    "DEFAULT_RESEARCH_MODE",
     "INTERVIEW",
     "PLOT",
     "RESEARCH",
@@ -210,6 +223,11 @@ __all__ = [
     "run_config",
     "run_retriever",
 ]
+
+DEFAULT_RESEARCH_MODE: ResearchMode = "agent"
+"""The research mode of a new run (``PipelineRun.start``, the CLI's ``--research``, the
+web API's run start): the research agent, chosen on a rule stated before measuring it
+(``docs/research-agent.md``)."""
 
 INTERVIEW = "interview"
 RESEARCH = "research"
@@ -394,6 +412,11 @@ class RunState:
     @property
     def max_dollars(self) -> str:
         return str(self.values.get("max_dollars") or "")
+
+    @property
+    def research_mode(self) -> ResearchMode:
+        """The run's research mode (``"fixed"`` for a run that recorded none)."""
+        return research_mode(self.values)
 
 
 # =========================================================================== the lease
@@ -591,7 +614,7 @@ class Pipeline:
             "budgets": self.budgets,
         }
         self.interview = InterviewStage(model, max_questions=max_questions, **common)
-        self.research = ResearchStage(retriever)
+        self.research = ResearchStage(retriever, model, **common)
         self.plot = PlotStage(model, **common)
         self.script = ScriptStage(model, event_sinks=self.event_sinks, **common)
         self.storyboard = StoryboardStage(model, event_sinks=self.event_sinks, **common)
@@ -714,9 +737,13 @@ class PipelineRun:
         files: str = "",
         reference_source_ids: Sequence[str] = (),
         max_dollars: str = "",
+        research_mode: ResearchMode = DEFAULT_RESEARCH_MODE,
     ) -> RunState:
         """Start the run on ``request`` (``model``, ``files``, ``reference_source_ids``,
-        ``max_dollars``: recorded in the state, see the module docstring)."""
+        ``max_dollars``, ``research_mode``: recorded in the state, see the module
+        docstring)."""
+        if research_mode not in ("fixed", "agent"):
+            raise ValueError(f"unknown research mode {research_mode!r}: use 'fixed' or 'agent'")
         if not request.strip():
             raise ValueError("the request is empty")
         if (await self.state()).exists:
@@ -728,6 +755,7 @@ class PipelineRun:
             "files": files,
             "reference_source_ids": list(reference_source_ids),
             "max_dollars": max_dollars,
+            "research_mode": research_mode,
             "interview_request": request,
         }
         return await self._invoke(payload)

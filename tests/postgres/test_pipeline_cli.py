@@ -266,7 +266,18 @@ async def test_kill_anywhere_and_resume_from_anywhere(tmp_path: Path) -> None:
     approvals: list[tuple[int, str]] = []  # every approval displayed
 
     # 1. start (with a reference file); two answers; SIGKILL while question 3 waits
-    first = Cli(home, "run", "--provider", "offline", "--reference", "notes.md", REQUEST)
+    # fixed research: LLM_CALLS and the hang points count the other stages' calls
+    first = Cli(
+        home,
+        "run",
+        "--provider",
+        "offline",
+        "--research",
+        "fixed",
+        "--reference",
+        "notes.md",
+        REQUEST,
+    )
     run_id = first.wait_for("Run id: ").removeprefix("Run id: ").strip()
     for _ in range(2):
         q = first.question()
@@ -477,7 +488,9 @@ async def test_a_kill_inside_the_fan_out_reruns_only_the_unfinished_writer(
     their pieces are in the checkpoint's pending writes, so the resume runs (and pays for)
     only the hung writer; every scene's writer is billed once."""
     hang = f"{SHOTS_PROMPT}#2"
-    first = Cli(tmp_path, "run", "--provider", "offline", REQUEST, hang=hang)
+    first = Cli(  # fixed research: the hang point counts the other stages' calls
+        tmp_path, "run", "--provider", "offline", "--research", "fixed", REQUEST, hang=hang
+    )
     run_id = first.wait_for("Run id: ").removeprefix("Run id: ").strip()
     answer_everything(first)
     first.wait_for("Drawing the storyboard")

@@ -40,6 +40,7 @@ import psycopg
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 
 from kit.artifacts import ArtifactStore, FilesystemArtifactStore
+from kit.llm.adapters.base import ChatModel
 from kit.llm.factory import (
     CHEAP,
     PROVIDERS,
@@ -77,6 +78,7 @@ from serve.offline import (
 )
 from serve.spend import SpendGuard
 from studio.graph import (
+    DEFAULT_RESEARCH_MODE,
     KeyframesSetup,
     MediaSetup,
     Pause,
@@ -112,6 +114,8 @@ from studio.stages.common import ApprovalDecision as StageApproval
 from studio.stages.common import brief_from_state
 from studio.stages.interview import QUESTION_INTERRUPT_TYPE
 from studio.stages.keyframes import FluxImages, KeyframesConfig, KeyframesStage, KeyframesWork
+from studio.stages.research import ResearchMode
+from studio.stages.research_agent import ResearchAgentError, require_tool_calling
 from studio.stages.script import APPROVAL_INTERRUPT_TYPE as SCRIPT_APPROVAL
 from studio.stages.script import ScriptResult
 from studio.stages.storyboard import APPROVAL_INTERRUPT_TYPE as STORYBOARD_APPROVAL
@@ -131,6 +135,7 @@ __all__ = [
     "RunService",
     "RunSetupError",
     "Status",
+    "check_research_model",
     "contact_sheet_dir",
     "event_file",
     "first_line",
@@ -182,6 +187,16 @@ OFFLINE_KEYFRAMES = KeyframesConfig(long_side=64)
 
 class RunSetupError(Exception):
     """A run cannot be opened (configuration); ``str(err)`` is one line for the user."""
+
+
+def check_research_model(model: ChatModel, mode: ResearchMode) -> None:
+    """Research agent mode needs a model with tool calling: raise :class:`RunSetupError`
+    at the start of the run instead of in the research stage."""
+    if mode == "agent":
+        try:
+            require_tool_calling(model)
+        except ResearchAgentError as exc:
+            raise RunSetupError(str(exc)) from exc
 
 
 def ledger_file(files: Path, run_id: str) -> Path:
@@ -840,8 +855,15 @@ class RunService:
 
     # ------------------------------------------------------------------ actions
 
-    async def start(self, request: str, *, max_dollars: Decimal | None = None) -> dict[str, Any]:
-        """Start a new run on ``request``; returns its view (``running``)."""
+    async def start(
+        self,
+        request: str,
+        *,
+        max_dollars: Decimal | None = None,
+        research_mode: ResearchMode = DEFAULT_RESEARCH_MODE,
+    ) -> dict[str, Any]:
+        """Start a new run on ``request`` (``research_mode``: ``"fixed"`` or ``"agent"``);
+        returns its view (``running``)."""
         if not request.strip():
             raise RunActionError("the request is empty")
         offline = self.provider == OFFLINE_PROVIDER
@@ -853,12 +875,14 @@ class RunService:
         run_id = new_id("run-")
 
         async def start(run: PipelineRun, opened: OpenRun) -> None:
+            check_research_model(opened.pipeline.model, research_mode)
             await run.start(
                 request,
                 model=opened.model_ref,
                 files=str(opened.files),
                 reference_source_ids=opened.references,
                 max_dollars=str(ceiling) if ceiling is not None else "",
+                research_mode=research_mode,
             )
 
         await self._launch(run_id, "start", start, new=True, own_ceiling=ceiling)

@@ -23,6 +23,7 @@ from kit.runtime.tracing import trace_id_for
 from kit.testing import ScriptedModel, ScriptedReply, json_reply
 from serve.offline import offline_responder
 from studio.graph import (
+    DEFAULT_RESEARCH_MODE,
     INTERVIEW,
     PLOT,
     RESEARCH,
@@ -189,7 +190,7 @@ async def test_every_model_call_is_in_the_ledger_and_in_one_trace_of_the_run() -
     m = model(*ONE_QUESTION)
     async with hold_run(world.saver, "run-1") as lease:
         run = world.pipeline(m).run(lease)
-        state = await run.start(REQUEST)
+        state = await run.start(REQUEST, research_mode="fixed")  # counts below
         assert state.pause is not None
         state = await run.answer(state.pause, "cosy")
         assert state.pause is not None
@@ -345,8 +346,8 @@ async def test_a_failed_script_step_is_continued_on_a_rebuilt_pipeline() -> None
     )
     async with hold_run(world.saver, "r") as lease:
         run = world.pipeline(failing).run(lease)
-        with pytest.raises(ScriptError):
-            await run.start(REQUEST)
+        with pytest.raises(ScriptError):  # the script assumes fixed research (no calls)
+            await run.start(REQUEST, research_mode="fixed")
         state = await run.state()
         assert state.stopped
         assert state.plot is not None
@@ -487,3 +488,76 @@ async def test_the_run_index_keeps_other_runs_uploads_and_stray_user_docs_out() 
     assert await nobody.dense_search(query, 50, SearchFilter(user_supplied=True)) == []
     lexical = await index.lexical_search(query, 3)
     assert len(lexical) == 3
+
+
+async def test_a_run_in_research_agent_mode_records_the_mode_and_the_agents_work() -> None:
+    world = World()
+    m = model(*ONE_QUESTION)
+    async with hold_run(world.saver, "run-a") as lease:
+        run = world.pipeline(m).run(lease)
+        state = await run.start(REQUEST, research_mode="agent")
+        assert state.values["research_mode"] == "agent"
+        assert state.research_mode == "agent"
+        assert state.pause is not None
+        state = await run.answer(state.pause, "cosy")
+        assert state.pause is not None
+        assert state.pause.type == APPROVAL_INTERRUPT_TYPE
+    research = state.research
+    assert research is not None
+    assert research.mode == "agent"
+    agent = research.agent
+    assert agent is not None
+    assert agent.stop_reason == "completed"
+    assert len(agent.searches) == 1
+    assert [k.number for k in agent.kept] == [1, 2]
+    assert len(research.passages) == 2
+    # the agent's calls: search, keep x2, done: three calls of the research stage
+    research_calls = [e for e in world.ledger.entries if e.stage == "research"]
+    assert len(research_calls) == 3
+    assert {e.labels.get("prompt") for e in research_calls} == {"research/agent"}
+    assert {e.labels.get("agent") for e in research_calls} == {"research-agent"}
+
+
+async def test_a_run_defaults_to_the_research_agent() -> None:
+    world = World()
+    m = model(*ONE_QUESTION)
+    async with hold_run(world.saver, "run-d") as lease:
+        state = await world.pipeline(m).run(lease).start(REQUEST)
+        assert state.values["research_mode"] == DEFAULT_RESEARCH_MODE == "agent"
+        state = await world.pipeline(m).run(lease).answer(state.pause, "cosy")  # type: ignore[arg-type]
+    assert state.research is not None
+    assert state.research.mode == "agent"
+    assert state.research.agent is not None
+    assert [e for e in world.ledger.entries if e.stage == "research"]
+
+
+async def test_fixed_research_on_request_and_an_unknown_mode_refused() -> None:
+    world = World()
+    m = model(*ONE_QUESTION)
+    async with hold_run(world.saver, "run-f") as lease:
+        run = world.pipeline(m).run(lease)
+        with pytest.raises(ValueError, match="unknown research mode"):
+            await run.start(REQUEST, research_mode="magic")  # type: ignore[arg-type]
+        state = await run.start(REQUEST, research_mode="fixed")
+        assert state.values["research_mode"] == "fixed"
+        state = await run.answer(state.pause, "cosy")  # type: ignore[arg-type]
+    assert state.research is not None
+    assert state.research.mode == "fixed"
+    assert state.research.agent is None
+    assert not [e for e in world.ledger.entries if e.stage == "research"]
+
+
+async def test_a_run_without_a_recorded_mode_resumes_in_fixed_mode() -> None:
+    """A run started before the option existed has no research_mode in its state."""
+    world = World()
+    m = model(*ONE_QUESTION)
+    async with hold_run(world.saver, "run-o") as lease:
+        run = world.pipeline(m).run(lease)
+        old = {"run_id": "run-o", "request": REQUEST, "interview_request": REQUEST}
+        state = await run._invoke(old)  # what an older start wrote
+        assert "research_mode" not in state.values
+        assert state.research_mode == "fixed"
+        assert state.pause is not None
+        state = await world.pipeline(m).run(lease).answer(state.pause, "cosy")
+    assert state.research is not None
+    assert state.research.mode == "fixed"

@@ -36,10 +36,11 @@ uv run showrunner gate                                                          
 ```
 
 `--record` without `--only` re-records every eval (about 14 minutes on qwen3:8b with
-Ollama to itself; Ollama at `SHOWRUNNER_OLLAMA_URL` or 127.0.0.1:11434; the script eval
+Ollama to itself before the research agent became the default; the script eval alone,
+with the agent choosing each case's passages, now takes about 12; Ollama at `SHOWRUNNER_OLLAMA_URL` or 127.0.0.1:11434; the script eval
 needs the `ml` extra and the Postgres index at `SHOWRUNNER_DATABASE_URL`); evals not named
-by `--only` are replayed. The cassettes take 2.2 MB as JSON (interview 1.3 MB, script 0.7
-MB, storyboard 0.2 MB; about 100 KB compressed, as git stores them).
+by `--only` are replayed. The cassettes take 3.3 MB as JSON (interview 1.3 MB, script 1.9
+MB, storyboard 0.2 MB; about 180 KB compressed, as git stores them).
 A request missing from a cassette although no prompt changed (stage code, schemas, the
 subset, the storyboard's input scripts), or recorded calls never requested, stop the
 replay the same way. `--live --model provider[/model]` runs every eval live and records
@@ -58,7 +59,7 @@ near 100%, 7 for one near half; 3-4 of the 11 script cases; pooled counts are fi
 168 brief fields, 7 of 102 questions, 8 of 44 first-draft code checks, 5 of the 12
 storyboard scenes). A metric that could never fail at this size (its worst value is within
 its tolerance) is not gated, and the table and the baseline say so: today the per-case
-first-draft rate of the script eval (4/11) and both per-storyboard continuity rates (1/4,
+first-draft rate of the script eval (1/11) and both per-storyboard continuity rates (1/4,
 2/4); storyboard continuity is gated only through the per-scene counts. Uncalibrated
 critic scores and metrics true by construction are shown, not gated.
 
@@ -110,6 +111,18 @@ and why). `--compare REPORT.json` adds a table of the same numbers from an earli
 `uv run --extra media python -m evals.run scoring` runs the scorer validation
 (`evals/scoring.py`, GPU). The retrieval eval, `uv run --extra ml python -m evals.run
 retrieval`, needs the `ml` extra and the Postgres index.
+
+Research eval: `uv run --extra ml python -m evals.run research --model ollama/qwen3:8b`
+(`ml` extra, the Postgres index; about 12 minutes; the retrieval models run on the CPU so
+the GPU stays with the model) compares the research agent with the fixed searches on a
+rule stated before the run: A, the 32 labelled questions of `retrieval.yaml` (the agent
+on a question prompt against the first n passages of one fixed search, n = what it kept;
+precision@n, span recall@n, and questions with a labelled passage in what is handed on);
+B, research only on the 21 ground-truth briefs (passages handed on, overlap with the fixed
+set, top-ups, stop reasons, context clearings, loop nudges, seconds and tokens); plus
+four loop metrics that say whether the agent searched iteratively. It writes
+`evals/reports/research-*.md` and `.json`; `--limit N` is a smoke run on the first N
+questions and briefs. Measured numbers: [research-agent.md](research-agent.md).
 
 ## Cross-provider matrix
 

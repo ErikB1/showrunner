@@ -34,6 +34,11 @@
     # label set (evals/judges.py; no GPU, no model; refuses until labels exist)
     uv run python -m evals.run judges [--save-judge PATH]
 
+    # the research agent against the fixed searches (evals/research.py): 32 labelled
+    # questions and the 21 briefs, research only, on the rule fixed before the run (model +
+    # retrieval stack; the retrieval models run on the CPU, the GPU stays with the model)
+    uv run python -m evals.run research --model ollama/qwen3:8b
+
     # the security suite (evals/security.py): the injection cases offline on an obeying
     # scripted model (the hard properties), then live on --model (attack success rate;
     # the real retrieval stack, Postgres + ml extra); --offline: the offline half only
@@ -278,6 +283,27 @@ async def _judges(r: Resources) -> EvalReport:
     )
 
 
+async def _research(r: Resources) -> EvalReport:
+    from evals.research import run_research_eval
+
+    if r.model is None or r.index is None or r.reranker is None:
+        raise ValueError("the research eval needs a model, an index and a reranker")
+    return await run_research_eval(
+        r.model,
+        Retriever(r.index, r.reranker),
+        questions=load_retrieval_queries(r.retrieval_path),
+        documents=r.documents,
+        briefs=load_briefs(r.briefs_path),
+        model_label=r.model_label,
+        retrieval_label=(
+            f"{r.embedder_name} + {getattr(r.reranker, 'name', type(r.reranker).__name__)}"
+            f", {r.index_label}"
+        ),
+        effort=r.effort,
+        limit=r.limit,
+    )
+
+
 async def _security(r: Resources) -> EvalReport:
     from evals.security import run_security_command
 
@@ -349,6 +375,7 @@ EVALS: dict[str, EvalSpec] = {
     "keyframes": EvalSpec(_keyframes, needs_model=True, needs_media=True),
     "scoring": EvalSpec(writes_report=_scoring),
     "judges": EvalSpec(_judges),
+    "research": EvalSpec(_research, needs_model=True, needs_retrieval=True),
     "security": EvalSpec(_security),
     "matrix": EvalSpec(_matrix, needs_retrieval=True),
     "latency": EvalSpec(_latency),
@@ -396,7 +423,8 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--limit",
         type=int,
-        help="script / faithfulness / storyboard / keyframes: only the first N briefs by id",
+        help="script / faithfulness / storyboard / keyframes: only the first N briefs by id "
+        "(research: the first N questions and briefs, a smoke run)",
     )
     p.add_argument(
         "--scripts",
@@ -519,8 +547,12 @@ async def _main(args: argparse.Namespace) -> int:
         if any(s.needs_media for s in specs):
             resources.keyframes = await _media_stack(stack, resources)
         if any(s.needs_retrieval for s in specs):
-            embedder = SentenceTransformerEmbedder()
-            resources.reranker = CrossEncoderReranker()
+            # the research eval runs a local model on the GPU: retrieval stays on the CPU
+            from serve.runs import RAG_DEVICE
+
+            device = RAG_DEVICE if "research" in args.evals else None
+            embedder = SentenceTransformerEmbedder(device=device)
+            resources.reranker = CrossEncoderReranker(device=device)
             resources.index = await stack.enter_async_context(open_store(embedder))
             resources.embedder_name = embedder.name
             resources.index_label = "Postgres schema 'rag' (SHOWRUNNER_DATABASE_URL)"

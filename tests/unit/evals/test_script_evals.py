@@ -12,11 +12,13 @@ import yaml
 from evals.datasets import ASKABLE_FIELDS
 from evals.run import Resources, run_evals
 from kit.llm.factory import build_model
-from kit.testing import ScriptedModel, json_reply, refusal
+from kit.testing import ScriptedModel, json_reply, refusal, reply
 from studio.rag import FakeReranker
 from tests.unit.studio.stage_fakes import BRIEF, HITS, MemoryIndex
 from tests.unit.studio.test_plot import OUTLINE
 from tests.unit.studio.test_script import GOOD, draft, verdict
+
+RESEARCH_DONE = reply("Nothing to add.")
 
 
 def write_briefs(path: Path) -> Path:
@@ -41,11 +43,15 @@ async def test_script_and_faithfulness_reports_from_one_run(tmp_path: Path) -> N
     outline = json_reply(OUTLINE)
     model = ScriptedModel(
         [
+            # each case starts with the research agent (the default mode), which answers
+            # at once: code hands on the fixed searches' passages
             # a-accepted: accepted in round 1
+            RESEARCH_DONE,
             outline,
             draft(*GOOD),
             verdict(),
             # b-max-rounds: no citations (code rejects), then the critic fails "grounded" twice
+            RESEARCH_DONE,
             outline,
             draft([], [], []),
             draft(*GOOD),
@@ -53,6 +59,7 @@ async def test_script_and_faithfulness_reports_from_one_run(tmp_path: Path) -> N
             draft(*GOOD),
             verdict("grounded"),
             # c-plot-fails
+            RESEARCH_DONE,
             refusal(),
         ],
         provider="ollama",
@@ -82,7 +89,7 @@ async def test_script_and_faithfulness_reports_from_one_run(tmp_path: Path) -> N
     assert (accepted["outcome"], accepted["rounds"], accepted["ledger_calls"]) == (
         "accepted",
         1,
-        3,
+        4,  # the research agent, the outline, the draft, the verdict
     )
     assert (maxed["outcome"], maxed["rounds"]) == ("max_rounds", 3)
     assert [r["critic_called"] for r in maxed["round_records"]] == [False, True, True]
@@ -100,6 +107,7 @@ async def test_script_and_faithfulness_reports_from_one_run(tmp_path: Path) -> N
     md = s_md.read_text()
     for needle in (
         "interview-briefs@v2 (3 of 3 cases",
+        "research/agent@",
         "script/write@",
         "script/critic@",
         "script/rubric@",
@@ -129,7 +137,9 @@ async def test_script_and_faithfulness_reports_from_one_run(tmp_path: Path) -> N
 
 async def test_limit_runs_the_first_cases_by_id(tmp_path: Path) -> None:
     model = ScriptedModel(
-        [json_reply(OUTLINE), draft(*GOOD), verdict()], provider="ollama", model="qwen3:8b"
+        [RESEARCH_DONE, json_reply(OUTLINE), draft(*GOOD), verdict()],
+        provider="ollama",
+        model="qwen3:8b",
     )
     async with build_model(model) as setup:
         resources = Resources(

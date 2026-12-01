@@ -125,6 +125,7 @@ from serve.runs import (
     event_file,
 )
 from serve.spend import DEFAULT_CAPS, SpendCapError, SpendCaps, SpendGuard
+from studio.graph import DEFAULT_RESEARCH_MODE
 
 __all__ = [
     "UI_DIR",
@@ -178,6 +179,13 @@ class StartRun(BaseModel):
     model_config = ConfigDict(extra="forbid")
     request: Text = Field(description="What the video should be.")
     max_dollars: Dollars | None = Field(None, description="Default: the server's.")
+    research: Literal["fixed", "agent"] = Field(
+        DEFAULT_RESEARCH_MODE,
+        description=(
+            "Research mode: the fixed searches, or a tool-using agent that chooses its own "
+            "searches (needs a model with tool calling)."
+        ),
+    )
 
 
 class AnswerQuestion(BaseModel):
@@ -392,7 +400,9 @@ def build_app(
         """Start a run on a request; returns its view (status ``running``)."""
         service = service_of(request)
         try:
-            return await service.start(body.request, max_dollars=body.max_dollars)
+            return await service.start(
+                body.request, max_dollars=body.max_dollars, research_mode=body.research
+            )
         except RunSetupError as exc:
             raise ApiError(503, "setup", str(exc)) from exc
         except SpendCapError as exc:

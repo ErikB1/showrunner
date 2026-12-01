@@ -34,7 +34,11 @@ The run's dollar ceiling is the state's ``max_dollars`` (recorded when the run s
 unless the process overrides it (:attr:`RunBudgets.max_dollars`, set from
 ``--max-dollars`` on resume; the pipeline writes the effective ceiling into the state
 before the keyframes stage starts, which reads it from there). The research stage makes
-no priced calls (local retrieval), so it has no ceiling of its own.
+no model call in its fixed mode (local retrieval); its ceiling bounds the research agent
+(agent mode: up to 8 calls per attempt, 16 over the run, so a re-run after a crash is
+bounded too). The research stage never raises :class:`BudgetStopped`: when its ceiling
+is reached it skips the agent and returns the fixed searches' result, which costs
+nothing.
 """
 
 from __future__ import annotations
@@ -69,6 +73,9 @@ RUN_SCOPE = "run"
 STAGE_BUDGETS: Mapping[str, Budget] = {
     "interview": Budget(
         max_dollars=Decimal("0.25"), max_tokens=300_000, max_turns=60, max_seconds=600
+    ),
+    "research": Budget(
+        max_dollars=Decimal("0.10"), max_tokens=60_000, max_turns=16, max_seconds=300
     ),
     "plot": Budget(max_dollars=Decimal("0.10"), max_tokens=60_000, max_turns=6, max_seconds=600),
     "script": Budget(

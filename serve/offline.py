@@ -17,6 +17,11 @@ prompt                      answer
                             answer ("30 seconds" → 30, lists split at commas / semicolons,
                             "none" → ``[]``, a character as ``Name: description``)
 ``interview/default``       a fixed proposal for a field the client left to us
+``research/agent``          tool calls, decided from the message roles only: no tool
+                            message yet: ``search(<the brief's request>)`` (library); the
+                            last tool message answers a search and no ``keep`` call was
+                            made yet: ``keep`` the first two passage ids it shows, in
+                            one turn; otherwise the answer ``Done.``
 ``plot/outline``            a three-beat outline built from the brief
 ``script/write``            the suggested number of scenes, durations adding up exactly
                             to the brief's, every must-have in the visuals, short
@@ -84,8 +89,8 @@ from typing import Any
 
 from kit.artifacts import ArtifactStore, digest_of
 from kit.llm.pricing import PriceTable, parse_price_data
-from kit.llm.types import Request, Usage
-from kit.testing import ScriptedModel, ScriptedReply, json_reply
+from kit.llm.types import Request, Role, TextBlock, ToolCallBlock, ToolResultBlock, Usage
+from kit.testing import ScriptedModel, ScriptedReply, json_reply, reply, tool_call
 from studio.graph import MediaSetup
 from studio.media import FakeImageProvider, JobRunner, MediaRequest
 from studio.media.assembly import AssemblyProvider
@@ -97,6 +102,7 @@ from studio.stages.clips import VideoConfig
 from studio.stages.interview import DEFAULT_PROMPT, EXTRACT_PROMPT, QUESTION_PROMPT
 from studio.stages.keyframes import REVISE_PROMPT, SUBJECT_PROMPT, FakeImages
 from studio.stages.plot import OUTLINE_PROMPT
+from studio.stages.research import AGENT_PROMPT as RESEARCH_AGENT_PROMPT
 from studio.stages.script import CRITIC_PROMPT, WRITE_PROMPT
 from studio.stages.storyboard import BIBLE_PROMPT, SHOTS_PROMPT
 
@@ -402,10 +408,54 @@ _RULES: dict[str, Callable[[str, str], Any]] = {
 }
 
 
-def _reply(value: Any, request: Request) -> ScriptedReply:
+def _usage(request: Request, value: Any) -> Usage:
     prompt_chars = sum(len(m.text) for m in request.messages)
-    usage = Usage(input_tokens=prompt_chars // 4 + 1, output_tokens=len(repr(value)) // 4 + 1)
-    return json_reply(value, usage=usage)
+    return Usage(input_tokens=prompt_chars // 4 + 1, output_tokens=len(repr(value)) // 4 + 1)
+
+
+def _reply(value: Any, request: Request) -> ScriptedReply:
+    return json_reply(value, usage=_usage(request, value))
+
+
+_REQUEST_LINE = re.compile(r"^Request: (.*)$", re.MULTILINE)
+_PASSAGE_ID = re.compile(r'<passage id="(p\d+)"')
+
+
+def _research(request: Request) -> ScriptedReply:
+    """The ``research/agent`` rule of the module docstring (message roles only)."""
+    messages = request.messages
+    calls = [
+        b
+        for m in messages
+        if m.role is Role.ASSISTANT
+        for b in m.content
+        if isinstance(b, ToolCallBlock)
+    ]
+    if not any(m.role is Role.TOOL for m in messages):
+        found = _REQUEST_LINE.search(messages[0].text)
+        query = (found.group(1) if found else "short film").strip()[:200] or "short film"
+        args: dict[str, Any] = {"query": query, "scope": "library"}
+        return reply(tool_calls=[tool_call("search", args)], usage=_usage(request, args))
+    last_tool = max(i for i, m in enumerate(messages) if m.role is Role.TOOL)
+    asked = messages[last_tool - 1] if last_tool > 0 else None
+    searched = asked is not None and any(
+        isinstance(b, ToolCallBlock) and b.name == "search" for b in asked.content
+    )
+    if searched and not any(c.name == "keep" for c in calls):
+        shown = "".join(
+            c.text
+            for b in messages[last_tool].content
+            if isinstance(b, ToolResultBlock)
+            for c in b.content
+            if isinstance(c, TextBlock)
+        )
+        ids = _PASSAGE_ID.findall(shown)[:2]
+        if ids:
+            keeps = [
+                tool_call("keep", {"passage_id": i, "reason": "offline test model"}) for i in ids
+            ]
+            return reply(tool_calls=keeps, usage=_usage(request, ids))
+    return reply("Done.", usage=_usage(request, "Done."))
 
 
 def offline_responder() -> Callable[[Request], ScriptedReply]:
@@ -414,6 +464,8 @@ def offline_responder() -> Callable[[Request], ScriptedReply]:
 
     def respond(request: Request) -> ScriptedReply:
         prompt = request.metadata.get("prompt", "")
+        if prompt == RESEARCH_AGENT_PROMPT:
+            return _research(request)
         rule = _RULES.get(prompt)
         if rule is None:
             raise ValueError(f"the offline test model has no rule for prompt {prompt!r}")

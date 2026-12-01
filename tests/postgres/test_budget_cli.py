@@ -48,7 +48,8 @@ async def test_the_ceiling_stops_the_script_stage_and_a_resume_with_more_finishe
     free_dir, dir_ = tmp_path / "free", tmp_path / "bounded"
     free_dir.mkdir()
     dir_.mkdir()
-    free = Cli(free_dir, "run", "--provider", "offline", REQUEST)
+    # fixed research: the stage costs below count the other stages' calls
+    free = Cli(free_dir, "run", "--provider", "offline", "--research", "fixed", REQUEST)
     free_id = free.wait_for("Run id: ").removeprefix("Run id: ").strip()
     approve_both(free)
     out = free.finish()
@@ -57,7 +58,17 @@ async def test_the_ceiling_stops_the_script_stage_and_a_resume_with_more_finishe
     calls, cost = per_stage(read(free_dir, free_id))
     ceiling = cost["interview"] + cost["plot"]
 
-    first = Cli(dir_, "run", "--provider", "offline", "--max-dollars", str(ceiling), REQUEST)
+    first = Cli(
+        dir_,
+        "run",
+        "--provider",
+        "offline",
+        "--research",
+        "fixed",
+        "--max-dollars",
+        str(ceiling),
+        REQUEST,
+    )
     run_id = first.wait_for("Run id: ").removeprefix("Run id: ").strip()
     for _ in FIELDS:
         first.answer(ANSWERS[first.question()[1]])

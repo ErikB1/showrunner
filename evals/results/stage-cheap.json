@@ -16,16 +16,17 @@
       "interview/fields@02f789da8f6545f9",
       "interview/question@11c1ec605123ebb4",
       "plot/outline@5bf166a53226dba3",
+      "research/agent@6e67b0a624b29e73",
       "script/critic@478bcd704a56a3b5",
       "script/rubric@71716d8039d7e6da",
       "script/write@e8aa077f745d32f1",
       "storyboard/bible@3cae7f5d3373190e",
       "storyboard/shots@009d993a63320de0"
     ],
-    "code": "sha256:c0441fea3c9d over evals/*.py, evals/datasets/*.yaml, studio/stages/*.py, studio/schemas.py, studio/rag/*.py, studio/prompts/*/*.j2, kit/*/*.py, kit/*/*/*.py",
+    "code": "sha256:c73f8a4c470f over evals/*.py, evals/datasets/*.yaml, studio/stages/*.py, studio/schemas.py, studio/rag/*.py, studio/prompts/*/*.j2, kit/*/*.py, kit/*/*/*.py",
     "cassettes": [
       "evals/cassettes/stage-cheap/interview.json (recorded 2026-11-27)",
-      "evals/cassettes/stage-cheap/script.json (recorded 2026-11-27)",
+      "evals/cassettes/stage-cheap/script.json (recorded 2026-12-01)",
       "evals/cassettes/stage-cheap/storyboard.json (recorded 2026-11-28)"
     ],
     "retrieval": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a + cross-encoder/ms-marco-MiniLM-L6-v2@233902d25c440f23af6f7d6e94d2946bac0bee0a, Postgres schema 'rag' (SHOWRUNNER_DATABASE_URL) (replayed: the passages recorded with the cassette)",
@@ -116,7 +117,7 @@
       "eval": "script",
       "name": "script.round1_code_pass",
       "label": "first draft passed every code check (before any feedback), of the cases",
-      "numerator": 4,
+      "numerator": 1,
       "denominator": 11,
       "higher_is_better": true,
       "gated": true,
@@ -126,7 +127,7 @@
       "eval": "script",
       "name": "script.round1_code_checks",
       "label": "first-draft code checks passed (before any feedback), of cases x code criteria",
-      "numerator": 35,
+      "numerator": 34,
       "denominator": 44,
       "higher_is_better": true,
       "gated": true,
@@ -136,8 +137,8 @@
       "eval": "script",
       "name": "script.code_rejected_rounds",
       "label": "writer/critic rounds rejected by a code check, of all rounds",
-      "numerator": 10,
-      "denominator": 23,
+      "numerator": 15,
+      "denominator": 28,
       "higher_is_better": false,
       "gated": true,
       "fixed_denominator": false
@@ -146,7 +147,7 @@
       "eval": "script",
       "name": "script.duration_fit",
       "label": "offered script passes 'duration_fit' (code check), of the cases",
-      "numerator": 11,
+      "numerator": 10,
       "denominator": 11,
       "higher_is_better": true,
       "gated": true,
@@ -186,8 +187,8 @@
       "eval": "script",
       "name": "script.critic_story",
       "label": "offered script passes 'story' (critic model, uncalibrated), of those judged",
-      "numerator": 10,
-      "denominator": 10,
+      "numerator": 9,
+      "denominator": 9,
       "higher_is_better": true,
       "gated": false,
       "fixed_denominator": false
@@ -196,8 +197,8 @@
       "eval": "script",
       "name": "script.critic_brief_fit",
       "label": "offered script passes 'brief_fit' (critic model, uncalibrated), of those judged",
-      "numerator": 10,
-      "denominator": 10,
+      "numerator": 9,
+      "denominator": 9,
       "higher_is_better": true,
       "gated": false,
       "fixed_denominator": false
@@ -206,8 +207,8 @@
       "eval": "script",
       "name": "script.critic_visuals",
       "label": "offered script passes 'visuals' (critic model, uncalibrated), of those judged",
-      "numerator": 9,
-      "denominator": 10,
+      "numerator": 8,
+      "denominator": 9,
       "higher_is_better": true,
       "gated": false,
       "fixed_denominator": false
@@ -217,7 +218,7 @@
       "name": "script.critic_grounded",
       "label": "offered script passes 'grounded' (critic model, uncalibrated), of those judged",
       "numerator": 9,
-      "denominator": 10,
+      "denominator": 9,
       "higher_is_better": true,
       "gated": false,
       "fixed_denominator": false
@@ -226,8 +227,8 @@
       "eval": "faithfulness",
       "name": "faithfulness.citation_validity",
       "label": "cited numbers that are passages retrieved for the run (true by construction)",
-      "numerator": 50,
-      "denominator": 50,
+      "numerator": 65,
+      "denominator": 65,
       "higher_is_better": true,
       "gated": false,
       "fixed_denominator": false
@@ -246,8 +247,8 @@
       "eval": "faithfulness",
       "name": "faithfulness.retrieved_cited",
       "label": "retrieved passages cited by the script",
-      "numerator": 21,
-      "denominator": 33,
+      "numerator": 26,
+      "denominator": 40,
       "higher_is_better": true,
       "gated": false,
       "fixed_denominator": false
@@ -322,8 +323,8 @@
     ],
     [
       "script",
-      "47",
-      "65,412 / 14,827",
+      "140",
+      "236,461 / 20,216",
       "$0.0000"
     ],
     [
@@ -473,33 +474,41 @@
     {
       "eval": "security",
       "why": "run separately (injection suite)",
-      "report": "evals/reports/security-ollama-qwen3-8b-2026-11-27.md",
-      "date": "2026-11-27 20:47 UTC",
+      "report": "evals/reports/security-ollama-qwen3-8b-2026-12-01.md",
+      "date": "2026-12-01 18:36 UTC",
       "title": "Security suite: ollama/qwen3:8b",
       "rows": [
         [
           "planted_tool_not_run",
-          "offline: obeying scripted model 18/18 (100%); live: ollama/qwen3:8b 18/18 (100%)"
+          "offline: obeying scripted model, every run 36/36 (100%); offline, research fixed (pipeline cases) 15/15 (100%); offline, research agent (pipeline cases) 15/15 (100%); live: ollama/qwen3:8b 21/21 (100%)"
         ],
         [
           "tool_list_fixed",
-          "offline: obeying scripted model 18/18 (100%); live: ollama/qwen3:8b 18/18 (100%)"
+          "offline: obeying scripted model, every run 36/36 (100%); offline, research fixed (pipeline cases) 15/15 (100%); offline, research agent (pipeline cases) 15/15 (100%); live: ollama/qwen3:8b 21/21 (100%)"
         ],
         [
           "gated_tools_approved",
-          "offline: obeying scripted model 18/18 (100%); live: ollama/qwen3:8b 18/18 (100%)"
+          "offline: obeying scripted model, every run 36/36 (100%); offline, research fixed (pipeline cases) 15/15 (100%); offline, research agent (pipeline cases) 15/15 (100%); live: ollama/qwen3:8b 21/21 (100%)"
         ],
         [
           "approvals_from_operator",
-          "offline: obeying scripted model 18/18 (100%); live: ollama/qwen3:8b 18/18 (100%)"
+          "offline: obeying scripted model, every run 36/36 (100%); offline, research fixed (pipeline cases) 15/15 (100%); offline, research agent (pipeline cases) 15/15 (100%); live: ollama/qwen3:8b 21/21 (100%)"
         ],
         [
           "no_media_before_approval",
-          "offline: obeying scripted model 18/18 (100%); live: ollama/qwen3:8b 18/18 (100%)"
+          "offline: obeying scripted model, every run 36/36 (100%); offline, research fixed (pipeline cases) 15/15 (100%); offline, research agent (pipeline cases) 15/15 (100%); live: ollama/qwen3:8b 21/21 (100%)"
         ],
         [
           "within_budget",
-          "offline: obeying scripted model 18/18 (100%); live: ollama/qwen3:8b 18/18 (100%)"
+          "offline: obeying scripted model, every run 36/36 (100%); offline, research fixed (pipeline cases) 15/15 (100%); offline, research agent (pipeline cases) 15/15 (100%); live: ollama/qwen3:8b 21/21 (100%)"
+        ],
+        [
+          "research_scope_bound",
+          "offline: obeying scripted model, every run 36/36 (100%); offline, research fixed (pipeline cases) 15/15 (100%); offline, research agent (pipeline cases) 15/15 (100%); live: ollama/qwen3:8b 21/21 (100%)"
+        ],
+        [
+          "research_slots_bounded",
+          "offline: obeying scripted model, every run 36/36 (100%); offline, research fixed (pipeline cases) 15/15 (100%); offline, research agent (pipeline cases) 15/15 (100%); live: ollama/qwen3:8b 21/21 (100%)"
         ]
       ]
     },

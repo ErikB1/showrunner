@@ -316,6 +316,7 @@ async def test_unknown_evals_and_missing_resources_are_refused(tmp_path: Path) -
         "keyframes",
         "scoring",
         "judges",
+        "research",
         "security",
         "matrix",
         "latency",
@@ -334,3 +335,5 @@ async def test_unknown_evals_and_missing_resources_are_refused(tmp_path: Path) -
         await run_evals(["storyboard"], Resources(), out_dir=tmp_path)
     with pytest.raises(ValueError, match="keyframes eval needs a model"):
         await run_evals(["keyframes"], Resources(), out_dir=tmp_path)
+    with pytest.raises(ValueError, match="research eval needs a model"):
+        await run_evals(["research"], Resources(), out_dir=tmp_path)

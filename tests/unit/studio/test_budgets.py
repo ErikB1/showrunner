@@ -83,7 +83,7 @@ async def drive(pipeline: Pipeline, *, start: str | None = None) -> RunState:
     async with hold_run(pipeline.checkpointer, "r") as lease:
         run = pipeline.run(lease)
         state = await (
-            run.start("A fox in the snow.", max_dollars=start)
+            run.start("A fox in the snow.", max_dollars=start, research_mode="fixed")
             if start is not None
             else run.proceed()
         )

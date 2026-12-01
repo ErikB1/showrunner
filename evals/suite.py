@@ -71,6 +71,7 @@ from studio.rag import Citation, Passage, Retriever, SearchFilter
 from studio.rag.store import ChunkIndex
 from studio.stages import interview as interview_stage
 from studio.stages import plot as plot_stage
+from studio.stages import research as research_stage
 from studio.stages import script as script_stage
 from studio.stages import storyboard as storyboard_stage
 
@@ -110,6 +111,7 @@ PROMPTS: Mapping[str, tuple[tuple[Path, str], ...]] = {
         )
     ),
     "script": (
+        (research_stage.PROMPT_DIR, research_stage.AGENT_PROMPT),
         (plot_stage.PROMPT_DIR, plot_stage.OUTLINE_PROMPT),
         (script_stage.PROMPT_DIR, script_stage.WRITE_PROMPT),
         (script_stage.PROMPT_DIR, script_stage.CRITIC_PROMPT),

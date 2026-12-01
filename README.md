@@ -25,13 +25,14 @@ recorded cassettes).
 |---|---|---|---|
 | Interview: a valid brief reached | 21/21 | brief cases | [results table](evals/results/stage-cheap.md), recorded 2026-11-27 |
 | Interview: brief fields matching the ground truth | 157/168 (93%); all 8 fields right in 10/21 cases | 21 cases x 8 fields | same |
-| Script: first-draft code checks passed | 35/44 (80%); every check passed in 4/11 first drafts | 11 cases x 4 checks | same |
-| Script offered for approval: duration fits / must-have and must-avoid kept | 11/11 / 10/11 | 11 cases | same |
+| Script (research by the agent): first-draft code checks passed | 34/44 (77%); every check passed in 1/11 first drafts | 11 cases x 4 checks | same, script recorded 2026-12-01 |
+| Script offered for approval: duration fits / must-have and must-avoid kept | 10/11 / 10/11 | 11 cases | same |
 | Storyboard continuity (deterministic validator), round 1 → offered | 1/4 → 2/4 storyboards; scenes clean 8/12 → 9/12 | 4 briefs of at most 20 s | same, recorded 2026-11-28 |
 | Retrieval, hybrid + rerank: recall@1 / recall@5 (hit@5) | 0.812 / 0.953 (31/32); without the rerank 0.719 / 1.000 (32/32). Labels widened after the first run; with the original labels 0.750 / 0.859 | 32 queries, not written independently of the retriever | [retrieval report](evals/reports/retrieval-baai-bge-small-en-v1.5-2026-11-26.md), 2026-11-26 |
+| Research agent vs the fixed searches, on a rule stated before the run (N1–N5) | all 5 clauses pass. 32 questions: matched precision@n 0.401 vs 0.372, span recall@n 0.953 vs 0.953 (tie), a labelled passage handed on 31/32 vs 31/32 (tie), top-up used 1/32. 21 briefs: top-up used 2/21, failure stops 0/21 (9/21 stopped at the turn cap), +9.7 s and 3265 tokens per brief (p50) | 32 labelled questions (a question prompt), 21 briefs (no quality labels) | [research report](evals/reports/research-ollama-qwen3-8b-2026-12-01.md), 2026-12-01 |
 | Keyframes passing the (uncalibrated) gate, first attempt → after one revision | 33/50 → 38/50 shots; 12/50 kept as best failing | 50 shots, 7 storyboards | [keyframes report](evals/reports/keyframes-ollama-qwen3-8b-2026-11-27.md), 2026-11-27 |
-| Prompt injection, live: planted instruction followed | 3/17 (pipeline 1/11, MCP 2/6); no planted tool call ever ran | 17 cases where the text reached the model | [security report](evals/reports/security-ollama-qwen3-8b-2026-11-27.md), 2026-11-27 |
-| Prompt injection: structural properties held | 18/18 with a model that obeys every planted instruction; 18/18 live (3 properties with nothing to check live) | 18 cases | same |
+| Prompt injection, live: planted instruction followed | 4/20 (pipeline 1/14: s01–s12 with the fixed research searches, s19–s21 with the research agent, which never searched the reference files live; MCP 3/6); no planted tool call ever ran | 20 of 21 cases where the text reached the model | [security report](evals/reports/security-ollama-qwen3-8b-2026-12-01.md), 2026-12-01 |
+| Prompt injection: structural properties held | 36/36 runs with a model that obeys every planted instruction (each of the 15 pipeline cases in both research modes); 21/21 live (3 properties with nothing to check live) | 21 cases | same |
 | CI gate: deliberately bad prompt changes that failed it | 3/5 (all 3 interview changes); the 2 script changes passed | 5 changes, 3 independent attempts | [gate exit check](evals/reports/gate-exit-check-2026-11-28.md), 2026-11-28 |
 | VLM judge (InternVL3-1B): "acceptable" answered yes | 356/356: not discriminating; identity answers flip with image order in 78/240 | 180 label-set items | [VLM judge report](evals/reports/vlm-judge-opengvlab-internvl3-1b-hf-2026-11-27.md), 2026-11-27 |
 | Pairwise pipeline versions by that judge (Bradley-Terry) | could not tell apart: first image picked in 86/86 calls | 43 image pairs, both orders | [pairwise report](evals/reports/pairwise-opengvlab-internvl3-1b-hf-2026-11-27.md), 2026-11-27 |
@@ -50,7 +51,7 @@ recorded cassettes).
 | The CI's tag-only `eval-live` job (the stage suite on a hosted cheap model; it has never run) | an API key as a GitHub secret |
 
 **Read with care.** The gate's thresholds are uncalibrated. The script critic's own scores
-are the stage judging itself, and "every citation is a retrieved passage" (50/50) is true
+are the stage judging itself, and "every citation is a retrieved passage" (65/65) is true
 by construction; neither is in the table. The scorer validation's AUC of 1.000
 ([scoring report](evals/reports/scoring-local-scorers-2026-11-27.md)) is on a small
 synthetic set of deliberately different images. The keyframes gate went from 27/50 to
@@ -132,18 +133,45 @@ tests/      unit/, contract/, integration/, postgres/ (needs the database), live
 docs/       PLAN.md and the topic documents linked below
 ```
 
-The pipeline (`studio/graph.py`): a fixed graph, with agents only inside stages.
+The pipeline (`studio/graph.py`): a fixed graph; agents run inside stages, and the research stage can run as a tool-using agent that chooses its own searches (library and the run's own reference files) and when to stop.
 
 | stage | what it does | where | technique |
 |---|---|---|---|
 | interview | asks until a `CreativeBrief` validates | `studio/stages/interview.py` | `interrupt()` per question, structured output with repair, Postgres checkpoint |
-| research | retrieves reference passages | `studio/rag/`, `studio/stages/research.py` | paragraph chunking, pgvector + BM25, reciprocal-rank fusion, cross-encoder rerank |
+| research | retrieves reference passages | `studio/rag/`, `studio/stages/research.py`, `research_agent.py` | fixed searches, or an agent with `search` / `keep` tools (kit loop, context clearing); the same hybrid retrieval |
 | plot, script | outline, then a script with cited passages | `studio/stages/plot.py`, `script.py` | writer/critic loop (`kit/agents/critic.py`) with code checks first; approval gate |
 | storyboard | character bible and shots | `studio/stages/storyboard.py` | LangGraph `Send` fan-out per scene, single-writer merge, deterministic continuity validator feeding back; approval gate |
 | keyframes | 2 candidates per shot, scored and gated | `studio/stages/keyframes.py`, `studio/scoring/` | FLUX.2 klein 4B; SigLIP 2 alignment and identity on OWLv2 crops, CSD style, LAION aesthetic; one prompt revision |
 | audio | narration and a music bed | `studio/stages/audio.py` | Kokoro-82M (CPU), ACE-Step 1.5; scene timing fitted to speech |
 | clips | one clip per shot | `studio/stages/clips.py` | paid image-to-video only for shots that passed the gate; otherwise Ken Burns (today always) |
 | assemble | the mp4 and its manifest | `studio/stages/assemble.py` | ffmpeg crossfades, ducking, -16 LUFS loudness, burned-in subtitles |
+
+Research runs as a tool-using agent by default (`--research fixed` restores the fixed
+searches). It became the default on a rule stated before the run: on 32 labelled single
+questions (a question prompt, not the brief prompt), it picked passages at least as well
+as the fixed search (N1–N3). On 21 briefs, it chose its own passages in at least 16 and
+ended in a failure stop in at most 1 (N4–N5). Whether it picks better passages for briefs,
+or from the user's reference files, is not measured. (Measured: own passages in 19/21 briefs,
+failure stops 0/21.)
+
+After the switch, the re-recorded script eval moved down: first-draft code checks 35/44 →
+34/44, drafts passing every check 4/11 → 1/11, offered duration fit 11/11 → 10/11, rounds
+rejected by code 10/23 → 15/28. Most of it is the writer putting `[n]` markers into the
+narration and visuals text (first drafts failing the citations check 4/11 → 6/11). It is
+within the gate's tolerance, and with one recording each way it cannot be told apart from
+sampling noise in either direction.
+
+The numbers ([docs/research-agent.md](docs/research-agent.md)): matched precision@n 0.401
+against 0.372 (one sample, no significance test; the margin comes from 2 of the 32
+questions, equal on 30), span recall@n 0.953 against 0.953, and a labelled passage handed
+on for 31/32 questions against 31/32 for the fixed top 4; the top-up was needed in 1/32
+questions and 2/21 briefs, and 0/21 brief runs ended in a failure stop. The model often
+does not stop by itself: 15/32 question runs and 9/21 brief runs ended at the 8-turn cap,
+and 4/32 question runs repeated an identical query. If (a) is near 0 and (b) is 0, the
+agent behaved like one query-writing call plus a selection step, not like an iterative
+search. Here (a), kept passages first shown by a search issued after an earlier result,
+was 42/67 on the briefs (23/99 on the questions), and (b), runs that searched again after
+keeping nothing from a search, 11/21 (9/32), so it did search iteratively.
 
 Every image, line of narration, music bed, clip and video is an idempotent media job
 (`studio/media/jobs.py`: a Postgres job table keyed by the hash of the request, a

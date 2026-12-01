@@ -13,6 +13,7 @@
       "interview/fields@02f789da8f6545f9",
       "interview/question@11c1ec605123ebb4",
       "plot/outline@5bf166a53226dba3",
+      "research/agent@6e67b0a624b29e73",
       "script/critic@478bcd704a56a3b5",
       "script/rubric@71716d8039d7e6da",
       "script/write@e8aa077f745d32f1",
@@ -21,7 +22,7 @@
     ],
     "cassettes": [
       "evals/cassettes/stage-cheap/interview.json (recorded 2026-11-27)",
-      "evals/cassettes/stage-cheap/script.json (recorded 2026-11-27)",
+      "evals/cassettes/stage-cheap/script.json (recorded 2026-12-01)",
       "evals/cassettes/stage-cheap/storyboard.json (recorded 2026-11-28)"
     ]
   },
@@ -76,27 +77,27 @@
     },
     "script.round1_code_checks": {
       "label": "first-draft code checks passed (before any feedback), of cases x code criteria",
-      "numerator": 35,
+      "numerator": 34,
       "denominator": 44,
       "higher_is_better": true,
       "fixed_denominator": true,
-      "tolerance": 8
+      "tolerance": 9
     },
     "script.code_rejected_rounds": {
       "label": "writer/critic rounds rejected by a code check, of all rounds",
-      "numerator": 10,
-      "denominator": 23,
+      "numerator": 15,
+      "denominator": 28,
       "higher_is_better": false,
       "fixed_denominator": false,
-      "tolerance": 7
+      "tolerance": 8
     },
     "script.duration_fit": {
       "label": "offered script passes 'duration_fit' (code check), of the cases",
-      "numerator": 11,
+      "numerator": 10,
       "denominator": 11,
       "higher_is_better": true,
       "fixed_denominator": true,
-      "tolerance": 3
+      "tolerance": 4
     },
     "script.citations": {
       "label": "offered script passes 'citations' (code check), of the cases",
@@ -164,7 +165,7 @@
     }
   },
   "not_gated": {
-    "script.round1_code_pass": "first draft passed every code check (before any feedback), of the cases: 4/11, tolerance 5: even the worst possible value would be within the tolerance, so the gate could never fail it at this size",
+    "script.round1_code_pass": "first draft passed every code check (before any feedback), of the cases: 1/11, tolerance 4: even the worst possible value would be within the tolerance, so the gate could never fail it at this size",
     "storyboard.continuity_first": "continuity passed in round 1 (before validator feedback), of the cases: 1/4, tolerance 3: even the worst possible value would be within the tolerance, so the gate could never fail it at this size",
     "storyboard.continuity_final": "continuity passed on the offered storyboard (after feedback), of the cases: 2/4, tolerance 3: even the worst possible value would be within the tolerance, so the gate could never fail it at this size"
   }

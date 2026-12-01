@@ -2,7 +2,8 @@
 
 For each case of the brief dataset, the ground-truth brief (:func:`evals.datasets.case_brief`)
 goes through the real stages: research (:class:`studio.stages.research.ResearchStage`,
-the retriever given), plot (:class:`~studio.stages.plot.PlotStage`) and script
+the retriever given, in the pipeline's default mode :data:`studio.graph.DEFAULT_RESEARCH_MODE`:
+the research agent on the same model), plot (:class:`~studio.stages.plot.PlotStage`) and script
 (:class:`~studio.stages.script.ScriptStage`, its writer/critic loop on the rubric, then
 the approval pause). The eval approves the first script offered, with no revisions, and
 records what the stage reports: the loop's own outcome (``accepted`` / ``max_rounds`` /
@@ -45,11 +46,12 @@ from kit.llm.errors import LLMError
 from kit.llm.ledger import Ledger
 from kit.llm.types import Effort, Usage
 from kit.runtime import new_id
+from studio.graph import DEFAULT_RESEARCH_MODE
 from studio.rag import Retriever
 from studio.schemas import BriefDraft, CreativeBrief
 from studio.stages.interview import InterviewResult
 from studio.stages.plot import PlotError, PlotStage
-from studio.stages.research import ResearchResult, ResearchStage
+from studio.stages.research import ResearchMode, ResearchResult, ResearchStage
 from studio.stages.script import (
     ScriptError,
     ScriptResult,
@@ -108,13 +110,16 @@ async def run_script_case(
     script_stage: ScriptStage,
     ledger: Ledger,
     run_id: str,
+    research_mode: ResearchMode = DEFAULT_RESEARCH_MODE,
 ) -> dict[str, Any]:
-    """Research → plot → script for one case, approving the first script; the per-case
-    record (JSON-ready)."""
+    """Research (in ``research_mode``) → plot → script for one case, approving the first
+    script; the per-case record (JSON-ready)."""
     brief = case_brief(case)
     started = time.monotonic()
     record: dict[str, Any] = {"id": case.id, "run_id": run_id, "failed_stage": None, "error": None}
-    research: ResearchResult = await research_stage.research(brief, run_id=run_id)
+    research: ResearchResult = await research_stage.research(
+        brief, run_id=run_id, mode=research_mode
+    )
     record["retrieved"] = [
         {"number": p.number, "chunk_id": p.chunk_id, "query": p.query} for p in research.passages
     ]
@@ -224,7 +229,7 @@ class ScriptRuns:
         """The per-case records and the shared stamp (runs the pipeline the first time)."""
         if self._cases is None:
             started = datetime.now(UTC)
-            research = ResearchStage(self.retriever)
+            research = ResearchStage(self.retriever, self.model, effort=self.effort)
             plot = PlotStage(self.model, effort=self.effort)
             script = ScriptStage(self.model, effort=self.effort)
             token = new_id()[:8]
@@ -241,7 +246,13 @@ class ScriptRuns:
                 for case in chosen
             ]
             self.criteria = [(c.name, c.judged_by) for c in script.rubric.criteria]
-            prompts = [plot.outline_prompt, script.write_prompt, script.critic_prompt]
+            assert research.agent_prompt is not None
+            prompts = [
+                research.agent_prompt,
+                plot.outline_prompt,
+                script.write_prompt,
+                script.critic_prompt,
+            ]
             refs = [f"{p.name}@{p.version}" for p in prompts]
             refs.append(f"{script.rubric_prompt.name}@{script.rubric_prompt.version}")
             n, total = len(chosen), len(self.dataset.cases)

@@ -121,12 +121,20 @@ subset in the gate (today only a large change fails it: section 4).
 
 - Interview: 157/168 brief fields match the ground truth, but only 10/21 cases match on
   all 8 fields; 6/103 questions asked for a field already given.
-- Script: first drafts pass 35/44 code checks and only 4/11 pass every check; 10/23
-  writer/critic rounds were rejected by a code check before the critic saw them. The
-  offered script still misses a must-have or must-avoid term in 1/11 cases.
-- The critic's own scores (story, brief fit, visuals, grounded: 9-10 of 10) are the same
+- Script (recorded 2026-12-01, with the research agent choosing the passages): first
+  drafts pass 34/44 code checks and only 1/11 pass every check; 15/28 writer/critic
+  rounds were rejected by a code check before the critic saw them. The offered script
+  still misses a must-have or must-avoid term in 1/11 cases and the duration in 1/11.
+  With the fixed searches (recorded 2026-11-27) the same numbers were 35/44, 4/11, 10/23,
+  1/11 and 0/11: within the gate's tolerances, one recording each, so not separable from
+  sampling noise. Most of the drop is the citations check: first drafts that wrote `[n]`
+  markers into the narration or visuals text went from 4/11 to 6/11 (five of those six
+  had four passages in the prompt; the fixed searches gave three); first-draft duration
+  failures stayed at 2/11, and the writer prompts grew by about 100 tokens, far inside
+  the window.
+- The critic's own scores (story, brief fit, visuals, grounded: 8-9 of 9) are the same
   model judging its own writer, uncalibrated: not quality measurements. Faithfulness
-  "cited numbers that are retrieved passages" 50/50 is true by construction (the stage
+  "cited numbers that are retrieved passages" 65/65 is true by construction (the stage
   refuses other citations); whether a passage supports its scene is not measured.
 
 **Interpretation.** The code checks and the feedback loop do the work: the model's first
