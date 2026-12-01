@@ -216,7 +216,7 @@ live is described in `tests/contract/README.md`.
 - **No hosted video model.** Clips are animated stills (Ken Burns); the rule "paid video
   only for shots that passed the gate" is tested with a priced fake.
 - **Small samples.** 4 to 21 cases per stage in the results table, 50 shots for
-  keyframes, 17 injection cases, 6 finished shorts. The gate catches only large changes
+  keyframes, 20 injection cases, 6 finished shorts. The gate catches only large changes
   in the script and storyboard stages.
 - **Uncalibrated judgement.** The gate's thresholds, the script critic and the VLM judge
   are not checked against a person yet; the only local VLM (1B) is position-driven.

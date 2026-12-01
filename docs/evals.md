@@ -56,7 +56,7 @@ the metric, baseline -> now and the tolerance) or an improvement (reported). A m
 missing from the run, or a fixed denominator that changed, fails too. What it can detect
 is set by the denominators: a drop of more than 3 of the 21 interview cases for a metric
 near 100%, 7 for one near half; 3-4 of the 11 script cases; pooled counts are finer (10 of
-168 brief fields, 7 of 102 questions, 8 of 44 first-draft code checks, 5 of the 12
+168 brief fields, 7 of 102 questions, 9 of 44 first-draft code checks, 5 of the 12
 storyboard scenes). A metric that could never fail at this size (its worst value is within
 its tolerance) is not gated, and the table and the baseline say so: today the per-case
 first-draft rate of the script eval (1/11) and both per-storyboard continuity rates (1/4,
