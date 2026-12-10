@@ -1,0 +1,4239 @@
+{
+  "eval": "matrix",
+  "stamp": {
+    "date": "2026-12-10 17:46 UTC",
+    "providers": [
+      "anthropic/claude-haiku-5-5: ran",
+      "gemini/gemini-3.5-flash-lite: ran",
+      "openai/gpt-6-luna: ran"
+    ],
+    "dataset": "interview-briefs, subset matrix@v1 (interview 6, script 4, storyboard 3)",
+    "retrieval": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a + cross-encoder/ms-marco-MiniLM-L6-v2@233902d25c440f23af6f7d6e94d2946bac0bee0a, Postgres schema 'rag' (SHOWRUNNER_DATABASE_URL)",
+    "code": "sha256:b829b9af8127 over evals/matrix.py, evals/interview.py, evals/script.py, evals/storyboard.py, studio/stages/*.py, studio/prompts/**/*.j2"
+  },
+  "summary": {
+    "providers": {
+      "anthropic/claude-haiku-5-5": {
+        "status": "ran",
+        "dollars": "0.0345828",
+        "stages": {
+          "interview": {
+            "quality": [
+              [
+                "brief fields matching the ground truth",
+                45,
+                48
+              ],
+              [
+                "valid brief reached",
+                6,
+                6
+              ]
+            ],
+            "error": null,
+            "calls": 95
+          },
+          "script": {
+            "quality": [
+              [
+                "offered scripts passing all code checks",
+                3,
+                3
+              ],
+              [
+                "script offered for approval",
+                3,
+                4
+              ],
+              [
+                "critic accepted (uncalibrated)",
+                0,
+                3
+              ]
+            ],
+            "error": null,
+            "calls": 26
+          },
+          "storyboard": {
+            "quality": [
+              [
+                "continuity passed after feedback",
+                3,
+                3
+              ],
+              [
+                "shot durations fit the script",
+                3,
+                3
+              ]
+            ],
+            "error": null,
+            "calls": 12
+          }
+        },
+        "wall_seconds": 260.4
+      },
+      "gemini/gemini-3.5-flash-lite": {
+        "status": "ran",
+        "dollars": "0.0622553",
+        "stages": {
+          "interview": {
+            "quality": [
+              [
+                "brief fields matching the ground truth",
+                45,
+                48
+              ],
+              [
+                "valid brief reached",
+                6,
+                6
+              ]
+            ],
+            "error": null,
+            "calls": 91
+          },
+          "script": {
+            "quality": [
+              [
+                "offered scripts passing all code checks",
+                4,
+                4
+              ],
+              [
+                "script offered for approval",
+                4,
+                4
+              ],
+              [
+                "critic accepted (uncalibrated)",
+                4,
+                4
+              ]
+            ],
+            "error": null,
+            "calls": 42
+          },
+          "storyboard": {
+            "quality": [
+              [
+                "continuity passed after feedback",
+                3,
+                3
+              ],
+              [
+                "shot durations fit the script",
+                3,
+                3
+              ]
+            ],
+            "error": null,
+            "calls": 12
+          }
+        },
+        "wall_seconds": 115.6
+      },
+      "openai/gpt-6-luna": {
+        "status": "ran",
+        "dollars": "0.017997100",
+        "stages": {
+          "interview": {
+            "quality": [
+              [
+                "brief fields matching the ground truth",
+                45,
+                48
+              ],
+              [
+                "valid brief reached",
+                6,
+                6
+              ]
+            ],
+            "error": null,
+            "calls": 93
+          },
+          "script": {
+            "quality": [
+              [
+                "offered scripts passing all code checks",
+                2,
+                2
+              ],
+              [
+                "script offered for approval",
+                2,
+                4
+              ],
+              [
+                "critic accepted (uncalibrated)",
+                0,
+                2
+              ]
+            ],
+            "error": null,
+            "calls": 38
+          },
+          "storyboard": {
+            "quality": [
+              [
+                "continuity passed after feedback",
+                3,
+                3
+              ],
+              [
+                "shot durations fit the script",
+                3,
+                3
+              ]
+            ],
+            "error": null,
+            "calls": 13
+          }
+        },
+        "wall_seconds": 288.9
+      }
+    }
+  },
+  "cases": [
+    {
+      "provider": "anthropic/claude-haiku-5-5",
+      "stage": "interview",
+      "error": null,
+      "cases": [
+        {
+          "id": "b01-vague-fox",
+          "wall_seconds": 31.868
+        },
+        {
+          "id": "b02-vague-bakery",
+          "wall_seconds": 22.043
+        },
+        {
+          "id": "b03-vague-saving",
+          "wall_seconds": 23.7
+        },
+        {
+          "id": "b04-vague-music-video",
+          "wall_seconds": 26.268
+        },
+        {
+          "id": "b05-vague-birthday",
+          "wall_seconds": 24.297
+        },
+        {
+          "id": "b07-halloween-kids",
+          "wall_seconds": 15.723
+        }
+      ],
+      "calls": [
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 3224.8785800002224,
+          "input_tokens": 1557,
+          "output_tokens": 106,
+          "dollars": "0.0002087"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 2638.7404769993736,
+          "input_tokens": 548,
+          "output_tokens": 40,
+          "dollars": "0.0000748"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 2010.3434679986094,
+          "input_tokens": 1648,
+          "output_tokens": 89,
+          "dollars": "0.0002093"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1244.7580350017233,
+          "input_tokens": 564,
+          "output_tokens": 47,
+          "dollars": "0.0000799"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 3641.5879739979573,
+          "input_tokens": 1648,
+          "output_tokens": 85,
+          "dollars": "0.0002073"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1058.9334520009288,
+          "input_tokens": 577,
+          "output_tokens": 58,
+          "dollars": "0.0000867"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1640.4066360009892,
+          "input_tokens": 1666,
+          "output_tokens": 87,
+          "dollars": "0.0002101"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1281.027565997647,
+          "input_tokens": 594,
+          "output_tokens": 35,
+          "dollars": "0.0000769"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 3127.0991179990233,
+          "input_tokens": 1645,
+          "output_tokens": 391,
+          "dollars": "0.0003600"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1455.8710620003694,
+          "input_tokens": 642,
+          "output_tokens": 67,
+          "dollars": "0.0000977"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 2852.362212001026,
+          "input_tokens": 1680,
+          "output_tokens": 78,
+          "dollars": "0.000207"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 932.5992310004949,
+          "input_tokens": 605,
+          "output_tokens": 42,
+          "dollars": "0.0000815"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1334.3242279988772,
+          "input_tokens": 1663,
+          "output_tokens": 81,
+          "dollars": "0.0002068"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1486.940490998677,
+          "input_tokens": 614,
+          "output_tokens": 40,
+          "dollars": "0.0000814"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1100.5794929988042,
+          "input_tokens": 1649,
+          "output_tokens": 87,
+          "dollars": "0.0002084"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1022.4472150002839,
+          "input_tokens": 632,
+          "output_tokens": 48,
+          "dollars": "0.0000872"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1220.1321390020894,
+          "input_tokens": 1659,
+          "output_tokens": 85,
+          "dollars": "0.0002084"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1567.955329999677,
+          "input_tokens": 1562,
+          "output_tokens": 78,
+          "dollars": "0.0001952"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1064.7017810006218,
+          "input_tokens": 520,
+          "output_tokens": 49,
+          "dollars": "0.0000765"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1606.0911519998626,
+          "input_tokens": 1662,
+          "output_tokens": 96,
+          "dollars": "0.0002142"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 972.1410580023075,
+          "input_tokens": 545,
+          "output_tokens": 44,
+          "dollars": "0.0000765"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 973.5803980001947,
+          "input_tokens": 1645,
+          "output_tokens": 85,
+          "dollars": "0.0002070"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1158.4477789983794,
+          "input_tokens": 558,
+          "output_tokens": 62,
+          "dollars": "0.0000868"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1556.0361520001607,
+          "input_tokens": 1684,
+          "output_tokens": 106,
+          "dollars": "0.0002214"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 975.6885059978231,
+          "input_tokens": 590,
+          "output_tokens": 42,
+          "dollars": "0.000080"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1435.603424000874,
+          "input_tokens": 1648,
+          "output_tokens": 78,
+          "dollars": "0.0002038"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1134.6014640002977,
+          "input_tokens": 600,
+          "output_tokens": 54,
+          "dollars": "0.000087"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1458.3247020018462,
+          "input_tokens": 1672,
+          "output_tokens": 81,
+          "dollars": "0.0002077"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1834.1328899987275,
+          "input_tokens": 610,
+          "output_tokens": 70,
+          "dollars": "0.000096"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1763.115273002768,
+          "input_tokens": 1676,
+          "output_tokens": 78,
+          "dollars": "0.0002066"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1047.9676340000879,
+          "input_tokens": 616,
+          "output_tokens": 49,
+          "dollars": "0.0000861"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1037.2301759998663,
+          "input_tokens": 1659,
+          "output_tokens": 94,
+          "dollars": "0.0002129"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1014.0520069980994,
+          "input_tokens": 639,
+          "output_tokens": 44,
+          "dollars": "0.0000859"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1096.6898959995888,
+          "input_tokens": 1654,
+          "output_tokens": 81,
+          "dollars": "0.0002059"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1196.2047929991968,
+          "input_tokens": 1555,
+          "output_tokens": 78,
+          "dollars": "0.0001945"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1010.649669002305,
+          "input_tokens": 513,
+          "output_tokens": 34,
+          "dollars": "0.0000683"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1548.4447599992563,
+          "input_tokens": 1648,
+          "output_tokens": 89,
+          "dollars": "0.0002093"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 2683.7644260012894,
+          "input_tokens": 542,
+          "output_tokens": 49,
+          "dollars": "0.0000787"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1453.0309889996715,
+          "input_tokens": 1656,
+          "output_tokens": 91,
+          "dollars": "0.0002111"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 2677.6110700011486,
+          "input_tokens": 561,
+          "output_tokens": 57,
+          "dollars": "0.0000846"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1504.6404330023506,
+          "input_tokens": 1669,
+          "output_tokens": 95,
+          "dollars": "0.0002144"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1266.3715800008504,
+          "input_tokens": 584,
+          "output_tokens": 35,
+          "dollars": "0.0000759"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1799.6881040016888,
+          "input_tokens": 1643,
+          "output_tokens": 79,
+          "dollars": "0.0002038"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1029.8665330010408,
+          "input_tokens": 590,
+          "output_tokens": 48,
+          "dollars": "0.000083"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1528.8704809972842,
+          "input_tokens": 1657,
+          "output_tokens": 103,
+          "dollars": "0.0002172"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1315.014665997296,
+          "input_tokens": 620,
+          "output_tokens": 49,
+          "dollars": "0.0000865"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1705.0222199977725,
+          "input_tokens": 1659,
+          "output_tokens": 93,
+          "dollars": "0.0002124"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1282.3350569997274,
+          "input_tokens": 643,
+          "output_tokens": 40,
+          "dollars": "0.0000843"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1370.2118520013755,
+          "input_tokens": 1651,
+          "output_tokens": 86,
+          "dollars": "0.0002081"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1064.8281280009542,
+          "input_tokens": 1560,
+          "output_tokens": 82,
+          "dollars": "0.000197"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1552.8757629981556,
+          "input_tokens": 528,
+          "output_tokens": 43,
+          "dollars": "0.0000743"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1441.3227990007726,
+          "input_tokens": 1654,
+          "output_tokens": 95,
+          "dollars": "0.0002129"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 987.9762300006405,
+          "input_tokens": 550,
+          "output_tokens": 49,
+          "dollars": "0.0000795"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1014.1925950010773,
+          "input_tokens": 1653,
+          "output_tokens": 88,
+          "dollars": "0.0002093"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1003.1059009997989,
+          "input_tokens": 567,
+          "output_tokens": 36,
+          "dollars": "0.0000747"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 4014.7356470006343,
+          "input_tokens": 1648,
+          "output_tokens": 450,
+          "dollars": "0.0003898"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1655.8385899988934,
+          "input_tokens": 614,
+          "output_tokens": 74,
+          "dollars": "0.0000984"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1168.421712001873,
+          "input_tokens": 1688,
+          "output_tokens": 78,
+          "dollars": "0.0002078"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1486.865504000889,
+          "input_tokens": 577,
+          "output_tokens": 76,
+          "dollars": "0.0000957"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1273.7096630007727,
+          "input_tokens": 1693,
+          "output_tokens": 81,
+          "dollars": "0.0002098"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1822.2598600004858,
+          "input_tokens": 587,
+          "output_tokens": 50,
+          "dollars": "0.0000837"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1274.378980997426,
+          "input_tokens": 1665,
+          "output_tokens": 112,
+          "dollars": "0.0002225"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1324.9947340009385,
+          "input_tokens": 626,
+          "output_tokens": 42,
+          "dollars": "0.0000836"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1646.9014059985057,
+          "input_tokens": 1648,
+          "output_tokens": 89,
+          "dollars": "0.0002093"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1518.0312439988484,
+          "input_tokens": 645,
+          "output_tokens": 57,
+          "dollars": "0.0000930"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1618.5269710003922,
+          "input_tokens": 1665,
+          "output_tokens": 84,
+          "dollars": "0.0002085"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1074.3252149986802,
+          "input_tokens": 1559,
+          "output_tokens": 78,
+          "dollars": "0.0001949"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1029.5975749977515,
+          "input_tokens": 517,
+          "output_tokens": 41,
+          "dollars": "0.0000722"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1561.7519829975208,
+          "input_tokens": 1647,
+          "output_tokens": 96,
+          "dollars": "0.0002127"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 999.2180090011971,
+          "input_tokens": 541,
+          "output_tokens": 63,
+          "dollars": "0.0000856"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1404.4432320006308,
+          "input_tokens": 1667,
+          "output_tokens": 88,
+          "dollars": "0.0002107"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1083.0786900005478,
+          "input_tokens": 557,
+          "output_tokens": 64,
+          "dollars": "0.0000877"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1436.8563819989504,
+          "input_tokens": 1669,
+          "output_tokens": 78,
+          "dollars": "0.0002059"
+        },
+        {
+          "agent": "interview-default",
+          "prompt": "interview/default",
+          "purpose": "primary",
+          "latency_ms": 1497.254443998827,
+          "input_tokens": 1593,
+          "output_tokens": 153,
+          "dollars": "0.0002358"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1365.8269719999225,
+          "input_tokens": 635,
+          "output_tokens": 39,
+          "dollars": "0.0000830"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1245.0358040005085,
+          "input_tokens": 1643,
+          "output_tokens": 78,
+          "dollars": "0.0002033"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1492.3540119998506,
+          "input_tokens": 645,
+          "output_tokens": 44,
+          "dollars": "0.0000865"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1153.0576140030462,
+          "input_tokens": 1666,
+          "output_tokens": 81,
+          "dollars": "0.0002071"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1217.0528810020187,
+          "input_tokens": 655,
+          "output_tokens": 66,
+          "dollars": "0.0000985"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1831.297495002218,
+          "input_tokens": 1684,
+          "output_tokens": 151,
+          "dollars": "0.0002439"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1583.2377179976902,
+          "input_tokens": 731,
+          "output_tokens": 56,
+          "dollars": "0.0001011"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1071.1056250002002,
+          "input_tokens": 1664,
+          "output_tokens": 92,
+          "dollars": "0.0002124"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1164.421224999387,
+          "input_tokens": 752,
+          "output_tokens": 53,
+          "dollars": "0.0001017"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1648.5472150015994,
+          "input_tokens": 1668,
+          "output_tokens": 88,
+          "dollars": "0.0002108"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1421.801360000245,
+          "input_tokens": 1564,
+          "output_tokens": 84,
+          "dollars": "0.0001984"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1763.2232219984871,
+          "input_tokens": 545,
+          "output_tokens": 67,
+          "dollars": "0.0000880"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1070.7020619993273,
+          "input_tokens": 1677,
+          "output_tokens": 92,
+          "dollars": "0.0002137"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1281.179436999082,
+          "input_tokens": 569,
+          "output_tokens": 47,
+          "dollars": "0.0000804"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1134.1976000003342,
+          "input_tokens": 1666,
+          "output_tokens": 81,
+          "dollars": "0.0002071"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1018.9389570005005,
+          "input_tokens": 579,
+          "output_tokens": 57,
+          "dollars": "0.0000864"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1727.9727079985605,
+          "input_tokens": 1669,
+          "output_tokens": 118,
+          "dollars": "0.0002259"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1344.578989999718,
+          "input_tokens": 622,
+          "output_tokens": 59,
+          "dollars": "0.0000917"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1710.2798739979335,
+          "input_tokens": 1666,
+          "output_tokens": 90,
+          "dollars": "0.0002116"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1446.780365997256,
+          "input_tokens": 642,
+          "output_tokens": 43,
+          "dollars": "0.0000857"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1548.37623399726,
+          "input_tokens": 1658,
+          "output_tokens": 91,
+          "dollars": "0.0002113"
+        }
+      ]
+    },
+    {
+      "provider": "anthropic/claude-haiku-5-5",
+      "stage": "script",
+      "error": null,
+      "cases": [
+        {
+          "id": "b01-vague-fox",
+          "wall_seconds": 24.393
+        },
+        {
+          "id": "b03-vague-saving",
+          "wall_seconds": 24.328
+        },
+        {
+          "id": "b05-vague-birthday",
+          "wall_seconds": 16.45
+        },
+        {
+          "id": "b09-budget-app",
+          "wall_seconds": 26.581
+        }
+      ],
+      "calls": [
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1777.9522300006647,
+          "input_tokens": 1038,
+          "output_tokens": 257,
+          "dollars": "0.0002323"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1674.069918000896,
+          "input_tokens": 3644,
+          "output_tokens": 231,
+          "dollars": "0.0004799"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 2253.003941001225,
+          "input_tokens": 4651,
+          "output_tokens": 414,
+          "dollars": "0.0006721"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1253.3247629980906,
+          "input_tokens": 5267,
+          "output_tokens": 136,
+          "dollars": "0.0005947"
+        },
+        {
+          "agent": "plot-outline",
+          "prompt": "plot/outline",
+          "purpose": "primary",
+          "latency_ms": 4059.5953009978984,
+          "input_tokens": 2438,
+          "output_tokens": 267,
+          "dollars": "0.0003773"
+        },
+        {
+          "agent": "script-writer",
+          "prompt": "script/write",
+          "purpose": "primary",
+          "latency_ms": 7077.824119001889,
+          "input_tokens": 3246,
+          "output_tokens": 1177,
+          "dollars": "0.0009131"
+        },
+        {
+          "agent": "script-critic",
+          "prompt": "script/critic",
+          "purpose": "primary",
+          "latency_ms": 5652.224354998907,
+          "input_tokens": 3678,
+          "output_tokens": 800,
+          "dollars": "0.0007678"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1596.5587150021747,
+          "input_tokens": 1049,
+          "output_tokens": 241,
+          "dollars": "0.0002254"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 2961.0566819974338,
+          "input_tokens": 3679,
+          "output_tokens": 558,
+          "dollars": "0.0006469"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1334.0430919997743,
+          "input_tokens": 4439,
+          "output_tokens": 122,
+          "dollars": "0.0005049"
+        },
+        {
+          "agent": "plot-outline",
+          "prompt": "plot/outline",
+          "purpose": "primary",
+          "latency_ms": 4967.946261000179,
+          "input_tokens": 2150,
+          "output_tokens": 486,
+          "dollars": "0.000458"
+        },
+        {
+          "agent": "script-writer",
+          "prompt": "script/write",
+          "purpose": "primary",
+          "latency_ms": 6988.874814000155,
+          "input_tokens": 3035,
+          "output_tokens": 1281,
+          "dollars": "0.0009440"
+        },
+        {
+          "agent": "script-critic",
+          "prompt": "script/critic",
+          "purpose": "primary",
+          "latency_ms": 6187.36114299827,
+          "input_tokens": 3501,
+          "output_tokens": 800,
+          "dollars": "0.0007501"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1574.1395299992291,
+          "input_tokens": 1046,
+          "output_tokens": 235,
+          "dollars": "0.0002221"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 2592.36628799772,
+          "input_tokens": 3670,
+          "output_tokens": 443,
+          "dollars": "0.0005885"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1231.8624209983682,
+          "input_tokens": 4257,
+          "output_tokens": 94,
+          "dollars": "0.0004727"
+        },
+        {
+          "agent": "plot-outline",
+          "prompt": "plot/outline",
+          "purpose": "primary",
+          "latency_ms": 3406.1768850006047,
+          "input_tokens": 2065,
+          "output_tokens": 373,
+          "dollars": "0.0003930"
+        },
+        {
+          "agent": "script-writer",
+          "prompt": "script/write",
+          "purpose": "primary",
+          "latency_ms": 7374.488899000426,
+          "input_tokens": 2979,
+          "output_tokens": 1400,
+          "dollars": "0.0009979"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1847.8918559994781,
+          "input_tokens": 1052,
+          "output_tokens": 322,
+          "dollars": "0.0002662"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 2297.4218540002767,
+          "input_tokens": 3811,
+          "output_tokens": 328,
+          "dollars": "0.0005451"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 2971.6117560019484,
+          "input_tokens": 4863,
+          "output_tokens": 584,
+          "dollars": "0.0007783"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1460.9256559997448,
+          "input_tokens": 5649,
+          "output_tokens": 153,
+          "dollars": "0.0006414"
+        },
+        {
+          "agent": "plot-outline",
+          "prompt": "plot/outline",
+          "purpose": "primary",
+          "latency_ms": 2614.318422998622,
+          "input_tokens": 2339,
+          "output_tokens": 215,
+          "dollars": "0.0003414"
+        },
+        {
+          "agent": "script-writer",
+          "prompt": "script/write",
+          "purpose": "primary",
+          "latency_ms": 6058.7307029963995,
+          "input_tokens": 3090,
+          "output_tokens": 1017,
+          "dollars": "0.0008175"
+        },
+        {
+          "agent": "script-writer",
+          "prompt": "script/write",
+          "purpose": "primary",
+          "latency_ms": 3176.138260998414,
+          "input_tokens": 3490,
+          "output_tokens": 593,
+          "dollars": "0.0006455"
+        },
+        {
+          "agent": "script-critic",
+          "prompt": "script/critic",
+          "purpose": "primary",
+          "latency_ms": 5766.4608679988305,
+          "input_tokens": 3438,
+          "output_tokens": 800,
+          "dollars": "0.0007438"
+        }
+      ]
+    },
+    {
+      "provider": "anthropic/claude-haiku-5-5",
+      "stage": "storyboard",
+      "error": null,
+      "cases": [
+        {
+          "id": "b09-budget-app",
+          "wall_seconds": 10.597
+        },
+        {
+          "id": "b11-running-shoe",
+          "wall_seconds": 5.064
+        },
+        {
+          "id": "b19-coffee-shop",
+          "wall_seconds": 8.973
+        }
+      ],
+      "calls": [
+        {
+          "agent": "storyboard-bible",
+          "prompt": "storyboard/bible",
+          "purpose": "primary",
+          "latency_ms": 4284.605799999554,
+          "input_tokens": 1393,
+          "output_tokens": 192,
+          "dollars": "0.0002353"
+        },
+        {
+          "agent": "storyboard-scene-3",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 4222.068474002299,
+          "input_tokens": 1732,
+          "output_tokens": 438,
+          "dollars": "0.0003922"
+        },
+        {
+          "agent": "storyboard-scene-2",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 5630.782573996839,
+          "input_tokens": 1771,
+          "output_tokens": 773,
+          "dollars": "0.0005636"
+        },
+        {
+          "agent": "storyboard-scene-1",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 6234.983692000242,
+          "input_tokens": 1749,
+          "output_tokens": 707,
+          "dollars": "0.0005284"
+        },
+        {
+          "agent": "storyboard-bible",
+          "prompt": "storyboard/bible",
+          "purpose": "primary",
+          "latency_ms": 2384.8315900031594,
+          "input_tokens": 1380,
+          "output_tokens": 213,
+          "dollars": "0.0002445"
+        },
+        {
+          "agent": "storyboard-scene-2",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 1893.6721039972326,
+          "input_tokens": 1777,
+          "output_tokens": 255,
+          "dollars": "0.0003052"
+        },
+        {
+          "agent": "storyboard-scene-3",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 2357.8578699998616,
+          "input_tokens": 1747,
+          "output_tokens": 271,
+          "dollars": "0.0003102"
+        },
+        {
+          "agent": "storyboard-scene-1",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 2570.459556998685,
+          "input_tokens": 1740,
+          "output_tokens": 247,
+          "dollars": "0.0002975"
+        },
+        {
+          "agent": "storyboard-bible",
+          "prompt": "storyboard/bible",
+          "purpose": "primary",
+          "latency_ms": 2277.9592350016173,
+          "input_tokens": 1428,
+          "output_tokens": 174,
+          "dollars": "0.0002298"
+        },
+        {
+          "agent": "storyboard-scene-2",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 3381.606664002902,
+          "input_tokens": 1790,
+          "output_tokens": 422,
+          "dollars": "0.000390"
+        },
+        {
+          "agent": "storyboard-scene-1",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 4773.780694002198,
+          "input_tokens": 1733,
+          "output_tokens": 769,
+          "dollars": "0.0005578"
+        },
+        {
+          "agent": "storyboard-scene-3",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 6602.019965001091,
+          "input_tokens": 1744,
+          "output_tokens": 1113,
+          "dollars": "0.0007309"
+        }
+      ]
+    },
+    {
+      "provider": "gemini/gemini-3.5-flash-lite",
+      "stage": "interview",
+      "error": null,
+      "cases": [
+        {
+          "id": "b01-vague-fox",
+          "wall_seconds": 14.899
+        },
+        {
+          "id": "b02-vague-bakery",
+          "wall_seconds": 12.303
+        },
+        {
+          "id": "b03-vague-saving",
+          "wall_seconds": 9.92
+        },
+        {
+          "id": "b04-vague-music-video",
+          "wall_seconds": 11.679
+        },
+        {
+          "id": "b05-vague-birthday",
+          "wall_seconds": 14.408
+        },
+        {
+          "id": "b07-halloween-kids",
+          "wall_seconds": 8.472
+        }
+      ],
+      "calls": [
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1479.0209640013927,
+          "input_tokens": 222,
+          "output_tokens": 106,
+          "dollars": "0.0003316"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 977.2532370006957,
+          "input_tokens": 217,
+          "output_tokens": 17,
+          "dollars": "0.0001076"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 745.5326439994678,
+          "input_tokens": 280,
+          "output_tokens": 91,
+          "dollars": "0.0003115"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 723.5777219975716,
+          "input_tokens": 228,
+          "output_tokens": 23,
+          "dollars": "0.0001259"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1033.2710090006003,
+          "input_tokens": 274,
+          "output_tokens": 87,
+          "dollars": "0.0002997"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 740.3215060003276,
+          "input_tokens": 237,
+          "output_tokens": 33,
+          "dollars": "0.0001536"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 904.792503999488,
+          "input_tokens": 296,
+          "output_tokens": 93,
+          "dollars": "0.0003213"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 897.8244489990175,
+          "input_tokens": 246,
+          "output_tokens": 18,
+          "dollars": "0.0001188"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 796.7586980012129,
+          "input_tokens": 280,
+          "output_tokens": 86,
+          "dollars": "0.000299"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 714.4947189990489,
+          "input_tokens": 288,
+          "output_tokens": 30,
+          "dollars": "0.0001614"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 837.9755310015753,
+          "input_tokens": 291,
+          "output_tokens": 85,
+          "dollars": "0.0002998"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 707.8461370001605,
+          "input_tokens": 253,
+          "output_tokens": 22,
+          "dollars": "0.0001309"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 684.9948939998285,
+          "input_tokens": 287,
+          "output_tokens": 87,
+          "dollars": "0.0003036"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 893.4765930025605,
+          "input_tokens": 262,
+          "output_tokens": 22,
+          "dollars": "0.0001336"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 867.3525599988352,
+          "input_tokens": 288,
+          "output_tokens": 66,
+          "dollars": "0.0002514"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 778.1677290004154,
+          "input_tokens": 270,
+          "output_tokens": 23,
+          "dollars": "0.0001385"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 763.1013460013492,
+          "input_tokens": 281,
+          "output_tokens": 92,
+          "dollars": "0.0003143"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 732.1299850009382,
+          "input_tokens": 225,
+          "output_tokens": 87,
+          "dollars": "0.0002850"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 670.3574000021035,
+          "input_tokens": 208,
+          "output_tokens": 18,
+          "dollars": "0.0001074"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 815.324759001669,
+          "input_tokens": 279,
+          "output_tokens": 93,
+          "dollars": "0.0003162"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 598.3926469998551,
+          "input_tokens": 222,
+          "output_tokens": 20,
+          "dollars": "0.0001166"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 882.6385979991755,
+          "input_tokens": 270,
+          "output_tokens": 86,
+          "dollars": "0.000296"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 588.7922189976962,
+          "input_tokens": 231,
+          "output_tokens": 27,
+          "dollars": "0.0001368"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 709.4588880027004,
+          "input_tokens": 290,
+          "output_tokens": 106,
+          "dollars": "0.000352"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 596.4358870005526,
+          "input_tokens": 247,
+          "output_tokens": 22,
+          "dollars": "0.0001291"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 823.3232559978205,
+          "input_tokens": 279,
+          "output_tokens": 85,
+          "dollars": "0.0002962"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 664.7458959996584,
+          "input_tokens": 254,
+          "output_tokens": 45,
+          "dollars": "0.0001887"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 692.7167269968777,
+          "input_tokens": 306,
+          "output_tokens": 86,
+          "dollars": "0.0003068"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 653.0122660005873,
+          "input_tokens": 260,
+          "output_tokens": 26,
+          "dollars": "0.000143"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 818.7022679994698,
+          "input_tokens": 285,
+          "output_tokens": 82,
+          "dollars": "0.0002905"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 574.5712460011418,
+          "input_tokens": 265,
+          "output_tokens": 28,
+          "dollars": "0.0001495"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 759.8286550019111,
+          "input_tokens": 288,
+          "output_tokens": 99,
+          "dollars": "0.0003339"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 563.4784440007934,
+          "input_tokens": 277,
+          "output_tokens": 21,
+          "dollars": "0.0001356"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 757.3586870021245,
+          "input_tokens": 284,
+          "output_tokens": 90,
+          "dollars": "0.0003102"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 752.0240240010025,
+          "input_tokens": 221,
+          "output_tokens": 91,
+          "dollars": "0.0002938"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 543.1242300001031,
+          "input_tokens": 211,
+          "output_tokens": 17,
+          "dollars": "0.0001058"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1497.4459610020858,
+          "input_tokens": 279,
+          "output_tokens": 91,
+          "dollars": "0.0003112"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 599.0120089991251,
+          "input_tokens": 227,
+          "output_tokens": 19,
+          "dollars": "0.0001156"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 706.2895060007577,
+          "input_tokens": 276,
+          "output_tokens": 69,
+          "dollars": "0.0002553"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 581.8386190003366,
+          "input_tokens": 239,
+          "output_tokens": 30,
+          "dollars": "0.0001467"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 870.5549369988148,
+          "input_tokens": 295,
+          "output_tokens": 99,
+          "dollars": "0.0003360"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 595.165751001332,
+          "input_tokens": 251,
+          "output_tokens": 18,
+          "dollars": "0.0001203"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 642.2912319976604,
+          "input_tokens": 280,
+          "output_tokens": 65,
+          "dollars": "0.0002465"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 605.8496480000031,
+          "input_tokens": 256,
+          "output_tokens": 20,
+          "dollars": "0.0001268"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 718.3509720016445,
+          "input_tokens": 277,
+          "output_tokens": 110,
+          "dollars": "0.0003581"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 763.7471590023779,
+          "input_tokens": 272,
+          "output_tokens": 22,
+          "dollars": "0.0001366"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 773.0452830001013,
+          "input_tokens": 281,
+          "output_tokens": 97,
+          "dollars": "0.0003268"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 675.6153560017992,
+          "input_tokens": 225,
+          "output_tokens": 92,
+          "dollars": "0.0002975"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 636.8411330004164,
+          "input_tokens": 216,
+          "output_tokens": 15,
+          "dollars": "0.0001023"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 865.8274370027357,
+          "input_tokens": 275,
+          "output_tokens": 92,
+          "dollars": "0.0003125"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 861.9603750012175,
+          "input_tokens": 229,
+          "output_tokens": 20,
+          "dollars": "0.0001187"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 852.7408170011768,
+          "input_tokens": 276,
+          "output_tokens": 88,
+          "dollars": "0.0003028"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 965.5351949986652,
+          "input_tokens": 240,
+          "output_tokens": 30,
+          "dollars": "0.000147"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 709.6872749971226,
+          "input_tokens": 290,
+          "output_tokens": 65,
+          "dollars": "0.0002495"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 603.6910290022206,
+          "input_tokens": 247,
+          "output_tokens": 41,
+          "dollars": "0.0001766"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 943.1078889974742,
+          "input_tokens": 301,
+          "output_tokens": 87,
+          "dollars": "0.0003078"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 596.9063660013489,
+          "input_tokens": 254,
+          "output_tokens": 27,
+          "dollars": "0.0001437"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 820.1363459993445,
+          "input_tokens": 290,
+          "output_tokens": 115,
+          "dollars": "0.0003745"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 695.0642860028893,
+          "input_tokens": 275,
+          "output_tokens": 28,
+          "dollars": "0.0001525"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 750.2113890004694,
+          "input_tokens": 287,
+          "output_tokens": 95,
+          "dollars": "0.0003236"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 609.3795109991333,
+          "input_tokens": 287,
+          "output_tokens": 22,
+          "dollars": "0.0001411"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 750.815645998955,
+          "input_tokens": 278,
+          "output_tokens": 91,
+          "dollars": "0.0003109"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 782.6773579981818,
+          "input_tokens": 223,
+          "output_tokens": 82,
+          "dollars": "0.0002719"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 609.3599860032555,
+          "input_tokens": 206,
+          "output_tokens": 12,
+          "dollars": "0.0000918"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 727.6544260021183,
+          "input_tokens": 274,
+          "output_tokens": 94,
+          "dollars": "0.0003172"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 760.9658910005237,
+          "input_tokens": 221,
+          "output_tokens": 30,
+          "dollars": "0.0001413"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 738.089428999956,
+          "input_tokens": 280,
+          "output_tokens": 86,
+          "dollars": "0.000299"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 649.4908780005062,
+          "input_tokens": 230,
+          "output_tokens": 30,
+          "dollars": "0.000144"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 818.1673450017115,
+          "input_tokens": 289,
+          "output_tokens": 83,
+          "dollars": "0.0002942"
+        },
+        {
+          "agent": "interview-default",
+          "prompt": "interview/default",
+          "purpose": "primary",
+          "latency_ms": 832.7682609997282,
+          "input_tokens": 239,
+          "output_tokens": 102,
+          "dollars": "0.0003267"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 583.1292670009134,
+          "input_tokens": 244,
+          "output_tokens": 21,
+          "dollars": "0.0001257"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 821.2503810027556,
+          "input_tokens": 276,
+          "output_tokens": 85,
+          "dollars": "0.0002953"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1764.0628030021617,
+          "input_tokens": 251,
+          "output_tokens": 41,
+          "dollars": "0.0001778"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 714.0130150000914,
+          "input_tokens": 303,
+          "output_tokens": 67,
+          "dollars": "0.0002584"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 592.7020189992618,
+          "input_tokens": 258,
+          "output_tokens": 28,
+          "dollars": "0.0001474"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 773.3182669981034,
+          "input_tokens": 292,
+          "output_tokens": 80,
+          "dollars": "0.0002876"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 540.5380560005142,
+          "input_tokens": 277,
+          "output_tokens": 27,
+          "dollars": "0.0001506"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 816.7307799994887,
+          "input_tokens": 291,
+          "output_tokens": 99,
+          "dollars": "0.0003348"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 634.7085209999932,
+          "input_tokens": 289,
+          "output_tokens": 20,
+          "dollars": "0.0001367"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 807.57764900045,
+          "input_tokens": 284,
+          "output_tokens": 97,
+          "dollars": "0.0003277"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 807.4074899996049,
+          "input_tokens": 226,
+          "output_tokens": 94,
+          "dollars": "0.0003028"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 692.7741250001418,
+          "input_tokens": 227,
+          "output_tokens": 26,
+          "dollars": "0.0001331"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 900.9009000001242,
+          "input_tokens": 289,
+          "output_tokens": 95,
+          "dollars": "0.0003242"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 677.5910090000252,
+          "input_tokens": 238,
+          "output_tokens": 35,
+          "dollars": "0.0001589"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 706.3870759993733,
+          "input_tokens": 299,
+          "output_tokens": 87,
+          "dollars": "0.0003072"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 583.744993997243,
+          "input_tokens": 245,
+          "output_tokens": 21,
+          "dollars": "0.0001260"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 816.110932999436,
+          "input_tokens": 284,
+          "output_tokens": 134,
+          "dollars": "0.0004202"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 819.2050180005026,
+          "input_tokens": 271,
+          "output_tokens": 24,
+          "dollars": "0.0001413"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 828.4417790018779,
+          "input_tokens": 287,
+          "output_tokens": 95,
+          "dollars": "0.0003236"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 611.707510000997,
+          "input_tokens": 282,
+          "output_tokens": 20,
+          "dollars": "0.0001346"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 738.4371000007377,
+          "input_tokens": 284,
+          "output_tokens": 99,
+          "dollars": "0.0003327"
+        }
+      ]
+    },
+    {
+      "provider": "gemini/gemini-3.5-flash-lite",
+      "stage": "script",
+      "error": null,
+      "cases": [
+        {
+          "id": "b01-vague-fox",
+          "wall_seconds": 7.434
+        },
+        {
+          "id": "b03-vague-saving",
+          "wall_seconds": 8.806
+        },
+        {
+          "id": "b05-vague-birthday",
+          "wall_seconds": 11.16
+        },
+        {
+          "id": "b09-budget-app",
+          "wall_seconds": 9.967
+        }
+      ],
+      "calls": [
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 506.19413800086477,
+          "input_tokens": 532,
+          "output_tokens": 28,
+          "dollars": "0.0002296"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 502.37652100258856,
+          "input_tokens": 1086,
+          "output_tokens": 30,
+          "dollars": "0.0004008"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 447.9541380023875,
+          "input_tokens": 1655,
+          "output_tokens": 26,
+          "dollars": "0.0005615"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 506.33670299794176,
+          "input_tokens": 2219,
+          "output_tokens": 28,
+          "dollars": "0.0007357"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 902.8857739976957,
+          "input_tokens": 2776,
+          "output_tokens": 148,
+          "dollars": "0.0012028"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 779.4628180017753,
+          "input_tokens": 3039,
+          "output_tokens": 28,
+          "dollars": "0.0009817"
+        },
+        {
+          "agent": "plot-outline",
+          "prompt": "plot/outline",
+          "purpose": "primary",
+          "latency_ms": 1032.7294420021644,
+          "input_tokens": 1194,
+          "output_tokens": 129,
+          "dollars": "0.0006807"
+        },
+        {
+          "agent": "script-writer",
+          "prompt": "script/write",
+          "purpose": "primary",
+          "latency_ms": 1214.7611730033532,
+          "input_tokens": 1459,
+          "output_tokens": 205,
+          "dollars": "0.0009502"
+        },
+        {
+          "agent": "script-critic",
+          "prompt": "script/critic",
+          "purpose": "primary",
+          "latency_ms": 1127.8679739989457,
+          "input_tokens": 1666,
+          "output_tokens": 298,
+          "dollars": "0.0012448"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 489.8440100005246,
+          "input_tokens": 537,
+          "output_tokens": 26,
+          "dollars": "0.0002261"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 480.02669700144907,
+          "input_tokens": 1093,
+          "output_tokens": 28,
+          "dollars": "0.0003979"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 557.3336820016266,
+          "input_tokens": 1655,
+          "output_tokens": 26,
+          "dollars": "0.0005615"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 840.4194400027336,
+          "input_tokens": 2176,
+          "output_tokens": 30,
+          "dollars": "0.0007278"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 734.4467520015314,
+          "input_tokens": 2737,
+          "output_tokens": 42,
+          "dollars": "0.0009261"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 738.4622120007407,
+          "input_tokens": 2807,
+          "output_tokens": 43,
+          "dollars": "0.0009496"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 631.8074789996899,
+          "input_tokens": 2878,
+          "output_tokens": 53,
+          "dollars": "0.0009959"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 691.3815420011815,
+          "input_tokens": 2959,
+          "output_tokens": 41,
+          "dollars": "0.0009902"
+        },
+        {
+          "agent": "plot-outline",
+          "prompt": "plot/outline",
+          "purpose": "primary",
+          "latency_ms": 1013.2653959990421,
+          "input_tokens": 981,
+          "output_tokens": 134,
+          "dollars": "0.0006293"
+        },
+        {
+          "agent": "script-writer",
+          "prompt": "script/write",
+          "purpose": "primary",
+          "latency_ms": 1140.0839859998086,
+          "input_tokens": 1251,
+          "output_tokens": 275,
+          "dollars": "0.0010628"
+        },
+        {
+          "agent": "script-critic",
+          "prompt": "script/critic",
+          "purpose": "primary",
+          "latency_ms": 1120.9855989982316,
+          "input_tokens": 1455,
+          "output_tokens": 177,
+          "dollars": "0.0008790"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 431.77250000007916,
+          "input_tokens": 535,
+          "output_tokens": 22,
+          "dollars": "0.0002155"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 544.2390669995802,
+          "input_tokens": 1091,
+          "output_tokens": 37,
+          "dollars": "0.0004198"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 784.9406300010742,
+          "input_tokens": 1156,
+          "output_tokens": 20,
+          "dollars": "0.0003968"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 526.0878480003157,
+          "input_tokens": 1706,
+          "output_tokens": 22,
+          "dollars": "0.0005668"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 710.5701660002524,
+          "input_tokens": 2278,
+          "output_tokens": 20,
+          "dollars": "0.0007334"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 739.1570690015214,
+          "input_tokens": 2825,
+          "output_tokens": 42,
+          "dollars": "0.0009525"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 677.4977929999295,
+          "input_tokens": 2895,
+          "output_tokens": 20,
+          "dollars": "0.0009185"
+        },
+        {
+          "agent": "plot-outline",
+          "prompt": "plot/outline",
+          "purpose": "primary",
+          "latency_ms": 1109.1840989975026,
+          "input_tokens": 846,
+          "output_tokens": 152,
+          "dollars": "0.0006338"
+        },
+        {
+          "agent": "script-writer",
+          "prompt": "script/write",
+          "purpose": "primary",
+          "latency_ms": 1349.7437830010313,
+          "input_tokens": 1132,
+          "output_tokens": 369,
+          "dollars": "0.0012621"
+        },
+        {
+          "agent": "script-critic",
+          "prompt": "script/critic",
+          "purpose": "primary",
+          "latency_ms": 1440.5579489975935,
+          "input_tokens": 1413,
+          "output_tokens": 346,
+          "dollars": "0.0012889"
+        },
+        {
+          "agent": "script-writer",
+          "prompt": "script/write",
+          "purpose": "primary",
+          "latency_ms": 1298.725459000707,
+          "input_tokens": 1527,
+          "output_tokens": 369,
+          "dollars": "0.0013806"
+        },
+        {
+          "agent": "script-critic",
+          "prompt": "script/critic",
+          "purpose": "primary",
+          "latency_ms": 1105.584328997793,
+          "input_tokens": 1413,
+          "output_tokens": 263,
+          "dollars": "0.0010814"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 542.6338020006369,
+          "input_tokens": 541,
+          "output_tokens": 27,
+          "dollars": "0.0002298"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 620.6869449997612,
+          "input_tokens": 1103,
+          "output_tokens": 32,
+          "dollars": "0.0004109"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 611.1328460028744,
+          "input_tokens": 1659,
+          "output_tokens": 29,
+          "dollars": "0.0005702"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 873.963760001061,
+          "input_tokens": 2243,
+          "output_tokens": 27,
+          "dollars": "0.0007404"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 615.389916998538,
+          "input_tokens": 2818,
+          "output_tokens": 17,
+          "dollars": "0.0008879"
+        },
+        {
+          "agent": "plot-outline",
+          "prompt": "plot/outline",
+          "purpose": "primary",
+          "latency_ms": 1038.2926309976028,
+          "input_tokens": 990,
+          "output_tokens": 124,
+          "dollars": "0.000607"
+        },
+        {
+          "agent": "script-writer",
+          "prompt": "script/write",
+          "purpose": "primary",
+          "latency_ms": 1533.500597000966,
+          "input_tokens": 1248,
+          "output_tokens": 248,
+          "dollars": "0.0009944"
+        },
+        {
+          "agent": "script-critic",
+          "prompt": "script/critic",
+          "purpose": "primary",
+          "latency_ms": 1396.3503669983766,
+          "input_tokens": 1416,
+          "output_tokens": 355,
+          "dollars": "0.0013123"
+        },
+        {
+          "agent": "script-writer",
+          "prompt": "script/write",
+          "purpose": "primary",
+          "latency_ms": 987.9835159990762,
+          "input_tokens": 1546,
+          "output_tokens": 232,
+          "dollars": "0.0010438"
+        },
+        {
+          "agent": "script-critic",
+          "prompt": "script/critic",
+          "purpose": "primary",
+          "latency_ms": 1145.3858599998057,
+          "input_tokens": 1414,
+          "output_tokens": 258,
+          "dollars": "0.0010692"
+        }
+      ]
+    },
+    {
+      "provider": "gemini/gemini-3.5-flash-lite",
+      "stage": "storyboard",
+      "error": null,
+      "cases": [
+        {
+          "id": "b09-budget-app",
+          "wall_seconds": 2.511
+        },
+        {
+          "id": "b11-running-shoe",
+          "wall_seconds": 1.971
+        },
+        {
+          "id": "b19-coffee-shop",
+          "wall_seconds": 2.03
+        }
+      ],
+      "calls": [
+        {
+          "agent": "storyboard-bible",
+          "prompt": "storyboard/bible",
+          "purpose": "primary",
+          "latency_ms": 949.5477590025985,
+          "input_tokens": 467,
+          "output_tokens": 125,
+          "dollars": "0.0004526"
+        },
+        {
+          "agent": "storyboard-scene-1",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 1203.2451769991894,
+          "input_tokens": 544,
+          "output_tokens": 313,
+          "dollars": "0.0009457"
+        },
+        {
+          "agent": "storyboard-scene-3",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 1383.0255339998985,
+          "input_tokens": 538,
+          "output_tokens": 282,
+          "dollars": "0.0008664"
+        },
+        {
+          "agent": "storyboard-scene-2",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 1501.9457750022411,
+          "input_tokens": 556,
+          "output_tokens": 295,
+          "dollars": "0.0009043"
+        },
+        {
+          "agent": "storyboard-bible",
+          "prompt": "storyboard/bible",
+          "purpose": "primary",
+          "latency_ms": 868.6252459992829,
+          "input_tokens": 451,
+          "output_tokens": 109,
+          "dollars": "0.0004078"
+        },
+        {
+          "agent": "storyboard-scene-2",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 928.8334400007443,
+          "input_tokens": 529,
+          "output_tokens": 166,
+          "dollars": "0.0005737"
+        },
+        {
+          "agent": "storyboard-scene-1",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 1038.8627700012876,
+          "input_tokens": 514,
+          "output_tokens": 165,
+          "dollars": "0.0005667"
+        },
+        {
+          "agent": "storyboard-scene-3",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 1039.201340998261,
+          "input_tokens": 521,
+          "output_tokens": 162,
+          "dollars": "0.0005613"
+        },
+        {
+          "agent": "storyboard-bible",
+          "prompt": "storyboard/bible",
+          "purpose": "primary",
+          "latency_ms": 729.0904539986514,
+          "input_tokens": 491,
+          "output_tokens": 102,
+          "dollars": "0.0004023"
+        },
+        {
+          "agent": "storyboard-scene-3",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 1185.2199070017377,
+          "input_tokens": 531,
+          "output_tokens": 283,
+          "dollars": "0.0008668"
+        },
+        {
+          "agent": "storyboard-scene-2",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 1226.9296109989227,
+          "input_tokens": 552,
+          "output_tokens": 298,
+          "dollars": "0.0009106"
+        },
+        {
+          "agent": "storyboard-scene-1",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 1244.5420899966848,
+          "input_tokens": 518,
+          "output_tokens": 289,
+          "dollars": "0.0008779"
+        }
+      ]
+    },
+    {
+      "provider": "openai/gpt-6-luna",
+      "stage": "interview",
+      "error": null,
+      "cases": [
+        {
+          "id": "b01-vague-fox",
+          "wall_seconds": 33.115
+        },
+        {
+          "id": "b02-vague-bakery",
+          "wall_seconds": 28.754
+        },
+        {
+          "id": "b03-vague-saving",
+          "wall_seconds": 22.092
+        },
+        {
+          "id": "b04-vague-music-video",
+          "wall_seconds": 25.398
+        },
+        {
+          "id": "b05-vague-birthday",
+          "wall_seconds": 29.938
+        },
+        {
+          "id": "b07-halloween-kids",
+          "wall_seconds": 20.58
+        }
+      ],
+      "calls": [
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 4424.344792998454,
+          "input_tokens": 595,
+          "output_tokens": 140,
+          "dollars": "0.0001295"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1293.8322640002298,
+          "input_tokens": 258,
+          "output_tokens": 19,
+          "dollars": "0.0000353"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 2324.7384850001254,
+          "input_tokens": 639,
+          "output_tokens": 82,
+          "dollars": "0.0001049"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1697.1773320001375,
+          "input_tokens": 268,
+          "output_tokens": 30,
+          "dollars": "0.0000418"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1501.088108001568,
+          "input_tokens": 643,
+          "output_tokens": 94,
+          "dollars": "0.0001113"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 3486.693530001503,
+          "input_tokens": 277,
+          "output_tokens": 33,
+          "dollars": "0.0000442"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1923.7644439999713,
+          "input_tokens": 654,
+          "output_tokens": 87,
+          "dollars": "0.0001089"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1706.4896810006758,
+          "input_tokens": 286,
+          "output_tokens": 30,
+          "dollars": "0.0000436"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1835.6639230005385,
+          "input_tokens": 647,
+          "output_tokens": 133,
+          "dollars": "0.0001312"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1624.2852819996187,
+          "input_tokens": 321,
+          "output_tokens": 64,
+          "dollars": "0.0000641"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1402.8432109989808,
+          "input_tokens": 651,
+          "output_tokens": 80,
+          "dollars": "0.0001051"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1935.1385429981747,
+          "input_tokens": 291,
+          "output_tokens": 40,
+          "dollars": "0.0000491"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1446.364783001627,
+          "input_tokens": 659,
+          "output_tokens": 72,
+          "dollars": "0.0001019"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1050.5604280006082,
+          "input_tokens": 298,
+          "output_tokens": 20,
+          "dollars": "0.0000398"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1817.7861479998683,
+          "input_tokens": 641,
+          "output_tokens": 88,
+          "dollars": "0.0001081"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1824.821760001214,
+          "input_tokens": 308,
+          "output_tokens": 27,
+          "dollars": "0.0000443"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1415.0754879992746,
+          "input_tokens": 647,
+          "output_tokens": 84,
+          "dollars": "0.0001067"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 2129.9987780002994,
+          "input_tokens": 597,
+          "output_tokens": 103,
+          "dollars": "0.0001112"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1201.8883470009314,
+          "input_tokens": 246,
+          "output_tokens": 23,
+          "dollars": "0.0000361"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 2328.6714530004247,
+          "input_tokens": 643,
+          "output_tokens": 88,
+          "dollars": "0.0001083"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1526.6604319986072,
+          "input_tokens": 260,
+          "output_tokens": 25,
+          "dollars": "0.0000385"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1708.7127179984236,
+          "input_tokens": 637,
+          "output_tokens": 81,
+          "dollars": "0.0001042"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1564.9158060004993,
+          "input_tokens": 267,
+          "output_tokens": 35,
+          "dollars": "0.0000442"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 3628.9840760000516,
+          "input_tokens": 659,
+          "output_tokens": 100,
+          "dollars": "0.0001159"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1194.9168849969283,
+          "input_tokens": 284,
+          "output_tokens": 32,
+          "dollars": "0.0000444"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1734.0086420008447,
+          "input_tokens": 648,
+          "output_tokens": 77,
+          "dollars": "0.0001033"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1513.4575640004186,
+          "input_tokens": 289,
+          "output_tokens": 40,
+          "dollars": "0.0000489"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1614.212366999709,
+          "input_tokens": 658,
+          "output_tokens": 80,
+          "dollars": "0.0001058"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1309.3653809992247,
+          "input_tokens": 295,
+          "output_tokens": 40,
+          "dollars": "0.0000495"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1483.727438000642,
+          "input_tokens": 657,
+          "output_tokens": 77,
+          "dollars": "0.0001042"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1209.9180219993286,
+          "input_tokens": 299,
+          "output_tokens": 37,
+          "dollars": "0.0000484"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1620.7729359994119,
+          "input_tokens": 657,
+          "output_tokens": 88,
+          "dollars": "0.0001097"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1229.0861180008505,
+          "input_tokens": 313,
+          "output_tokens": 27,
+          "dollars": "0.0000448"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1370.416675999877,
+          "input_tokens": 646,
+          "output_tokens": 80,
+          "dollars": "0.0001046"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 3158.2404079999833,
+          "input_tokens": 594,
+          "output_tokens": 333,
+          "dollars": "0.0002259"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1303.7720520005678,
+          "input_tokens": 250,
+          "output_tokens": 26,
+          "dollars": "0.000038"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1616.9322050009214,
+          "input_tokens": 648,
+          "output_tokens": 114,
+          "dollars": "0.0001218"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1522.8282289972412,
+          "input_tokens": 265,
+          "output_tokens": 23,
+          "dollars": "0.0000380"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1351.289366997662,
+          "input_tokens": 639,
+          "output_tokens": 83,
+          "dollars": "0.0001054"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1563.3073720018729,
+          "input_tokens": 277,
+          "output_tokens": 35,
+          "dollars": "0.0000452"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1380.5705589984427,
+          "input_tokens": 658,
+          "output_tokens": 91,
+          "dollars": "0.0001113"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1371.578418998979,
+          "input_tokens": 289,
+          "output_tokens": 28,
+          "dollars": "0.0000429"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1595.6744370014349,
+          "input_tokens": 644,
+          "output_tokens": 80,
+          "dollars": "0.0001044"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1598.7934789991414,
+          "input_tokens": 293,
+          "output_tokens": 35,
+          "dollars": "0.0000468"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1687.6498890014773,
+          "input_tokens": 651,
+          "output_tokens": 108,
+          "dollars": "0.0001191"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1534.5782530021097,
+          "input_tokens": 313,
+          "output_tokens": 27,
+          "dollars": "0.0000448"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1789.6612370022922,
+          "input_tokens": 648,
+          "output_tokens": 101,
+          "dollars": "0.0001153"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 2227.185671999905,
+          "input_tokens": 597,
+          "output_tokens": 145,
+          "dollars": "0.0001322"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1251.8724119981925,
+          "input_tokens": 255,
+          "output_tokens": 21,
+          "dollars": "0.0000360"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 2019.51841600021,
+          "input_tokens": 640,
+          "output_tokens": 88,
+          "dollars": "0.0001080"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1322.5714030013478,
+          "input_tokens": 267,
+          "output_tokens": 23,
+          "dollars": "0.0000382"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1408.4381009997742,
+          "input_tokens": 637,
+          "output_tokens": 84,
+          "dollars": "0.0001057"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1254.0988430009747,
+          "input_tokens": 276,
+          "output_tokens": 28,
+          "dollars": "0.0000416"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1794.511223997688,
+          "input_tokens": 647,
+          "output_tokens": 110,
+          "dollars": "0.0001197"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1112.187669998093,
+          "input_tokens": 311,
+          "output_tokens": 29,
+          "dollars": "0.0000456"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1420.5929660020047,
+          "input_tokens": 649,
+          "output_tokens": 80,
+          "dollars": "0.0001049"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1313.4092150030483,
+          "input_tokens": 281,
+          "output_tokens": 39,
+          "dollars": "0.0000476"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1322.3760429973481,
+          "input_tokens": 657,
+          "output_tokens": 79,
+          "dollars": "0.0001052"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1195.5707619999885,
+          "input_tokens": 287,
+          "output_tokens": 34,
+          "dollars": "0.0000457"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1830.498005001573,
+          "input_tokens": 656,
+          "output_tokens": 112,
+          "dollars": "0.0001216"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1414.5154600009846,
+          "input_tokens": 312,
+          "output_tokens": 27,
+          "dollars": "0.0000447"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1550.2119310003764,
+          "input_tokens": 645,
+          "output_tokens": 84,
+          "dollars": "0.0001065"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1249.7061430003669,
+          "input_tokens": 324,
+          "output_tokens": 27,
+          "dollars": "0.0000459"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1381.0615050024353,
+          "input_tokens": 645,
+          "output_tokens": 82,
+          "dollars": "0.0001055"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 2790.0317559979158,
+          "input_tokens": 596,
+          "output_tokens": 260,
+          "dollars": "0.0001896"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1210.9693249985867,
+          "input_tokens": 245,
+          "output_tokens": 20,
+          "dollars": "0.0000345"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1592.4216690000321,
+          "input_tokens": 638,
+          "output_tokens": 95,
+          "dollars": "0.0001113"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1096.2885730004928,
+          "input_tokens": 257,
+          "output_tokens": 24,
+          "dollars": "0.0000377"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1310.024442998838,
+          "input_tokens": 636,
+          "output_tokens": 85,
+          "dollars": "0.0001061"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1687.589740002295,
+          "input_tokens": 265,
+          "output_tokens": 35,
+          "dollars": "0.0000440"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1643.6319929998717,
+          "input_tokens": 656,
+          "output_tokens": 134,
+          "dollars": "0.0001326"
+        },
+        {
+          "agent": "interview-default",
+          "prompt": "interview/default",
+          "purpose": "primary",
+          "latency_ms": 2510.7553839989123,
+          "input_tokens": 608,
+          "output_tokens": 252,
+          "dollars": "0.0001868"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1324.7175109972886,
+          "input_tokens": 284,
+          "output_tokens": 28,
+          "dollars": "0.0000424"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1303.34541800039,
+          "input_tokens": 642,
+          "output_tokens": 86,
+          "dollars": "0.0001072"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1505.181601998629,
+          "input_tokens": 289,
+          "output_tokens": 40,
+          "dollars": "0.0000489"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1728.4785049996572,
+          "input_tokens": 662,
+          "output_tokens": 84,
+          "dollars": "0.0001082"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1743.4221999974397,
+          "input_tokens": 295,
+          "output_tokens": 39,
+          "dollars": "0.0000490"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1816.6493479984638,
+          "input_tokens": 661,
+          "output_tokens": 110,
+          "dollars": "0.0001211"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1437.550612998166,
+          "input_tokens": 319,
+          "output_tokens": 29,
+          "dollars": "0.0000464"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1874.2449620003754,
+          "input_tokens": 648,
+          "output_tokens": 94,
+          "dollars": "0.0001118"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1510.8165120000194,
+          "input_tokens": 332,
+          "output_tokens": 27,
+          "dollars": "0.0000467"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1443.5994240011496,
+          "input_tokens": 649,
+          "output_tokens": 92,
+          "dollars": "0.0001109"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 2418.2722810000996,
+          "input_tokens": 597,
+          "output_tokens": 202,
+          "dollars": "0.0001607"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1305.9713729999203,
+          "input_tokens": 262,
+          "output_tokens": 35,
+          "dollars": "0.0000437"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1611.7767470022955,
+          "input_tokens": 655,
+          "output_tokens": 122,
+          "dollars": "0.0001265"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1098.1604240005254,
+          "input_tokens": 272,
+          "output_tokens": 39,
+          "dollars": "0.0000467"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 3367.8203529998427,
+          "input_tokens": 656,
+          "output_tokens": 83,
+          "dollars": "0.0001071"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1320.3149020009732,
+          "input_tokens": 278,
+          "output_tokens": 32,
+          "dollars": "0.0000438"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1780.3870619973168,
+          "input_tokens": 653,
+          "output_tokens": 121,
+          "dollars": "0.0001258"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1137.5086490006652,
+          "input_tokens": 307,
+          "output_tokens": 20,
+          "dollars": "0.0000407"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 1416.1746140016476,
+          "input_tokens": 638,
+          "output_tokens": 85,
+          "dollars": "0.0001063"
+        },
+        {
+          "agent": "interview-question",
+          "prompt": "interview/question",
+          "purpose": "primary",
+          "latency_ms": 1343.12305200001,
+          "input_tokens": 319,
+          "output_tokens": 27,
+          "dollars": "0.0000454"
+        },
+        {
+          "agent": "interview-extract",
+          "prompt": "interview/extract",
+          "purpose": "primary",
+          "latency_ms": 3547.568030997354,
+          "input_tokens": 649,
+          "output_tokens": 95,
+          "dollars": "0.0001124"
+        }
+      ]
+    },
+    {
+      "provider": "openai/gpt-6-luna",
+      "stage": "script",
+      "error": null,
+      "cases": [
+        {
+          "id": "b01-vague-fox",
+          "wall_seconds": 17.486
+        },
+        {
+          "id": "b03-vague-saving",
+          "wall_seconds": 31.652
+        },
+        {
+          "id": "b05-vague-birthday",
+          "wall_seconds": 23.439
+        },
+        {
+          "id": "b09-budget-app",
+          "wall_seconds": 30.007
+        }
+      ],
+      "calls": [
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1909.393010999338,
+          "input_tokens": 541,
+          "output_tokens": 129,
+          "dollars": "0.0001186"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1336.4199770003324,
+          "input_tokens": 2177,
+          "output_tokens": 39,
+          "dollars": "0.00029155"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 3095.7989169983193,
+          "input_tokens": 2243,
+          "output_tokens": 33,
+          "dollars": "0.00004679"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1605.3815730010683,
+          "input_tokens": 2303,
+          "output_tokens": 34,
+          "dollars": "0.0000472"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1224.1162749996874,
+          "input_tokens": 2364,
+          "output_tokens": 34,
+          "dollars": "0.000047925"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1444.0878900022653,
+          "input_tokens": 2434,
+          "output_tokens": 41,
+          "dollars": "0.00005316"
+        },
+        {
+          "agent": "plot-outline",
+          "prompt": "plot/outline",
+          "purpose": "primary",
+          "latency_ms": 6629.567569998471,
+          "input_tokens": 1193,
+          "output_tokens": 600,
+          "dollars": "0.00044905"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1329.5956170004501,
+          "input_tokens": 548,
+          "output_tokens": 37,
+          "dollars": "0.0000733"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1448.94882600056,
+          "input_tokens": 1086,
+          "output_tokens": 34,
+          "dollars": "0.000152675"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1658.4254629997304,
+          "input_tokens": 1645,
+          "output_tokens": 38,
+          "dollars": "0.000100005"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 2294.994857002166,
+          "input_tokens": 2159,
+          "output_tokens": 36,
+          "dollars": "0.00009897"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 3110.1354069978697,
+          "input_tokens": 2738,
+          "output_tokens": 35,
+          "dollars": "0.000111735"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1199.3150759990385,
+          "input_tokens": 2800,
+          "output_tokens": 38,
+          "dollars": "0.00005440"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1735.9426479997637,
+          "input_tokens": 2865,
+          "output_tokens": 42,
+          "dollars": "0.000057395"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 2069.909899000777,
+          "input_tokens": 2934,
+          "output_tokens": 32,
+          "dollars": "0.000053545"
+        },
+        {
+          "agent": "plot-outline",
+          "prompt": "plot/outline",
+          "purpose": "primary",
+          "latency_ms": 5391.79774600052,
+          "input_tokens": 975,
+          "output_tokens": 471,
+          "dollars": "0.0003330"
+        },
+        {
+          "agent": "script-writer",
+          "prompt": "script/write",
+          "purpose": "primary",
+          "latency_ms": 4781.708817001345,
+          "input_tokens": 1423,
+          "output_tokens": 578,
+          "dollars": "0.0004668"
+        },
+        {
+          "agent": "script-critic",
+          "prompt": "script/critic",
+          "purpose": "primary",
+          "latency_ms": 6223.151658999996,
+          "input_tokens": 1739,
+          "output_tokens": 800,
+          "dollars": "0.0006173"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1423.1370410016098,
+          "input_tokens": 544,
+          "output_tokens": 34,
+          "dollars": "0.0000714"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1360.6658010030515,
+          "input_tokens": 1076,
+          "output_tokens": 32,
+          "dollars": "0.000150425"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1231.119910000416,
+          "input_tokens": 1552,
+          "output_tokens": 36,
+          "dollars": "0.00008853"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1434.1234300009091,
+          "input_tokens": 2123,
+          "output_tokens": 35,
+          "dollars": "0.000104665"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1494.5209159996011,
+          "input_tokens": 2603,
+          "output_tokens": 36,
+          "dollars": "0.0000995"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 3394.056195000303,
+          "input_tokens": 2666,
+          "output_tokens": 37,
+          "dollars": "0.000052675"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 2535.7459080005356,
+          "input_tokens": 2730,
+          "output_tokens": 36,
+          "dollars": "0.00005293"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 3261.723586001608,
+          "input_tokens": 2793,
+          "output_tokens": 34,
+          "dollars": "0.000052445"
+        },
+        {
+          "agent": "plot-outline",
+          "prompt": "plot/outline",
+          "purpose": "primary",
+          "latency_ms": 6947.37251299739,
+          "input_tokens": 1029,
+          "output_tokens": 600,
+          "dollars": "0.00042855"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1830.9795280001708,
+          "input_tokens": 551,
+          "output_tokens": 135,
+          "dollars": "0.0001226"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1232.2902269988845,
+          "input_tokens": 2240,
+          "output_tokens": 39,
+          "dollars": "0.000299425"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1343.5531750001246,
+          "input_tokens": 2306,
+          "output_tokens": 39,
+          "dollars": "0.00005042"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1213.4431859994947,
+          "input_tokens": 2372,
+          "output_tokens": 35,
+          "dollars": "0.00004908"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1544.942312000785,
+          "input_tokens": 2434,
+          "output_tokens": 46,
+          "dollars": "0.00005474"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 3239.3754859986075,
+          "input_tokens": 3026,
+          "output_tokens": 35,
+          "dollars": "0.00011611"
+        },
+        {
+          "agent": "research-agent",
+          "prompt": "research/agent",
+          "purpose": "primary",
+          "latency_ms": 1384.0959049994126,
+          "input_tokens": 3097,
+          "output_tokens": 47,
+          "dollars": "0.000062905"
+        },
+        {
+          "agent": "plot-outline",
+          "prompt": "plot/outline",
+          "purpose": "primary",
+          "latency_ms": 3422.558944002958,
+          "input_tokens": 1402,
+          "output_tokens": 288,
+          "dollars": "0.000319175"
+        },
+        {
+          "agent": "script-writer",
+          "prompt": "script/write",
+          "purpose": "primary",
+          "latency_ms": 5110.973091999767,
+          "input_tokens": 1819,
+          "output_tokens": 521,
+          "dollars": "0.0004878"
+        },
+        {
+          "agent": "script-writer",
+          "prompt": "script/write",
+          "purpose": "primary",
+          "latency_ms": 3134.0504809995764,
+          "input_tokens": 2080,
+          "output_tokens": 370,
+          "dollars": "0.000444925"
+        },
+        {
+          "agent": "script-critic",
+          "prompt": "script/critic",
+          "purpose": "primary",
+          "latency_ms": 6117.217999999411,
+          "input_tokens": 2042,
+          "output_tokens": 800,
+          "dollars": "0.000655175"
+        }
+      ]
+    },
+    {
+      "provider": "openai/gpt-6-luna",
+      "stage": "storyboard",
+      "error": null,
+      "cases": [
+        {
+          "id": "b09-budget-app",
+          "wall_seconds": 6.187
+        },
+        {
+          "id": "b11-running-shoe",
+          "wall_seconds": 6.014
+        },
+        {
+          "id": "b19-coffee-shop",
+          "wall_seconds": 14.164
+        }
+      ],
+      "calls": [
+        {
+          "agent": "storyboard-bible",
+          "prompt": "storyboard/bible",
+          "purpose": "primary",
+          "latency_ms": 2013.1630520008912,
+          "input_tokens": 704,
+          "output_tokens": 182,
+          "dollars": "0.0001614"
+        },
+        {
+          "agent": "storyboard-scene-2",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 3478.0803239991656,
+          "input_tokens": 893,
+          "output_tokens": 404,
+          "dollars": "0.0002913"
+        },
+        {
+          "agent": "storyboard-scene-1",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 3506.0400549991755,
+          "input_tokens": 879,
+          "output_tokens": 380,
+          "dollars": "0.0002779"
+        },
+        {
+          "agent": "storyboard-scene-3",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 4114.923802000703,
+          "input_tokens": 872,
+          "output_tokens": 461,
+          "dollars": "0.0003177"
+        },
+        {
+          "agent": "storyboard-bible",
+          "prompt": "storyboard/bible",
+          "purpose": "primary",
+          "latency_ms": 2749.5768379994843,
+          "input_tokens": 686,
+          "output_tokens": 268,
+          "dollars": "0.0002026"
+        },
+        {
+          "agent": "storyboard-scene-1",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 2114.8254740000993,
+          "input_tokens": 853,
+          "output_tokens": 191,
+          "dollars": "0.0001808"
+        },
+        {
+          "agent": "storyboard-scene-3",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 2304.4346120004775,
+          "input_tokens": 862,
+          "output_tokens": 193,
+          "dollars": "0.0001827"
+        },
+        {
+          "agent": "storyboard-scene-2",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 3206.8401200012886,
+          "input_tokens": 875,
+          "output_tokens": 208,
+          "dollars": "0.0001915"
+        },
+        {
+          "agent": "storyboard-bible",
+          "prompt": "storyboard/bible",
+          "purpose": "primary",
+          "latency_ms": 4458.162826002081,
+          "input_tokens": 722,
+          "output_tokens": 455,
+          "dollars": "0.0002997"
+        },
+        {
+          "agent": "storyboard-scene-3",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 4134.443627001019,
+          "input_tokens": 894,
+          "output_tokens": 376,
+          "dollars": "0.0002774"
+        },
+        {
+          "agent": "storyboard-scene-2",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 4204.628916999354,
+          "input_tokens": 913,
+          "output_tokens": 344,
+          "dollars": "0.0002633"
+        },
+        {
+          "agent": "storyboard-scene-1",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 5356.513774000632,
+          "input_tokens": 879,
+          "output_tokens": 328,
+          "dollars": "0.0002519"
+        },
+        {
+          "agent": "storyboard-scene-3",
+          "prompt": "storyboard/shots",
+          "purpose": "primary",
+          "latency_ms": 4242.7048240024305,
+          "input_tokens": 1156,
+          "output_tokens": 436,
+          "dollars": "0.000362425"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "The script critic's acceptance is the stage judging itself on the same model; it is not calibrated against human labels.",
+    "The storyboard stage storyboards the approved scripts of the committed qwen3:8b script report, so every provider gets the same input scripts."
+  ]
+}

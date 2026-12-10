@@ -20,6 +20,7 @@ from typing import Annotated, Any, Literal
 from pydantic import BaseModel, ConfigDict, StringConstraints, model_validator
 
 from kit.agents import AgentResult
+from kit.llm.adapters.base import ChatModel
 from kit.llm.types import Usage
 from kit.prompts import RenderedPrompt
 from kit.runtime import ApprovalDecided, EventEmitter, EventSink
@@ -27,6 +28,8 @@ from studio.schemas import CreativeBrief
 from studio.stages.interview import InterviewResult, PromptRef
 
 __all__ = [
+    "LARGE_WINDOW_MAX_OUTPUT_TOKENS",
+    "SMALL_CONTEXT_WINDOW",
     "ApprovalDecision",
     "ApproveOnly",
     "BriefMissingError",
@@ -34,6 +37,7 @@ __all__ = [
     "Tally",
     "brief_from_state",
     "emit_gate_decision",
+    "output_cap",
     "prompt_ref",
     "stage_input",
     "stems",
@@ -68,6 +72,35 @@ def brief_from_state(state: Mapping[str, Any]) -> CreativeBrief:
         missing = ", ".join(str(p) for p in result.missing)
         raise BriefMissingError(f"the interview is incomplete (missing: {missing})")
     return result.brief
+
+
+SMALL_CONTEXT_WINDOW = 32_768
+"""A model whose context window is at most this many tokens keeps each stage call's own
+output cap: there the cap shares the window with the prompt (qwen3:8b on Ollama: 4,096)."""
+
+LARGE_WINDOW_MAX_OUTPUT_TOKENS = 8_192
+"""The output cap of a stage call on a model with a larger window."""
+
+
+def output_cap(model: ChatModel, small_window_cap: int) -> int:
+    """The ``max_output_tokens`` of a stage call: ``small_window_cap`` on a model whose
+    context window is at most :data:`SMALL_CONTEXT_WINDOW`, else
+    :data:`LARGE_WINDOW_MAX_OUTPUT_TOKENS` (at most the model's maximum output).
+
+    The stage caps are sized for qwen3:8b with reasoning off. A hosted model needs more:
+    reasoning or thinking tokens count against the cap, and tokenizers differ. Measured on
+    one recorded script case (2026-12-10, cap 4,000): at its default effort gpt-6-luna
+    spent 126 / 269 / 893 output tokens on reasoning in the plot, writer and critic calls,
+    and Claude Haiku 5.5 0 / 783 / 1,347 on thinking; with thinking off, Haiku's critic
+    answer alone was 831 tokens (cap 800), its tokenizer counting about 1.5-1.8 times the
+    tokens of the other two for the same JSON. Gemini 3.5 Flash-Lite (minimal thinking)
+    used at most 255. A route's cap follows its first model's window. The research agent
+    uses this for its reasoning-off cap and the model's default with reasoning on
+    (:func:`studio.stages.research_agent.research_agent`)."""
+    caps = model.capabilities
+    if caps.context_window <= SMALL_CONTEXT_WINDOW:
+        return small_window_cap
+    return min(LARGE_WINDOW_MAX_OUTPUT_TOKENS, caps.max_output_tokens)
 
 
 def prompt_ref(prompt: RenderedPrompt) -> PromptRef:

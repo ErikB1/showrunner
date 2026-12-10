@@ -22,6 +22,7 @@ from serve.offline import OFFLINE_MODEL, offline_price_table
 from studio.budgets import RunBudgets
 from studio.rag import FakeReranker, Hit, Retriever, SearchFilter
 from studio.schemas import Character, CreativeBrief
+from studio.stages.common import LARGE_WINDOW_MAX_OUTPUT_TOKENS
 from studio.stages.research import (
     AGENT_PROMPT,
     PROMPT_DIR,
@@ -570,10 +571,19 @@ async def test_agent_mode_needs_a_model() -> None:
         await s.research(BRIEF, mode="agent")
 
 
+SMALL_WINDOW = SCRIPTED_CAPABILITIES.model_copy(
+    update={"context_window": 4096, "max_output_tokens": 3072}
+)
+"""The scripted capabilities with the local model's window (qwen3:8b on Ollama)."""
+
+
 @pytest.mark.parametrize(
     ("caps", "effort", "temperature", "max_out"),
     [
-        (SCRIPTED_CAPABILITIES, "none", 0.0, MAX_OUTPUT_TOKENS_NO_REASONING),
+        (SMALL_WINDOW, "none", 0.0, MAX_OUTPUT_TOKENS_NO_REASONING),
+        (SCRIPTED_CAPABILITIES, "none", 0.0, LARGE_WINDOW_MAX_OUTPUT_TOKENS),
+        (SMALL_WINDOW, None, 0.0, None),
+        (SCRIPTED_CAPABILITIES, None, 0.0, None),
         (
             SCRIPTED_CAPABILITIES.model_copy(update={"sampling_params": frozenset({"top_p"})}),
             None,

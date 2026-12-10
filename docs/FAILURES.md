@@ -216,7 +216,7 @@ reference file travels on to later stages without the untrusted marker (threat m
 [security.md](security.md)). One to six cases per style: the per-style rates are coarse.
 
 **Next.** Keep the marker on carried-forward text; more cases per style; run the suite on
-the hosted models once keys exist.
+the hosted models (not run yet).
 
 ## 8. Runs, media and the local model
 

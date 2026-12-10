@@ -155,7 +155,7 @@ from studio.scoring import (
     StyleScore,
     gate,
 )
-from studio.stages.common import brief_from_state, stage_input, words
+from studio.stages.common import brief_from_state, output_cap, stage_input, words
 from studio.stages.storyboard import StoryboardResult
 
 __all__ = [
@@ -1005,7 +1005,7 @@ class _Step:
             model=stage.model,
             output_schema=CharacterSubject,
             effort=stage.effort,
-            max_output_tokens=_SUBJECT_MAX_OUTPUT_TOKENS,
+            max_output_tokens=output_cap(stage.model, _SUBJECT_MAX_OUTPUT_TOKENS),
             budget=_REVISE_BUDGET,
             sinks=stage.sinks,
         )
@@ -1259,7 +1259,7 @@ class _Step:
             model=stage.model,
             output_schema=RevisedPrompt,
             effort=stage.effort,
-            max_output_tokens=_REVISE_MAX_OUTPUT_TOKENS,
+            max_output_tokens=output_cap(stage.model, _REVISE_MAX_OUTPUT_TOKENS),
             budget=_REVISE_BUDGET,
             sinks=stage.sinks,
         )

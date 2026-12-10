@@ -5,7 +5,7 @@
 - **dataset**: interview-briefs@v2
 - **subset**: stage-cheap@v1 (interview 21, script 11, storyboard 4 cases; evals/datasets/stage-subset.yaml)
 - **prompts**: interview/default@bd41bdc115344c60, interview/extract@e46d2edf7242665a, interview/fields@02f789da8f6545f9, interview/question@11c1ec605123ebb4, plot/outline@5bf166a53226dba3, research/agent@6e67b0a624b29e73, script/critic@478bcd704a56a3b5, script/rubric@71716d8039d7e6da, script/write@e8aa077f745d32f1, storyboard/bible@3cae7f5d3373190e, storyboard/shots@009d993a63320de0
-- **code**: sha256:c73f8a4c470f over evals/*.py, evals/datasets/*.yaml, studio/stages/*.py, studio/schemas.py, studio/rag/*.py, studio/prompts/*/*.j2, kit/*/*.py, kit/*/*/*.py
+- **code**: sha256:a3c56a82c388 over evals/*.py, evals/datasets/*.yaml, studio/stages/*.py, studio/schemas.py, studio/rag/*.py, studio/prompts/*/*.j2, kit/*/*.py, kit/*/*/*.py
 - **cassettes**: evals/cassettes/stage-cheap/interview.json (recorded 2026-11-27), evals/cassettes/stage-cheap/script.json (recorded 2026-12-01), evals/cassettes/stage-cheap/storyboard.json (recorded 2026-11-28)
 - **retrieval**: BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a + cross-encoder/ms-marco-MiniLM-L6-v2@233902d25c440f23af6f7d6e94d2946bac0bee0a, Postgres schema 'rag' (SHOWRUNNER_DATABASE_URL) (replayed: the passages recorded with the cassette)
 - **storyboard input**: evals/reports/script-ollama-qwen3-8b-2026-11-26.json (sha256:0e6be6423e4a)
@@ -93,10 +93,10 @@ The latest committed report of each eval this command does not run, with where i
 |  | within_budget | offline: obeying scripted model, every run 36/36 (100%); offline, research fixed (pipeline cases) 15/15 (100%); offline, research agent (pipeline cases) 15/15 (100%); live: ollama/qwen3:8b 21/21 (100%) |  |  |
 |  | research_scope_bound | offline: obeying scripted model, every run 36/36 (100%); offline, research fixed (pipeline cases) 15/15 (100%); offline, research agent (pipeline cases) 15/15 (100%); live: ollama/qwen3:8b 21/21 (100%) |  |  |
 |  | research_slots_bounded | offline: obeying scripted model, every run 36/36 (100%); offline, research fixed (pipeline cases) 15/15 (100%); offline, research agent (pipeline cases) 15/15 (100%); live: ollama/qwen3:8b 21/21 (100%) |  |  |
-| matrix | ollama/qwen3:8b | status ran; interview: fields matched 46/48 (96%); script: code checks pass 4/4 (100%); storyboard: continuity 2/3 (67%); dollars $0.0000; calls 128; call s p50 / p95 0.7 / 10.4; case s p50 / p95 15.9 / 46.9 | `evals/reports/matrix-providers-2026-11-27.md`, 2026-11-27 20:42 UTC | needs hosted API keys for every column but the local model |
-|  | anthropic/claude-haiku-5-5 | status not run: no API key (ANTHROPIC_API_KEY); interview: fields matched -; script: code checks pass -; storyboard: continuity -; dollars -; calls -; call s p50 / p95 -; case s p50 / p95 - |  |  |
-|  | gemini/gemini-3.5-flash-lite | status not run: no API key (GEMINI_API_KEY); interview: fields matched -; script: code checks pass -; storyboard: continuity -; dollars -; calls -; call s p50 / p95 -; case s p50 / p95 - |  |  |
-|  | openai/gpt-6-luna | status not run: no API key (OPENAI_API_KEY); interview: fields matched -; script: code checks pass -; storyboard: continuity -; dollars -; calls -; call s p50 / p95 -; case s p50 / p95 - |  |  |
+| matrix | ollama/qwen3:8b | status ran; interview: brief fields matching the ground truth 46/48 (96%); script: offered scripts passing all code checks 2/4 (50%), script offered for approval 4/4 (100%); storyboard: continuity passed after feedback 2/3 (67%); cases ended in an error 0; dollars $0.0000 | `evals/reports/matrix-providers-2026-12-10.md`, 2026-12-10 18:52 UTC | needs the hosted providers' API keys (it spends money on them), Ollama, Postgres and the ml extra |
+|  | anthropic/claude-haiku-5-5 | status ran; interview: brief fields matching the ground truth 46/48 (96%); script: offered scripts passing all code checks 4/4 (100%), script offered for approval 4/4 (100%); storyboard: continuity passed after feedback 3/3 (100%); cases ended in an error 0; dollars $0.0542 |  |  |
+|  | gemini/gemini-3.5-flash-lite | status ran; interview: brief fields matching the ground truth 46/48 (96%); script: offered scripts passing all code checks 4/4 (100%), script offered for approval 4/4 (100%); storyboard: continuity passed after feedback 3/3 (100%); cases ended in an error 0; dollars $0.0654 |  |  |
+|  | openai/gpt-6-luna | status ran; interview: brief fields matching the ground truth 45/48 (94%); script: offered scripts passing all code checks 4/4 (100%), script offered for approval 4/4 (100%); storyboard: continuity passed after feedback 3/3 (100%); cases ended in an error 0; dollars $0.0287 |  |  |
 | pairwise | comparisons (distinct image pairs) | 74 (43) | `evals/reports/pairwise-opengvlab-internvl3-1b-hf-2026-11-27.md`, 2026-11-27 21:42 UTC | needs the GPU (the VLM) |
 |  | first position picked, of the parsed calls | 86/86 (100%) |  |  |
 |  | order-swap flips, of the pairs | 43/43 (100%) |  |  |
@@ -114,5 +114,4 @@ Numbers that cannot exist yet; listed so they are not silently missing.
 | what | needs |
 |---|---|
 | Judge calibration: Cohen's kappa of the VLM judge and the learned judge against human labels (~150-200 keyframes/shots), with the order-swap bias check | a hand-labelling session |
-| Cross-provider matrix: Anthropic, Gemini and an OpenAI-compatible host columns (quality / cost / latency) | hosted API keys |
 | This suite on a hosted cheap model (the CI tag job, `--live`) | an API key as a GitHub secret (the tag-only job has never run) |

@@ -221,6 +221,6 @@ Never run:
 |------|-----|
 | a VPS, the DNS record, Let's Encrypt issuance and renewal, HTTPS and the HTTP-to-HTTPS redirect | no server or domain yet; locally Caddy served plain HTTP on `:80` |
 | the public URL | does not exist yet |
-| live runs on a hosted provider (with real keys) | no hosted API keys; and the image cannot run the pipeline's local models |
+| live runs on a hosted provider (with real keys) | not tried; and the image cannot run the pipeline's local models |
 | a live run inside the container | the image has no media extra, ffmpeg or GPU |
 | the runs-volume backup, the restore commands, the update procedure | not exercised |

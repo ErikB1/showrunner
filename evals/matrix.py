@@ -8,7 +8,9 @@ real retrieval stack) on its script cases and the storyboard eval (on the approv
 scripts of the committed qwen3:8b script report, so every provider storyboards the same
 scripts) on its storyboard cases: about 5 minutes on the local model. A provider whose
 API key is not set is a row that says so ("not run: no API key"); a provider that fails
-to configure says why. Nothing is estimated or replayed: a row has numbers only if that
+to configure says why. A case that ends in an error is counted in the row's case errors and
+listed in the notes; a provider where no case completed is a row that says failed, with
+the first error. Nothing is estimated or replayed: a row has numbers only if that
 provider ran today, in this command.
 
 Per provider: quality per stage with its denominator (interview: brief fields matching
@@ -25,6 +27,7 @@ and the storyboard, the first entries of the CI gate's ``stage-cheap`` lists
 
 from __future__ import annotations
 
+import re
 import time
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
@@ -57,6 +60,7 @@ __all__ = [
     "MATRIX_SUBSET",
     "ProviderRow",
     "matrix_report",
+    "redact",
     "run_matrix",
     "run_provider",
 ]
@@ -86,6 +90,8 @@ class StageResult:
     calls: list[LedgerEntry]
     error: str | None = None
     case_ids: list[str] = field(default_factory=list)
+    case_errors: list[tuple[str, str]] = field(default_factory=list)
+    """(case id, error text) of the cases that ended in an error."""
 
 
 @dataclass
@@ -141,6 +147,11 @@ def _script_quality(report: EvalReport) -> list[tuple[str, int, int]]:
         ("offered scripts passing all code checks", code_ok, len(offered)),
         ("script offered for approval", len(offered), len(cases)),
         ("critic accepted (uncalibrated)", accepted, len(offered)),
+        (
+            "rounds left unjudged (the critic call failed)",
+            report.summary.get("rounds_unjudged", 0),
+            report.summary.get("rounds", 0),
+        ),
     ]
 
 
@@ -150,6 +161,48 @@ def _storyboard_quality(report: EvalReport) -> list[tuple[str, int, int]]:
         ("continuity passed after feedback", s.get("passed_final", 0), s.get("offered", 0)),
         ("shot durations fit the script", s.get("duration_fit", 0), s.get("offered", 0)),
     ]
+
+
+_KEY_ECHO = re.compile(r"(API key provided: )\S*?(?=\.?(?:\s|$))")
+_KEY_LIKE = re.compile(r"\b(?:sk-|AIza)[\w*.-]{8,}")
+_REQUEST_ID = re.compile(r" request_id=[\w-]+")
+
+
+def redact(text: str) -> str:
+    """``text`` without key-like strings: a provider's 401 message can repeat part of the
+    key it was given (OpenAI: "Incorrect API key provided: sk-pro****abcd"), and the
+    matrix's error text goes into a committed report."""
+    return _KEY_LIKE.sub("[key redacted]", _KEY_ECHO.sub(r"\1[redacted]", text))
+
+
+def _case_errors(stage: str, report: EvalReport) -> list[tuple[str, str]]:
+    """(case id, error text) of the cases of ``report`` that ended in an error: the
+    interview and script evals keep it in each case's ``error`` (the script's prefixed
+    with the stage that failed), the storyboard eval in ``failed``."""
+    errors: list[tuple[str, str]] = []
+    for case in report.cases:
+        text = case.get("failed") if stage == "storyboard" else case.get("error")
+        if not text:
+            continue
+        if stage == "script" and case.get("failed_stage"):
+            text = f"{case['failed_stage']} failed: {text}"
+        errors.append((str(case.get("id")), redact(str(text))))
+    return errors
+
+
+def _row_status(stages: Mapping[str, StageResult]) -> str:
+    """``ran``, unless at least one stage exists and no case of any stage completed (a
+    stage that raised completed none): then ``failed:`` with the first error."""
+    if not stages:
+        return "ran"
+    ordered = [stages[k] for k in STAGES if k in stages]
+    ordered += [s for k, s in stages.items() if k not in STAGES]
+    completed = sum(len(s.case_ids) - len(s.case_errors) for s in ordered if s.error is None)
+    if completed > 0:
+        return "ran"
+    errors = [s.error or (s.case_errors[0][1] if s.case_errors else None) for s in ordered]
+    first = next((e for e in errors if e), "no case was run")
+    return f"failed: every case ended in an error: {first[:160]}"
 
 
 Progress = Callable[[str], None]
@@ -197,12 +250,15 @@ async def run_provider(
             try:
                 report = await run()
             except Exception as exc:  # noqa: BLE001 - a failed stage is a result of the row
-                row.stages[key] = StageResult([], [], list(ledger.entries[first:]), str(exc))
+                calls = list(ledger.entries[first:])
+                row.stages[key] = StageResult([], [], calls, redact(str(exc)))
                 return
             seconds = [float(c.get("wall_seconds") or 0) for c in report.cases]
             ids = [str(c.get("id")) for c in report.cases]
             calls = list(ledger.entries[first:])
-            row.stages[key] = StageResult(quality(report), seconds, calls, case_ids=ids)
+            row.stages[key] = StageResult(
+                quality(report), seconds, calls, case_ids=ids, case_errors=_case_errors(key, report)
+            )
 
         await stage(
             "interview",
@@ -241,6 +297,7 @@ async def run_provider(
             subset_label=SUBSET_LABEL,
         )
         await stage("storyboard", lambda: run_storyboard_eval(story), _storyboard_quality)
+        row.status = _row_status(row.stages)
     finally:
         row.wall_seconds = time.monotonic() - started
         await setup.close()
@@ -284,24 +341,64 @@ def _quality(row: ProviderRow, stage: str, index: int = 0) -> str:
     return _rate(n, d)
 
 
+def _script_cell(row: ProviderRow) -> str:
+    """Code checks out of the scripts offered, then the scripts offered out of the cases."""
+    cell = _quality(row, "script")
+    s = row.stages.get("script")
+    if s is None or s.error is not None or len(s.quality) < 2:
+        return cell
+    _, n, d = s.quality[1]
+    return f"{cell}; offered {n}/{d}"
+
+
+def _case_error_cell(row: ProviderRow) -> str:
+    """Cases that ended in an error out of the cases run (stages that raised left out)."""
+    run = [s for s in row.stages.values() if s.error is None]
+    return f"{sum(len(s.case_errors) for s in run)}/{sum(len(s.case_ids) for s in run)}"
+
+
+def _case_error_records(s: StageResult) -> list[dict[str, str]]:
+    return [{"id": case_id, "error": text} for case_id, text in s.case_errors]
+
+
+def _error_notes(row: ProviderRow) -> list[str]:
+    """A stage's error, then its case errors grouped by identical text."""
+    name = f"{row.provider}/{row.model}"
+    notes: list[str] = []
+    for key, s in row.stages.items():
+        if s.error is not None:
+            notes.append(f"{name} {key}: stage failed: {s.error[:300]}")
+        grouped: dict[str, list[str]] = {}
+        for case_id, text in s.case_errors:  # the JSON keeps each case's request id
+            grouped.setdefault(_REQUEST_ID.sub("", text), []).append(case_id)
+        notes.extend(
+            f"{name} {key}: {text[:300]} (cases: {', '.join(ids)})" for text, ids in grouped.items()
+        )
+    return notes
+
+
 def matrix_report(
     rows: Sequence[ProviderRow], *, started: datetime, retrieval_label: str
 ) -> EvalReport:
     """The one table (and a per-stage latency table) over ``rows``."""
     main_rows = []
     for r in rows:
-        if not r.ran:
-            main_rows.append([f"{r.provider}/{r.model}", r.status, *["-"] * 7])
+        if not r.stages:
+            main_rows.append([f"{r.provider}/{r.model}", r.status, *["-"] * 8])
             continue
         calls = [e.latency_ms / 1000 for e in r.entries if e.latency_ms is not None]
         cases = [x for s in r.stages.values() for x in s.case_seconds]
+        quality = (
+            [_quality(r, "interview"), _script_cell(r), _quality(r, "storyboard")]
+            if r.ran
+            else ["-"] * 3
+        )
         main_rows.append(
             [
                 f"{r.provider}/{r.model}",
-                "ran",
-                _quality(r, "interview"),
-                _quality(r, "script"),
-                _quality(r, "storyboard"),
+                r.status,
+                *quality,
+                _case_error_cell(r),
                 "unknown" if r.dollars is None else f"${r.dollars:.4f}",
                 str(len(r.entries)),
                 _secs(calls),
@@ -310,8 +407,6 @@ def matrix_report(
         )
     stage_rows = []
     for r in rows:
-        if not r.ran:
-            continue
         for key in STAGES:
             s = r.stages.get(key)
             if s is None:
@@ -325,6 +420,7 @@ def matrix_report(
                     key,
                     "; ".join(f"{name}: {_rate(n, d)}" for name, n, d in s.quality)
                     or f"failed: {s.error}",
+                    "-" if s.error is not None else f"{len(s.case_errors)}/{len(s.case_ids)}",
                     str(len(s.calls)),
                     "unknown" if dollars is None else f"${dollars:.4f}",
                     _secs(calls),
@@ -339,8 +435,9 @@ def matrix_report(
                 "provider/model",
                 "status",
                 "interview: fields matched",
-                "script: code checks pass",
+                "script: code checks pass; offered",
                 "storyboard: continuity",
+                "case errors",
                 "dollars",
                 "calls",
                 "call s p50 / p95",
@@ -350,7 +447,9 @@ def matrix_report(
             note=(
                 f"Cases per stage: {sizes} ({SUBSET_LABEL}; denominators in each cell). "
                 "A provider without its API key is listed as not run: no number on such a "
-                "row was measured. Latency p95 is by nearest rank (the slowest of a few)."
+                "row was measured. Latency p95 is by nearest rank (the slowest of a few). "
+                "Case errors: cases that ended in an error, out of the cases run; each is "
+                "listed in the notes. A row where no case completed says failed."
             ),
         ),
         Table(
@@ -359,28 +458,30 @@ def matrix_report(
                 "provider/model",
                 "stage",
                 "quality",
+                "case errors",
                 "calls",
                 "dollars",
                 "call s p50 / p95",
                 "case s p50 / p95",
             ],
-            stage_rows or [["(no provider ran)", "-", "-", "-", "-", "-", "-"]],
+            stage_rows or [["(no provider ran)", "-", "-", "-", "-", "-", "-", "-"]],
         ),
     ]
-    not_run = [r for r in rows if not r.ran]
+    not_run = [r for r in rows if not r.stages]
     notes = [
         "The script critic's acceptance is the stage judging itself on the same model; it "
         "is not calibrated against human labels.",
         "The storyboard stage storyboards the approved scripts of the committed qwen3:8b "
         "script report, so every provider gets the same input scripts.",
         *(
-            f"{r.provider}: not run, no API key; it has never been run. The day a key "
-            f"exists: `{r.missing_key}=... uv run python -m evals.run matrix --providers "
+            f"{r.provider}: not run, no API key. With a key: "
+            f"`{r.missing_key}=... uv run python -m evals.run matrix --providers "
             f"{r.provider}` (Postgres and the ml extra for the script stage, as for ollama)."
             for r in not_run
             if r.missing_key
         ),
         *(f"{r.provider}: {r.status}" for r in not_run if not r.missing_key),
+        *(note for r in rows for note in _error_notes(r)),
     ]
     return EvalReport(
         eval="matrix",
@@ -409,7 +510,12 @@ def matrix_report(
                     "status": r.status,
                     "dollars": None if r.dollars is None else str(r.dollars),
                     "stages": {
-                        k: {"quality": s.quality, "error": s.error, "calls": len(s.calls)}
+                        k: {
+                            "quality": s.quality,
+                            "error": s.error,
+                            "case_errors": _case_error_records(s),
+                            "calls": len(s.calls),
+                        }
                         for k, s in r.stages.items()
                     },
                     "wall_seconds": round(r.wall_seconds, 1),
@@ -422,6 +528,7 @@ def matrix_report(
                 "provider": f"{r.provider}/{r.model}",
                 "stage": key,
                 "error": s.error,
+                "case_errors": _case_error_records(s),
                 "cases": [
                     {"id": i, "wall_seconds": w}
                     for i, w in zip(

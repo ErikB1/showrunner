@@ -52,7 +52,9 @@ media).
 
 ## PROJECTION, not a measurement: the same token counts at hosted prices
 
-No hosted model has ever run this pipeline (no API keys). The report's projection table
+No hosted model has run this pipeline to a finished short; three cheap
+hosted models ran only the matrix's 13 cases each ([evals.md](evals.md#cross-provider-matrix)),
+whose dollars are not per short. The report's projection table
 prices each of these runs' LLM calls, with the local model's token counts, at the
 standard prices of the hosted chat models in `kit/llm/prices.yaml` (checked 2026-11-25),
 call by call, every input token at the uncached rate:

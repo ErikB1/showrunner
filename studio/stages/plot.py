@@ -36,7 +36,7 @@ from kit.prompts import FilePromptSource, PromptSource
 from kit.runtime import Budget, BudgetScope, EventSink, RunContext, new_id
 from studio.budgets import RunBudgets
 from studio.schemas import CreativeBrief, PlotOutline
-from studio.stages.common import Tally, brief_from_state, prompt_ref, stage_input
+from studio.stages.common import Tally, brief_from_state, output_cap, prompt_ref, stage_input
 from studio.stages.interview import PromptRef
 from studio.stages.research import ResearchResult
 
@@ -114,7 +114,7 @@ class PlotStage:
             model=model,
             output_schema=PlotOutline,
             effort=effort,
-            max_output_tokens=_MAX_OUTPUT_TOKENS,
+            max_output_tokens=output_cap(model, _MAX_OUTPUT_TOKENS),
             budget=_CALL_BUDGET,
             sinks=sinks,
         )

@@ -23,7 +23,7 @@
       "storyboard/bible@3cae7f5d3373190e",
       "storyboard/shots@009d993a63320de0"
     ],
-    "code": "sha256:c73f8a4c470f over evals/*.py, evals/datasets/*.yaml, studio/stages/*.py, studio/schemas.py, studio/rag/*.py, studio/prompts/*/*.j2, kit/*/*.py, kit/*/*/*.py",
+    "code": "sha256:a3c56a82c388 over evals/*.py, evals/datasets/*.yaml, studio/stages/*.py, studio/schemas.py, studio/rag/*.py, studio/prompts/*/*.j2, kit/*/*.py, kit/*/*/*.py",
     "cassettes": [
       "evals/cassettes/stage-cheap/interview.json (recorded 2026-11-27)",
       "evals/cassettes/stage-cheap/script.json (recorded 2026-12-01)",
@@ -514,26 +514,26 @@
     },
     {
       "eval": "matrix",
-      "why": "needs hosted API keys for every column but the local model",
-      "report": "evals/reports/matrix-providers-2026-11-27.md",
-      "date": "2026-11-27 20:42 UTC",
+      "why": "needs the hosted providers' API keys (it spends money on them), Ollama, Postgres and the ml extra",
+      "report": "evals/reports/matrix-providers-2026-12-10.md",
+      "date": "2026-12-10 18:52 UTC",
       "title": "Cross-provider matrix",
       "rows": [
         [
           "ollama/qwen3:8b",
-          "status ran; interview: fields matched 46/48 (96%); script: code checks pass 4/4 (100%); storyboard: continuity 2/3 (67%); dollars $0.0000; calls 128; call s p50 / p95 0.7 / 10.4; case s p50 / p95 15.9 / 46.9"
+          "status ran; interview: brief fields matching the ground truth 46/48 (96%); script: offered scripts passing all code checks 2/4 (50%), script offered for approval 4/4 (100%); storyboard: continuity passed after feedback 2/3 (67%); cases ended in an error 0; dollars $0.0000"
         ],
         [
           "anthropic/claude-haiku-5-5",
-          "status not run: no API key (ANTHROPIC_API_KEY); interview: fields matched -; script: code checks pass -; storyboard: continuity -; dollars -; calls -; call s p50 / p95 -; case s p50 / p95 -"
+          "status ran; interview: brief fields matching the ground truth 46/48 (96%); script: offered scripts passing all code checks 4/4 (100%), script offered for approval 4/4 (100%); storyboard: continuity passed after feedback 3/3 (100%); cases ended in an error 0; dollars $0.0542"
         ],
         [
           "gemini/gemini-3.5-flash-lite",
-          "status not run: no API key (GEMINI_API_KEY); interview: fields matched -; script: code checks pass -; storyboard: continuity -; dollars -; calls -; call s p50 / p95 -; case s p50 / p95 -"
+          "status ran; interview: brief fields matching the ground truth 46/48 (96%); script: offered scripts passing all code checks 4/4 (100%), script offered for approval 4/4 (100%); storyboard: continuity passed after feedback 3/3 (100%); cases ended in an error 0; dollars $0.0654"
         ],
         [
           "openai/gpt-6-luna",
-          "status not run: no API key (OPENAI_API_KEY); interview: fields matched -; script: code checks pass -; storyboard: continuity -; dollars -; calls -; call s p50 / p95 -; case s p50 / p95 -"
+          "status ran; interview: brief fields matching the ground truth 45/48 (94%); script: offered scripts passing all code checks 4/4 (100%), script offered for approval 4/4 (100%); storyboard: continuity passed after feedback 3/3 (100%); cases ended in an error 0; dollars $0.0287"
         ]
       ]
     },
@@ -596,10 +596,6 @@
     {
       "what": "Judge calibration: Cohen's kappa of the VLM judge and the learned judge against human labels (~150-200 keyframes/shots), with the order-swap bias check",
       "waiting_for": "a hand-labelling session"
-    },
-    {
-      "what": "Cross-provider matrix: Anthropic, Gemini and an OpenAI-compatible host columns (quality / cost / latency)",
-      "waiting_for": "hosted API keys"
     },
     {
       "what": "This suite on a hosted cheap model (the CI tag job, `--live`)",

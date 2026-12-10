@@ -127,31 +127,50 @@ questions and briefs. Measured numbers: [research-agent.md](research-agent.md).
 ## Cross-provider matrix
 
 **Matrix** (`evals/matrix.py`): per provider, a small fixed subset of the stage evals
-(`matrix@v1`: interview 6 cases, script 4, storyboard 3, 5 minutes on the local
-model) and one table: quality per stage with its denominator, the ledger's dollars, and
-p50 / p95 latency per model call and per case. A provider without its API key is a row
-that says `not run: no API key (ANTHROPIC_API_KEY)`, with no numbers. Today only the
-local row can be real; **the hosted rows have never been run**. The day keys exist:
+(`matrix@v1`: interview 6 cases, script 4, storyboard 3; 5 minutes on the local
+model) and one table: quality per stage with its denominator, the cases that ended in an
+error, the ledger's dollars, and p50 / p95 latency per model call and per case. A provider
+without its API key is a row that says `not run: no API key (ANTHROPIC_API_KEY)`, with no
+numbers; a provider where no case completed says `failed:` and the first error. Every case
+that ended in an error is listed in the report's notes.
 
 ```
-uv run --extra ml python -m evals.run matrix --providers ollama,anthropic,gemini,openai  # Postgres + ml extra
-ANTHROPIC_API_KEY=... GEMINI_API_KEY=... OPENAI_API_KEY=... uv run --extra ml python -m evals.run matrix
+uv run --extra ml python -m evals.run matrix --providers ollama,anthropic,gemini,openai  # Postgres + ml extra; each hosted provider needs its API key
 ```
 
-The local row (2026-11-27, `evals/reports/matrix-providers-2026-11-27.md`, 275 s with the
-Ollama server to itself):
+The run of 2026-12-10 (`evals/reports/matrix-providers-2026-12-10.md`), cheap tier only; each
+hosted model at its default reasoning effort, the local model with reasoning off:
 
-| provider/model | interview: fields matched | script: code checks pass | storyboard: continuity | dollars | calls | call s p50 / p95 | case s p50 / p95 |
-|---|---|---|---|---|---|---|---|
-| ollama/qwen3:8b | 46/48 | 4/4 | 2/3 | $0.00 | 128 | 0.7 / 10.4 | 15.9 / 46.9 |
-| anthropic/claude-haiku-5-5 | not run: no API key | | | | | | |
-| gemini/gemini-3.5-flash-lite | not run: no API key | | | | | | |
-| openai/gpt-6-luna | not run: no API key | | | | | | |
+| provider/model | interview: fields matched | script: code checks pass; offered | storyboard: continuity | case errors | dollars | calls | call s p50 / p95 | case s p50 / p95 |
+|---|---|---|---|---|---|---|---|---|
+| ollama/qwen3:8b | 46/48 | 2/4; offered 4/4 | 2/3 | 0/13 | $0.0000 | 158 | 0.8 / 12.3 | 30.0 / 76.2 |
+| anthropic/claude-haiku-5-5 | 46/48 | 4/4; offered 4/4 | 3/3 | 0/13 | $0.0542 | 145 | 1.4 / 12.0 | 22.3 / 75.5 |
+| gemini/gemini-3.5-flash-lite | 46/48 | 4/4; offered 4/4 | 3/3 | 0/13 | $0.0654 | 151 | 0.8 / 1.4 | 10.1 / 15.7 |
+| openai/gpt-6-luna | 45/48 | 4/4; offered 4/4 | 3/3 | 0/13 | $0.0287 | 153 | 1.6 / 8.0 | 27.5 / 70.1 |
 
-With 3 to 6 cases per stage these are smoke numbers, not a ranking; the per-stage table in
-the report has the call latencies by stage (interview calls 0.6 s p50, script 7.2 s), and its JSON every call's latency and every
-case's wall time. An earlier run of the same row an hour before gave script 3/4: with this
-few cases, one case moves a cell by 25 points.
+With 3 to 6 cases per stage (13 per provider) these are smoke numbers, not a ranking: one
+case moves a script cell by 25 points, and two local runs on 2026-11-27 an hour apart gave
+script 3/4 and 4/4. This run's local row gave 2/4, but it is not a like-for-like repeat:
+since those runs the research stage uses the research agent (the cap fix left the local
+model's requests unchanged). The script critic's acceptance (in the report) is each model
+judging its own writer, not calibrated. The report's per-stage table has the call latencies by
+stage, and its JSON every call's tokens and latency and every case's wall time. The script
+cell's first count is out of the scripts offered for approval, the second out of the 4
+cases.
+
+The first hosted run, the same day
+(`evals/reports/matrix-providers-2026-12-10-before-cap-fix.md`), hit the stages' output
+caps, which were sized for qwen3:8b with reasoning off: on gpt-6-luna 2 of 4 plot outlines
+(600 tokens) and both script-critic calls (800), on Claude Haiku 5.5 1 of 5 script drafts
+(1,400) and all 3 critic calls. Luna offered 2/4 scripts and Haiku 3/4, and no critic
+call on either was usable (critic accepted 0/2 and 0/3). Reasoning and thinking tokens
+count against the cap, and on the one case measured Haiku's tokenizer counted about 1.5 to
+1.8 times as many tokens as the other two for the same text. Since
+then a stage call on a model with a context window above 32,768 tokens gets an
+8,192-token cap (`output_cap` in `studio/stages/common.py`); the local model's caps, and
+so the recorded cassettes, are unchanged. In the run above no hosted call reached its cap
+(the largest: 2,819 output tokens, a Haiku script draft) and no critic round was left
+unjudged.
 
 Cost and latency per finished short: [cost-and-latency.md](cost-and-latency.md). What fails
 and why: [FAILURES.md](FAILURES.md).

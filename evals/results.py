@@ -26,6 +26,7 @@ import math
 import re
 from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass, field
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -143,7 +144,11 @@ GATHERED: tuple[tuple[str, str], ...] = (
     ("judges", "needs only the hand labels (runs on the CPU, about 2 minutes)"),
     ("vlm-judge", "needs the GPU (the VLM)"),
     ("security", "run separately (injection suite)"),
-    ("matrix", "needs hosted API keys for every column but the local model"),
+    (
+        "matrix",
+        "needs the hosted providers' API keys (it spends money on them), Ollama, Postgres "
+        "and the ml extra",
+    ),
     ("pairwise", "needs the GPU (the VLM)"),
     (
         "latency",
@@ -159,11 +164,6 @@ PENDING: tuple[Pending, ...] = (
         "Judge calibration: Cohen's kappa of the VLM judge and the learned judge against "
         "human labels (~150-200 keyframes/shots), with the order-swap bias check",
         "a hand-labelling session",
-    ),
-    Pending(
-        "Cross-provider matrix: Anthropic, Gemini and an OpenAI-compatible host columns "
-        "(quality / cost / latency)",
-        "hosted API keys",
     ),
     Pending(
         "This suite on a hosted cheap model (the CI tag job, `--live`)",
@@ -297,10 +297,45 @@ def _latency_rows(summary: dict[str, Any]) -> list[list[str]]:
     ]
 
 
+_MATRIX_QUALITY = {"interview": 1, "script": 2, "storyboard": 1}
+"""How many of each stage's leading quality entries the matrix headline shows (the
+script's: code checks of the offered scripts, then the scripts offered of the cases)."""
+
+
+def _matrix_rows(summary: dict[str, Any]) -> list[list[str]]:
+    """One row per provider: its status; on a row that ran, the headline quality of each
+    stage, each with its own name and denominator; the cases that ended in an error and
+    the ledger's dollars."""
+    rows = []
+    for name, row in summary["providers"].items():
+        parts = [f"status {row['status']}"]
+        stages = row["stages"]
+        if stages:
+            if row["status"] == "ran":
+                for stage, shown in _MATRIX_QUALITY.items():
+                    s = stages.get(stage)
+                    if s is None:
+                        continue
+                    if s["error"] is not None:
+                        parts.append(f"{stage}: failed")
+                        continue
+                    quality = ", ".join(f"{m} {_of([k, n])}" for m, k, n in s["quality"][:shown])
+                    parts.append(f"{stage}: {quality}")
+            errors = sum(len(s["case_errors"]) for s in stages.values())
+            dollars = row["dollars"]
+            parts.append(f"cases ended in an error {errors}")
+            parts.append(
+                "dollars unknown" if dollars is None else f"dollars ${Decimal(dollars):.4f}"
+            )
+        rows.append([name, "; ".join(parts)])
+    return rows
+
+
 HEADLINE_SUMMARIES: dict[str, Callable[[dict[str, Any]], list[list[str]]]] = {
     "vlm-judge": _vlm_judge_rows,
     "pairwise": _pairwise_rows,
     "latency": _latency_rows,
+    "matrix": _matrix_rows,
 }
 """Evals whose headline is their outcome, built from the report's JSON summary (no
 numbers written here); if the summary lacks a key, the report's table is used instead."""

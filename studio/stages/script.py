@@ -182,6 +182,7 @@ from studio.stages.common import (
     Tally,
     brief_from_state,
     emit_gate_decision,
+    output_cap,
     prompt_ref,
     stage_input,
     stems,
@@ -741,7 +742,7 @@ class ScriptStage:
             model=self.model,
             output_schema=Script,
             effort=self.effort,
-            max_output_tokens=_WRITER_MAX_OUTPUT_TOKENS,
+            max_output_tokens=output_cap(self.model, _WRITER_MAX_OUTPUT_TOKENS),
             budget=_CALL_BUDGET,
             sinks=self.sinks,
         )
@@ -751,7 +752,7 @@ class ScriptStage:
             model=self.model,
             output_schema=Verdict,
             effort=self.effort,
-            max_output_tokens=_CRITIC_MAX_OUTPUT_TOKENS,
+            max_output_tokens=output_cap(self.model, _CRITIC_MAX_OUTPUT_TOKENS),
             budget=_CALL_BUDGET,
             sinks=self.sinks,
         )

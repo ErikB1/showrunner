@@ -152,6 +152,7 @@ from studio.stages.common import (
     Tally,
     brief_from_state,
     emit_gate_decision,
+    output_cap,
     prompt_ref,
     stage_input,
     stems,
@@ -703,7 +704,7 @@ class StoryboardStage:
             model=self.model,
             output_schema=CharacterBible,
             effort=self.effort,
-            max_output_tokens=_BIBLE_MAX_OUTPUT_TOKENS,
+            max_output_tokens=output_cap(self.model, _BIBLE_MAX_OUTPUT_TOKENS),
             budget=_CALL_BUDGET,
             sinks=self.sinks,
         )
@@ -825,7 +826,7 @@ class StoryboardStage:
             model=self.model,
             output_schema=SceneShots,
             effort=self.effort,
-            max_output_tokens=_SHOTS_MAX_OUTPUT_TOKENS,
+            max_output_tokens=output_cap(self.model, _SHOTS_MAX_OUTPUT_TOKENS),
             budget=_CALL_BUDGET,
             sinks=self.sinks,
         )

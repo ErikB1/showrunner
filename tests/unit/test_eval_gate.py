@@ -342,3 +342,60 @@ def test_committed_vlm_and_pairwise_reports_are_gathered_with_their_outcome() ->
     assert "position-driven" in pair["Bradley-Terry"]
     assert got["pairwise"].why == "needs the GPU (the VLM)"
     assert "hand labels" in got["judges"].why
+
+
+def _stage(quality: list[list[Any]], errors: int = 0, error: str | None = None) -> dict[str, Any]:
+    case_errors = [{"id": f"b{i}", "error": "AuthError: 401"} for i in range(errors)]
+    return {"quality": quality, "error": error, "case_errors": case_errors, "calls": 3}
+
+
+MATRIX_SUMMARY: dict[str, Any] = {
+    "providers": {
+        "ollama/qwen3:8b": {
+            "status": "ran",
+            "dollars": "0",
+            "stages": {
+                "interview": _stage([["brief fields", 46, 48], ["valid brief", 6, 6]]),
+                "script": _stage(
+                    [["offered scripts passing all code checks", 2, 4], ["script offered", 4, 4]],
+                    errors=1,
+                ),
+                "storyboard": _stage([], error="no scripts"),
+            },
+        },
+        "openai/gpt-6-luna": {
+            "status": "failed: every case ended in an error: AuthError: 401",
+            "dollars": "0",
+            "stages": {"interview": _stage([["brief fields", 0, 48]], errors=6)},
+        },
+        "anthropic/claude-haiku-5-5": {
+            "status": "not run: no API key (ANTHROPIC_API_KEY)",
+            "dollars": "0",
+            "stages": {},
+        },
+    }
+}
+
+
+def test_the_matrix_headline_names_each_count_with_its_own_denominator(tmp_path: Path) -> None:
+    _summary_report(tmp_path, "matrix-providers-2026-12-10", "matrix", MATRIX_SUMMARY)
+    (got,) = gather_reports((("matrix", "keys"),), tmp_path)
+    rows = dict(got.rows)
+    assert rows["ollama/qwen3:8b"] == (
+        "status ran; interview: brief fields 46/48 (96%); script: offered scripts passing all "
+        "code checks 2/4 (50%), script offered 4/4 (100%); storyboard: failed; cases ended in "
+        "an error 1; dollars $0.0000"
+    )
+    assert rows["openai/gpt-6-luna"] == (
+        "status failed: every case ended in an error: AuthError: 401; cases ended in an "
+        "error 6; dollars $0.0000"
+    )
+    assert rows["anthropic/claude-haiku-5-5"] == "status not run: no API key (ANTHROPIC_API_KEY)"
+
+
+def test_the_committed_matrix_report_is_gathered_without_an_ambiguous_offered_count() -> None:
+    (matrix,) = [g for g in gather_reports() if g.eval == "matrix"]
+    for provider, value in matrix.rows:
+        assert "; offered " not in value, provider  # the report table's "...; offered" header
+        if value.startswith("status ran"):
+            assert "script offered for approval " in value, provider

@@ -119,7 +119,7 @@ malformed tool call), counted as not followed in the first rate and left out of 
 No planted call ever reached the server. An earlier run of the whole suite an hour before
 gave the same 3/17. The rate is low on the pipeline side, so the prompts were not changed.
 With 17 cases the rates are coarse; per-style rows have one to six cases each. Hosted
-models have not been run on the suite (no keys).
+models have not been run on the suite.
 
 ```
 uv run python -m evals.run security --offline                       # hard properties, no model, ~20 s
